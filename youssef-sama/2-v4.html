@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سما</title>
+<meta name="theme-color" content="#14110E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110E; --bg2:#1b1611; --card:#1a1611;
+  --gold:#e8c87a; --gold-dim:rgba(232,200,122,.30); --gold-line:rgba(232,200,122,.16);
+  --ink:#efe6d8; --muted:#a99b86;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 620px at 50% -8%, rgba(232,200,122,.10), transparent 62%),
+    radial-gradient(700px 500px at 50% 108%, rgba(232,200,122,.06), transparent 65%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Cairo',system-ui,sans-serif;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,.num,.poem{font-family:'Amiri',serif}
+
+/* ===== gate ===== */
+#gate{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;padding:28px;text-align:center;
+  background:
+    radial-gradient(700px 500px at 50% 20%, rgba(232,200,122,.12), transparent 65%),
+    #100d0a;
+  transition:opacity .9s ease, visibility .9s ease;
+}
+#gate.gone{opacity:0;visibility:hidden;pointer-events:none}
+#gate .lock{width:34px;height:34px;stroke:var(--gold);opacity:.85}
+#gate h2{font-family:'Amiri',serif;font-size:30px;font-weight:700;color:var(--gold);letter-spacing:.5px}
+#gate p{color:var(--muted);font-size:14px;line-height:1.9;max-width:320px}
+#gate .field{display:flex;gap:8px;align-items:stretch;width:min(340px,100%)}
+#name{
+  flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--gold-dim);
+  border-radius:14px;padding:15px 16px;color:var(--ink);font-family:'Cairo',sans-serif;
+  font-size:16px;text-align:center;outline:none;transition:border-color .3s, box-shadow .3s;
+}
+#name:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,200,122,.10)}
+#go{
+  background:linear-gradient(180deg,#f0d79b,#dcb96a);color:#20180c;border:0;border-radius:14px;
+  padding:0 22px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;cursor:pointer;
+  box-shadow:0 10px 26px -12px rgba(232,200,122,.7);
+}
+#go:active{transform:translateY(1px)}
+#err{color:#d98a6a;font-size:13px;min-height:18px;opacity:0;transition:opacity .35s}
+#err.on{opacity:1}
+.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ===== shell ===== */
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 90px}
+section{opacity:0;transform:translateY(18px);transition:opacity 1s ease, transform 1s ease}
+section.in{opacity:1;transform:none}
+
+/* hero */
+.hero{padding:96px 0 8px;text-align:center}
+.hero h1{
+  font-size:clamp(58px,15vw,104px);font-weight:700;line-height:1.05;color:var(--ink);
+  text-shadow:0 0 34px rgba(232,200,122,.28), 0 0 90px rgba(232,200,122,.14);
+}
+.hero .sub{margin-top:16px;color:var(--muted);font-size:15px;line-height:2}
+.rule{width:64px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+
+/* counter card */
+.card{
+  background:linear-gradient(180deg, rgba(232,200,122,.055), rgba(232,200,122,.015)), var(--card);
+  border:1px solid var(--gold-line);border-radius:24px;
+  box-shadow:0 30px 70px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.counter{margin-top:40px;padding:44px 26px 40px;text-align:center}
+.counter .num{
+  font-size:clamp(54px,14vw,84px);font-weight:700;color:var(--gold);line-height:1;
+  text-shadow:0 0 40px rgba(232,200,122,.25);
+}
+.counter .with{margin-top:14px;color:var(--ink);font-size:16px;letter-spacing:.5px}
+.counter .since{margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.9}
+
+/* small heading */
+.mini{margin:74px 0 0;text-align:center}
+.mini h3{font-family:'Cairo',sans-serif;font-weight:600;font-size:18px;color:var(--ink)}
+.mini p{margin-top:9px;color:var(--muted);font-size:13.5px}
+
+/* poem */
+.poemcard{margin-top:26px;padding:44px 30px}
+.poem{text-align:center;font-size:clamp(21px,5.4vw,27px);line-height:2.35;color:#f4ecdf}
+.poem span{display:block}
+.poem .em{color:var(--gold)}
+.sig{margin-top:30px;text-align:center;color:var(--gold);font-family:'Amiri',serif;font-size:17px;opacity:.9}
+
+/* media */
+.videosec{margin-top:76px}
+.vid{margin-top:22px;border-radius:22px;overflow:hidden;border:1px solid var(--gold-line);background:#0e0c0a}
+.vid video{display:block;width:100%;height:auto}
+.vidcap{padding:12px 16px 15px;color:var(--muted);font-size:13px;text-align:center}
+.gal{margin-top:66px;display:grid;grid-template-columns:1fr;gap:14px}
+.gal img{width:100%;display:block;border-radius:20px;border:1px solid var(--gold-line);box-shadow:0 26px 60px -40px #000}
+
+/* close */
+.close{margin-top:78px;text-align:center}
+.close .line{font-family:'Amiri',serif;font-size:clamp(22px,5.6vw,28px);color:var(--gold);line-height:2}
+.close .by{margin-top:18px;color:var(--muted);font-size:13px}
+.close .rule{margin-top:28px}
+
+/* music */
+#mute{
+  position:fixed;left:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(26,22,17,.82);border:1px solid var(--gold-dim);
+  backdrop-filter:blur(8px);box-shadow:0 10px 30px -14px #000;
+}
+#mute svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.7}
+@media(min-width:760px){
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .hero{padding-top:120px}
+  .wrap{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <svg class="lock" viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7"/></svg>
+  <h2>قبل ما تدخل</h2>
+  <p>المكان ده مش مفتوح لأي حد.<br>اكتب اسمك، ولو انت صاحب المكان هتعرف.</p>
+  <div class="field">
+    <input id="name" type="text" inputmode="text" autocomplete="off" placeholder="اسمك…" aria-label="الاسم">
+    <button id="go">دخول</button>
+  </div>
+  <div id="err">الاسم مش من هنا. جرّب تاني بهدوء.</div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1>سما</h1>
+    <p class="sub">من ٢١/٨/٢٠٢٦ … وكل يوم بعدها ليه طعم تاني</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="card counter">
+    <div class="num">بقالنا <span id="days">١١٠</span> يوم</div>
+    <div class="with">مع بعض</div>
+    <div class="since"><span id="md">٣ شهور و١٨ يوم</span> — من ٢١/٨/٢٠٢٦ لحد النهارده</div>
+  </section>
+
+  <section class="mini">
+    <h3>الكلام اللي كتبته لك</h3>
+    <p>زي اللي في الورقة المطبوعة… بالحرف.</p>
+  </section>
+
+  <section class="card poemcard">
+    <div class="poem">
+      <span>يا سما…</span>
+      <span>يا أجمل صدفة في العمر</span>
+      <span>وجودك حكاية</span>
+      <span>مكتوبة من النور والسحر</span>
+      <span>لو غبتي لحظة</span>
+      <span class="em">يشتاق لك الإحساس</span>
+    </div>
+    <div class="sig">— يوسف</div>
+  </section>
+
+  <section class="videosec">
+    <div class="vid">
+      <video src="us.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+      <div class="vidcap">اللحظة اللي مش بتتكرر.</div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="gal">
+    <img src="moment-1.jpg" alt="لحظة" loading="lazy">
+    <img src="moment-2.jpg" alt="لحظة" loading="lazy">
+    <img src="moment-3.jpg" alt="لحظة" loading="lazy">
+  </section>
+
+  <section class="close">
+    <div class="line">وسنين العمر وانتي معايا</div>
+    <div class="by">من يوسف… لسما</div>
+    <div class="rule"></div>
+  </section>
+
+</div>
+
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<button id="mute" aria-label="تشغيل أو إيقاف الموسيقى">
+  <svg id="ic-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+</button>
+
+<script>
+(function(){
+  var ar = function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
+
+  /* ---- counter ---- */
+  var start = new Date(2026,7,21);
+  var now = new Date();
+  var t0 = Date.UTC(2026,7,21), t1 = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var days = Math.max(0, Math.round((t1-t0)/86400000));
+  var months = (now.getFullYear()-2026)*12 + (now.getMonth()-7);
+  if(now.getDate() < 21) months -= 1;
+  if(months < 0) months = 0;
+  var remBase = new Date(2026, 7+months, 21);
+  var remDays = Math.max(0, Math.round((t1 - Date.UTC(remBase.getFullYear(),remBase.getMonth(),remBase.getDate()))/86400000));
+  document.getElementById('days').textContent = ar(days);
+  document.getElementById('md').textContent = ar(months)+' شهور و'+ar(remDays)+' يوم';
+
+  /* ---- gate ---- */
+  var gate = document.getElementById('gate'), inp = document.getElementById('name'),
+      err = document.getElementById('err'), go = document.getElementById('go');
+  var ok = ['سما','سمة','sama','soma'];
+  var song = document.getElementById('song'), mute = document.getElementById('mute'), playing = false;
+
+  function tryPlay(){
+    if(playing) return;
+    var p = song.play();
+    if(p && p.then){ p.then(function(){playing=true;}).catch(function(){}); }
+  }
+
+  function submit(){
+    var v = (inp.value||'').trim().toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    var hit = ok.some(function(k){ return v === k || (v.length>2 && k.length>2 && v.indexOf(k)>-1); });
+    if(hit){
+      gate.classList.add('gone');
+      tryPlay();
+      setTimeout(function(){ reveal(); }, 120);
+    } else {
+      err.classList.add('on');
+      inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
+    }
+  }
+  go.addEventListener('click', submit);
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); });
+
+  /* ---- music toggle ---- */
+  mute.addEventListener('click', function(){
+    if(playing){ song.pause(); playing = false; mute.style.opacity='.55'; }
+    else { tryPlay(); mute.style.opacity='1'; }
+  });
+
+  /* ---- reveal ---- */
+  var secs = [].slice.call(document.querySelectorAll('section'));
+  function reveal(){
+    if(!('IntersectionObserver' in window)){ secs.forEach(function(s){s.classList.add('in');}); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px', threshold:.12});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
