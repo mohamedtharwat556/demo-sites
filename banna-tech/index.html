@@ -257,6 +257,64 @@ section{position:relative}
   .reveal{opacity:1;transform:none}
 }
 
+/* ================= v2: truck hero + freight dark section + containers ================= */
+.hero__stage{margin-block:clamp(2px,.6vh,8px)}
+.hero__title h1{font-size:clamp(30px,5.1vw,86px);line-height:1.16;padding-bottom:.12em;letter-spacing:-.015em}
+.hero__fallback{display:none;place-items:center;padding-inline:4vw}
+.hero__fallback svg{width:min(80vw,900px);height:auto}
+.no3d .hero__canvas{display:none}
+.no3d .hero__fallback{display:grid}
+
+/* dark section: truck on the road line at the top */
+.services{height:280vh}
+.services__sticky{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:clamp(52px,7vh,74px)}
+.services__road{position:relative;z-index:1;pointer-events:none;flex:none;width:100%}
+.services__road svg{width:100%;height:auto;display:block}
+.services__grid{
+  position:relative;z-index:2;width:100%;flex:1;min-height:0;
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);
+  gap:clamp(24px,4vw,64px);align-items:start;
+  padding-top:clamp(10px,2vh,22px);
+}
+.services__h{font-size:clamp(24px,3.9vw,58px);line-height:1.08;margin-bottom:clamp(10px,1.8vh,20px)}
+.svc{padding:clamp(6px,.9vw,11px) 0}
+.svc__t{font-size:clamp(17px,2.05vw,28px)}
+.svc__d{font-size:clamp(11px,.86vw,13px);line-height:1.6;margin-top:4px}
+.services__h em{font-style:normal;color:var(--cream);opacity:.45}
+
+/* containers */
+.containers{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(6px,.9vw,13px);max-width:min(100%,860px);
+  margin-block:clamp(26px,5vh,54px);
+}
+.cont{position:relative;aspect-ratio:2.5/1;border-radius:2px;background-color:var(--c);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 44px -18px rgba(0,0,0,.75)}
+.cont::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,rgba(0,0,0,.12) 1px 11px)}
+.cont::after{content:"";position:absolute;inset-inline:0;bottom:0;height:7px;background:rgba(0,0,0,.28)}
+.cont:nth-child(2){transform:translateY(-6px)}
+.cont:nth-child(5){transform:translateY(-4px)}
+.cont:nth-child(7){transform:translateY(-9px)}
+.c-red{--c:#B93B2B}.c-red2{--c:#8E2F22}
+.c-blue{--c:#2440C8}.c-blue2{--c:#3A63E0}
+.c-green{--c:#1F7F55}.c-green2{--c:#2C9A69}
+.c-yellow{--c:#C99A2A}
+.c-white{--c:#E4DFD2}
+
+@media (max-width:900px){
+  .services{height:260vh}
+  .services__sticky{padding-top:clamp(54px,8vh,84px)}
+  .services__road{width:190%;margin-inline-start:-45%}
+  .services__grid{grid-template-columns:1fr;gap:14px;padding-top:8px}
+  .services__aside{display:none}
+  .services__h{font-size:clamp(22px,6.4vw,34px)}
+  .svc__t{font-size:clamp(16px,4.6vw,21px)}
+  .svc__d{font-size:11.5px}
+  .containers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+  .hero__fallback svg{width:92vw}
+}
+
 </style>
 </head>
 
@@ -303,33 +361,55 @@ section{position:relative}
     <div class="hero__stage">
       <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero__fallback" id="hero-fallback" aria-hidden="true">
-        <svg viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banna Tech">
-<polygon points="132.0,430.0 300.0,514.0 300.0,548.0 132.0,464.0" fill="#E2DACA" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="468.0,430.0 300.0,514.0 300.0,548.0 468.0,464.0" fill="#ECE6D7" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,346.0 468.0,430.0 300.0,514.0 132.0,430.0" fill="#F8F3E9" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="168.0,222.0 300.0,288.0 300.0,338.0 168.0,272.0" fill="#E2DACA" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="432.0,222.0 300.0,288.0 300.0,338.0 432.0,272.0" fill="#ECE6D7" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,156.0 432.0,222.0 300.0,288.0 168.0,222.0" fill="#F8F3E9" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="196.0,52.0 300.0,104.0 300.0,148.0 196.0,96.0" fill="#E2DACA" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="404.0,52.0 300.0,104.0 300.0,148.0 404.0,96.0" fill="#ECE6D7" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,0.0 404.0,52.0 300.0,104.0 196.0,52.0" fill="#F8F3E9" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="222.0,-93.0 300.0,-54.0 300.0,-8.0 222.0,-47.0" fill="#E2DACA" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="378.0,-93.0 300.0,-54.0 300.0,-8.0 378.0,-47.0" fill="#ECE6D7" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,-132.0 378.0,-93.0 300.0,-54.0 222.0,-93.0" fill="#F8F3E9" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="250.0,-215.0 300.0,-190.0 300.0,-140.0 250.0,-165.0" fill="#1620CC" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="350.0,-215.0 300.0,-190.0 300.0,-140.0 350.0,-165.0" fill="#1E2AFF" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,-240.0 350.0,-215.0 300.0,-190.0 250.0,-215.0" fill="#4A55FF" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="274.0,-287.0 300.0,-274.0 300.0,-248.0 274.0,-261.0" fill="#E2DACA" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="326.0,-287.0 300.0,-274.0 300.0,-248.0 326.0,-261.0" fill="#ECE6D7" stroke="#0B0B0F" stroke-opacity=".16"/>
-<polygon points="300.0,-300.0 326.0,-287.0 300.0,-274.0 274.0,-287.0" fill="#F8F3E9" stroke="#0B0B0F" stroke-opacity=".16"/>
-<line x1="90" y1="545" x2="530" y2="545" stroke="#0B0B0F" stroke-opacity=".14"/></svg>
+        <svg viewBox="0 0 1600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banna Tech">
+<ellipse cx="800" cy="241" rx="330" ry="7" fill="rgba(11,11,15,.10)"/>
+<line x1="0" y1="240" x2="1600" y2="240" stroke="rgba(11,11,15,.30)" stroke-width="1.2"/>
+<g transform="translate(300,0)">
+<rect x="180" y="92" width="480" height="98" fill="#F7F4ED" stroke="rgba(11,11,15,.18)"/>
+<line x1="196" y1="96" x2="196" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="222" y1="96" x2="222" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="248" y1="96" x2="248" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="274" y1="96" x2="274" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="300" y1="96" x2="300" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="326" y1="96" x2="326" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="352" y1="96" x2="352" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="378" y1="96" x2="378" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="404" y1="96" x2="404" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="430" y1="96" x2="430" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="456" y1="96" x2="456" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="482" y1="96" x2="482" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="508" y1="96" x2="508" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="534" y1="96" x2="534" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="560" y1="96" x2="560" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="586" y1="96" x2="586" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="612" y1="96" x2="612" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<line x1="638" y1="96" x2="638" y2="186" stroke="rgba(11,11,15,.07)" stroke-width="1"/>
+<rect x="180" y="186" width="480" height="10" fill="#CFC9BA"/>
+<rect x="180" y="92" width="7" height="98" fill="#DCD6C7"/>
+<rect x="654" y="96" width="10" height="94" fill="#E4DFD2"/>
+<path d="M672 198 L672 108 L756 108 L756 74 L700 74 L700 60 L740 60 L756 108" fill="#1E2AFF"/>
+<rect x="664" y="104" width="158" height="94" fill="#1E2AFF"/>
+<rect x="758" y="112" width="60" height="44" fill="#14141A"/>
+<rect x="700" y="116" width="52" height="36" fill="#14141A"/>
+<rect x="758" y="186" width="66" height="18" fill="#14141A"/>
+<rect x="806" y="152" width="14" height="34" fill="#9BA1A8"/>
+<rect x="678" y="152" width="60" height="34" fill="#18209E"/>
+<circle cx="230" cy="214" r="26" fill="#191920"/>
+<circle cx="230" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="302" cy="214" r="26" fill="#191920"/>
+<circle cx="302" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="700" cy="214" r="26" fill="#191920"/>
+<circle cx="700" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="782" cy="214" r="26" fill="#191920"/>
+<circle cx="782" cy="214" r="10" fill="#9BA1A8"/>
+</g></svg>
       </div>
     </div>
 
     <div class="hero__bottom">
       <div class="hero__title">
         <div class="rule"></div>
-        <h1 class="display">كل شغل شركتك<br>في <em>نظام واحد</em>.</h1>
+        <h1 class="display">كل حاجة شغلك<br>محتاجاها <em>في نظام</em>.</h1>
       </div>
       <div class="hero__aside">
         <p class="lead">مواقع، متاجر، أنظمة إدارة، وتطبيقات — مبنية على أساس صح، وبتفضل متابعة بعد التسليم.</p>
@@ -337,13 +417,54 @@ section{position:relative}
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- FREIGHT / SERVICES (dark) -->
   <section class="services" id="services">
     <div class="services__sticky">
-      <div class="services__wm" id="services-big" aria-hidden="true">بنغطي كل حاجة</div>
+      <div class="services__road" aria-hidden="true"><svg viewBox="0 0 1600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banna Tech">
+<ellipse cx="800" cy="241" rx="330" ry="7" fill="rgba(0,0,0,.45)"/>
+<line x1="0" y1="240" x2="1600" y2="240" stroke="rgba(239,234,224,.30)" stroke-width="1.2"/>
+<g transform="translate(300,0)">
+<rect x="180" y="92" width="480" height="98" fill="#F7F4ED" stroke="rgba(11,11,15,.55)"/>
+<line x1="196" y1="96" x2="196" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="222" y1="96" x2="222" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="248" y1="96" x2="248" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="274" y1="96" x2="274" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="300" y1="96" x2="300" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="326" y1="96" x2="326" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="352" y1="96" x2="352" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="378" y1="96" x2="378" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="404" y1="96" x2="404" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="430" y1="96" x2="430" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="456" y1="96" x2="456" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="482" y1="96" x2="482" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="508" y1="96" x2="508" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="534" y1="96" x2="534" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="560" y1="96" x2="560" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="586" y1="96" x2="586" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="612" y1="96" x2="612" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<line x1="638" y1="96" x2="638" y2="186" stroke="rgba(11,11,15,.10)" stroke-width="1"/>
+<rect x="180" y="186" width="480" height="10" fill="#CFC9BA"/>
+<rect x="180" y="92" width="7" height="98" fill="#DCD6C7"/>
+<rect x="654" y="96" width="10" height="94" fill="#E4DFD2"/>
+<path d="M672 198 L672 108 L756 108 L756 74 L700 74 L700 60 L740 60 L756 108" fill="#1E2AFF"/>
+<rect x="664" y="104" width="158" height="94" fill="#1E2AFF"/>
+<rect x="758" y="112" width="60" height="44" fill="#14141A"/>
+<rect x="700" y="116" width="52" height="36" fill="#14141A"/>
+<rect x="758" y="186" width="66" height="18" fill="#14141A"/>
+<rect x="806" y="152" width="14" height="34" fill="#9BA1A8"/>
+<rect x="678" y="152" width="60" height="34" fill="#18209E"/>
+<circle cx="230" cy="214" r="26" fill="#191920"/>
+<circle cx="230" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="302" cy="214" r="26" fill="#191920"/>
+<circle cx="302" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="700" cy="214" r="26" fill="#191920"/>
+<circle cx="700" cy="214" r="10" fill="#9BA1A8"/>
+<circle cx="782" cy="214" r="26" fill="#191920"/>
+<circle cx="782" cy="214" r="10" fill="#9BA1A8"/>
+</g></svg></div>
       <div class="wrap services__grid">
         <div class="services__main">
-          <h2 class="services__h">بنغطي كل حاجة</h2>
+          <h2 class="services__h">كل حاجة شغلك<br>محتاجاها. <em>في مكان واحد.</em></h2>
           <div class="services__list" id="svc-list">
             <article class="svc is-on">
               <span class="svc__no">01</span>
@@ -385,6 +506,7 @@ section{position:relative}
         <div class="services__aside">
           <span class="mono-sm ar">الخدمات / Services</span>
           <p class="lead lead--d">كل خدمة بتتبني لوحدها، وبتتركب مع بعض. نظامك بيكبر مع شغلك، مش بيقف عند أول نسخة.</p>
+          <a class="pill pill--d" href="#work">شوف الأعمال</a>
         </div>
       </div>
     </div>
@@ -410,13 +532,23 @@ section{position:relative}
     </div>
   </section>
 
-  <!-- SYSTEMS -->
+  <!-- CONTAINERS -->
   <section class="systems" id="systems">
     <div class="systems__glow" aria-hidden="true"></div>
     <div class="wrap systems__grid">
       <div class="systems__head">
         <span class="mono-sm ar" style="color:#8FA0FF">الأنظمة / Systems</span>
         <span class="mono-sm">ERP · SaaS · Dashboards</span>
+      </div>
+      <div class="containers" aria-hidden="true">
+        <div class="cont c-red"><span></span></div>
+        <div class="cont c-blue"><span></span></div>
+        <div class="cont c-green"><span></span></div>
+        <div class="cont c-white"><span></span></div>
+        <div class="cont c-yellow"><span></span></div>
+        <div class="cont c-blue2"><span></span></div>
+        <div class="cont c-red2"><span></span></div>
+        <div class="cont c-green2"><span></span></div>
       </div>
       <h2>كل اللي بيحصل في شغلك<br><em>في شاشة واحدة.</em></h2>
       <div class="systems__cols">
@@ -572,9 +704,6 @@ section{position:relative}
   /* ---------- services scroll ---------- */
   var svcSection = document.getElementById('services');
   var svcItems = [].slice.call(document.querySelectorAll('.svc'));
-  var svcBig = document.getElementById('services-big');
-
-  /* ---------- statement words ---------- */
   var stmtWords = [].slice.call(document.querySelectorAll('#stmt span'));
 
   function onScroll() {
@@ -583,198 +712,223 @@ section{position:relative}
     nav.classList.toggle('on-dark', inDark());
     if (cue) cue.classList.toggle('is-hidden', y > window.innerHeight * 0.35);
 
-    if (svcSection) {
+    if (svcSection && svcItems.length) {
       var total = svcSection.offsetHeight - window.innerHeight;
       var p = total > 0 ? Math.min(1, Math.max(0, -svcSection.getBoundingClientRect().top / total)) : 0;
       var idx = Math.min(svcItems.length - 1, Math.floor(p * svcItems.length * 0.999));
       for (var i = 0; i < svcItems.length; i++) svcItems[i].classList.toggle('is-on', i === idx);
-      if (svcBig && !reduce) svcBig.style.transform = 'translateX(' + ((p - 0.5) * -90).toFixed(1) + 'px)';
     }
-
-    if (stmtWords.length) {
-      var h2 = document.getElementById('stmt');
-      var r = h2.getBoundingClientRect();
-      var prog = (window.innerHeight * 0.85 - r.top) / (r.height + window.innerHeight * 0.5);
-      prog = Math.min(1, Math.max(0, prog));
-      var lit = Math.round(prog * stmtWords.length);
-      for (var j = 0; j < stmtWords.length; j++) stmtWords[j].classList.toggle('lit', j < lit);
-    }
+    if (window.__heroScroll) window.__heroScroll(y);
   }
-
-  var ticking = false;
-  function requestScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { onScroll(); ticking = false; });
-  }
-  window.addEventListener('scroll', requestScroll, { passive: true });
-  window.addEventListener('resize', requestScroll);
+  window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- reveals ---------- */
-  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
+  /* ---------- reveal ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    [].forEach.call(document.querySelectorAll('.reveal'), function (el) { io.observe(el); });
   } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
+    [].forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- hero 3D ---------- */
-  function fallback() { document.body.classList.add('no-webgl'); }
+  /* ---------- hero 3D truck ---------- */
+  var canvas = document.getElementById('hero-canvas');
+  var stage = canvas ? canvas.parentElement : null;
 
   function initHero() {
-    var canvas = document.getElementById('hero-canvas');
-    if (!canvas || reduce) return fallback();
-    if (!window.THREE) return fallback();
+    if (!canvas || !stage || !window.THREE) return false;
     var renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    } catch (err) { return fallback(); }
-
-    var W = canvas.clientWidth || window.innerWidth;
-    var H = canvas.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(W, H, false);
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    } catch (err) { return false; }
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     var scene = new THREE.Scene();
-    scene.background = null;
-    var camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 120);
+    var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
 
-    var CREAM = 0xfbf6ec, BLUE = 0x1e2aff, EDGE = 0x0b0b0f;
-    var group = new THREE.Group();
-    scene.add(group);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe4dccb, 1.05));
+    var key = new THREE.DirectionalLight(0xffffff, 2.1);
+    key.position.set(7, 13, 9);
+    key.castShadow = true;
+    key.shadow.mapSize.width = 1024;
+    key.shadow.mapSize.height = 1024;
+    key.shadow.camera.left = -14; key.shadow.camera.right = 14;
+    key.shadow.camera.top = 12; key.shadow.camera.bottom = -12;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 46;
+    key.shadow.radius = 3;
+    key.shadow.bias = -0.0012;
+    scene.add(key);
+    var fill = new THREE.DirectionalLight(0xdfe6ff, 0.5);
+    fill.position.set(-9, 5, 7);
+    scene.add(fill);
 
-    var defs = [
-      { s: [3.4, 0.5, 3.4], y: 0.25, c: CREAM, o: [0, 0] },
-      { s: [2.7, 0.85, 2.7], y: 0.975, c: CREAM, o: [0.16, -0.1] },
-      { s: [2.1, 0.7, 2.1], y: 1.8, c: CREAM, o: [-0.14, 0.08] },
-      { s: [1.6, 0.75, 1.6], y: 2.575, c: CREAM, o: [0.1, 0.14] },
-      { s: [1.05, 0.85, 1.05], y: 3.425, c: BLUE, o: [-0.06, -0.1] },
-      { s: [0.52, 0.52, 0.52], y: 4.35, c: CREAM, float: true, o: [0.02, 0.02] }
-    ];
-
-    var blocks = [];
-    defs.forEach(function (d, i) {
-      var geo = new THREE.BoxGeometry(d.s[0], d.s[1], d.s[2]);
-      var mat = new THREE.MeshStandardMaterial({
-        color: d.c,
-        roughness: d.c === BLUE ? 0.42 : 0.78,
-        metalness: d.c === BLUE ? 0.12 : 0.02
-      });
-      var mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(d.o ? d.o[0] : 0, d.y, d.o ? d.o[1] : 0);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      var edges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(geo),
-        new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: d.c === BLUE ? 0.22 : 0.15 })
-      );
-      mesh.add(edges);
-      group.add(mesh);
-      blocks.push({ mesh: mesh, base: d.y, bx: d.o ? d.o[0] : 0, bz: d.o ? d.o[1] : 0, i: i, float: !!d.float });
-    });
-
-    var ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(60, 60),
-      new THREE.ShadowMaterial({ opacity: 0.16, color: 0x0b0b0f })
-    );
+    // ground (shadow catcher) + thin road line
+    var ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.ShadowMaterial({ opacity: 0.24 }));
     ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc5b0, 0.9));
-    var key = new THREE.DirectionalLight(0xffffff, 2.3);
-    key.position.set(6, 12, 8);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.left = -8; key.shadow.camera.right = 8;
-    key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
-    key.shadow.camera.near = 0.5; key.shadow.camera.far = 40;
-    key.shadow.bias = -0.0006;
-    scene.add(key);
-    var fill = new THREE.DirectionalLight(0xffffff, 0.5);
-    fill.position.set(-8, 5, -4);
-    scene.add(fill);
+    var road = new THREE.Mesh(new THREE.BoxGeometry(140, 0.035, 0.07), new THREE.MeshBasicMaterial({ color: 0x111116 }));
+    road.position.set(0, 0.018, 0);
+    scene.add(road);
 
-    function resize() {
-      var w = canvas.clientWidth || window.innerWidth;
-      var h = canvas.clientHeight || window.innerHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      var mobile = w < 760;
-      camera.fov = mobile ? 38 : 30;
-      camera.position.set(0, mobile ? 4.2 : 4.1, mobile ? 11.1 : 12.9);
-      camera.lookAt(0, 2.2, 0);
-      camera.updateProjectionMatrix();
-      group.scale.setScalar(mobile ? 0.92 : 1);
+    var white = new THREE.MeshStandardMaterial({ color: 0xf4f1e9, roughness: 0.66, metalness: 0.02 });
+    var whiteTop = new THREE.MeshStandardMaterial({ color: 0xfdfbf6, roughness: 0.72, metalness: 0.02 });
+    var blueTop = new THREE.MeshStandardMaterial({ color: 0x3a45ff, roughness: 0.34, metalness: 0.12 });
+    var white6 = [white, white, whiteTop, white, white, white];
+    var blue6 = [blue, blue, blueTop, blue, blue, blue];
+    var blue = new THREE.MeshStandardMaterial({ color: 0x1e2aff, roughness: 0.34, metalness: 0.12 });
+    var dark = new THREE.MeshStandardMaterial({ color: 0x191920, roughness: 0.48, metalness: 0.08 });
+    var grey = new THREE.MeshStandardMaterial({ color: 0x9ba1a8, roughness: 0.42, metalness: 0.35 });
+
+    var truck = new THREE.Group();
+    truck.position.set(0, 0, 0);
+    scene.add(truck);
+
+    function bx(w, h, d, mat, x, y, z, parent) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = true; m.receiveShadow = true;
+      (parent || truck).add(m);
+      return m;
     }
-    resize();
-    window.addEventListener('resize', resize);
 
-    var px = 0, py = 0, tx = 0, ty = 0;
-    window.addEventListener('pointermove', function (e) {
-      tx = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      ty = (e.clientY / window.innerHeight - 0.5) * 0.28;
+    // ---- trailer ----
+    var bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(6.2, 2.2, 2.44), white6);
+    bodyMesh.position.set(-3.35, 1.95, 0);
+    bodyMesh.castShadow = true; bodyMesh.receiveShadow = true;
+    truck.add(bodyMesh);
+    bx(6.4, 0.16, 1.24, dark, -3.35, 0.80, 0);        // chassis rail
+    bx(6.2, 0.1, 2.46, grey, -3.35, 0.89, 0);         // skirt
+    bx(0.07, 2.1, 2.3, dark, -6.47, 1.95, 0);         // rear door frame
+    bx(6.22, 0.09, 2.46, grey, -3.35, 3.02, 0);       // roof edge
+    for (var i = 0; i < 13; i++) {                    // corrugation ribs
+      var rx = -6.05 + i * 0.44;
+      bx(0.035, 2.0, 0.03, white, rx, 1.95, 1.23);
+      bx(0.035, 2.0, 0.03, white, rx, 1.95, -1.23);
+    }
+
+    // ---- cab ----
+    var cabMesh = new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.62, 2.36), blue6);
+    cabMesh.position.set(0.78, 1.66, 0);
+    cabMesh.castShadow = true; cabMesh.receiveShadow = true;
+    truck.add(cabMesh);
+    bx(1.52, 0.56, 2.06, blue, 0.66, 2.72, 0);        // roof fairing
+    bx(0.1, 0.62, 1.94, dark, 1.71, 2.32, 0);         // windscreen
+    bx(1.06, 0.5, 0.07, dark, 1.06, 2.28, 1.19);      // side glass
+    bx(1.06, 0.5, 0.07, dark, 1.06, 2.28, -1.19);
+    bx(0.3, 0.44, 2.32, dark, 1.78, 1.06, 0);         // bumper
+    bx(0.07, 0.46, 1.7, grey, 1.74, 1.62, 0);         // grille
+
+    // ---- wheels ----
+    var wheels = [];
+    function wheel(x) {
+      [-1.02, 1.02].forEach(function (z) {
+        var w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.32, 26), dark);
+        w.rotation.x = Math.PI / 2;
+        w.position.set(x, 0.45, z);
+        w.castShadow = true;
+        truck.add(w);
+        wheels.push(w);
+        var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.34, 18), grey);
+        hub.rotation.x = Math.PI / 2;
+        hub.position.set(x, 0.45, z);
+        truck.add(hub);
+      });
+    }
+    [0.98, -0.72, -4.5, -5.38].forEach(wheel);
+
+    var lookAt = new THREE.Vector3(-0.9, 1.45, 0);
+    var base = new THREE.Vector3(3.0, 2.9, 9.2);
+    var mx = 0, my = 0, cmx = 0, cmy = 0, sp = 0, csp = 0;
+
+    function frame() {
+      var w = stage.clientWidth || 1, h = stage.clientHeight || 1;
+      var a = w / h;
+      camera.aspect = a;
+      if (a > 1.15) {
+        base.set(3.9, 4.0, 6.3);
+        lookAt.set(-1.35, 1.55, 0);
+      } else {
+        base.set(3.2, 5.2, 16.6);
+        lookAt.set(-0.8, 1.25, 0);
+      }
+      renderer.setSize(w, h, false);
+      camera.position.copy(base);
+      camera.lookAt(lookAt);
+      camera.updateProjectionMatrix();
+    }
+    frame();
+    window.addEventListener('resize', frame);
+
+    window.addEventListener('mousemove', function (e) {
+      mx = (e.clientX / window.innerWidth - 0.5);
+      my = (e.clientY / window.innerHeight - 0.5);
     }, { passive: true });
 
-    var hero = document.getElementById('hero');
-    var start = performance.now();
+    window.__heroScroll = function (y) {
+      var p = Math.min(1, Math.max(0, y / (window.innerHeight || 1)));
+      sp = p;
+    };
 
-    function frame(now) {
-      var t = (now - start) / 1000;
-      px += (tx - px) * 0.06;
-      py += (ty - py) * 0.06;
+    var t0 = performance.now();
+    function loop(now) {
+      var t = (now - t0) / 1000;
+      cmx += (mx - cmx) * 0.06;
+      cmy += (my - cmy) * 0.06;
+      csp += (sp - csp) * 0.08;
 
-      var hp = 0;
-      if (hero) {
-        var hr = hero.getBoundingClientRect();
-        hp = Math.min(1, Math.max(0, -hr.top / (hr.height || 1)));
-      }
-
-      group.rotation.y = -0.42 + Math.sin(t * 0.16) * 0.16 + px * 0.7 + hp * 0.9;
-      group.rotation.x = py * 0.35;
-      group.position.y = -hp * 0.7;
-
-      blocks.forEach(function (b) {
-        if (b.float) {
-          b.mesh.position.y = b.base + Math.sin(t * 0.9) * 0.09 + hp * 0.5;
-          b.mesh.rotation.y = t * 0.35;
-          b.mesh.rotation.x = Math.sin(t * 0.5) * 0.2;
-        } else {
-          b.mesh.position.y = b.base + hp * 0.14 * b.i;
-          b.mesh.position.x = b.bx * (1 + hp * 0.5);
-          b.mesh.position.z = b.bz * (1 + hp * 0.5);
-        }
-      });
-
-      camera.position.y = (window.innerWidth < 760 ? 4.2 : 4.1) + hp * 1.1;
-      camera.lookAt(0, 2.2 + hp * 0.2, 0);
-
+      var idle = reduce ? 0 : Math.sin(t * 0.5) * 0.05;
+      truck.rotation.y = -0.20 + cmx * 0.20;
+      truck.position.x = csp * 4.2 + idle * 0.4;
+      truck.position.z = cmy * 0.5;
+      camera.position.set(
+        base.x + cmx * 0.9,
+        base.y - cmy * 0.7 + csp * 1.1,
+        base.z
+      );
+      camera.lookAt(lookAt.x + csp * 1.4, lookAt.y, lookAt.z);
       renderer.render(scene, camera);
-      requestAnimationFrame(frame);
+      requestAnimationFrame(loop);
     }
-
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) start = performance.now() - 1;
-    });
-    requestAnimationFrame(frame);
+    requestAnimationFrame(loop);
+    document.body.classList.add('has3d');
+    return true;
   }
 
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    setTimeout(initHero, 0);
-  } else {
-    window.addEventListener('DOMContentLoaded', initHero);
-  }
-  window.addEventListener('load', function () { if (!window.__heroStarted) { window.__heroStarted = true; } });
+  // vector hero (deterministic across browsers): no WebGL dependency
+  document.body.classList.add('no3d');
+
+  (function () {
+    var fb = document.getElementById('hero-fallback');
+    var svg = fb ? fb.querySelector('svg') : null;
+    if (!svg) return;
+    var mx = 0, my = 0, cmx = 0, cmy = 0, sc = 0, csc = 0;
+    window.addEventListener('mousemove', function (e) {
+      mx = (e.clientX / window.innerWidth - 0.5);
+      my = (e.clientY / window.innerHeight - 0.5);
+    }, { passive: true });
+    window.__heroScroll = function (y) {
+      sc = Math.min(1, Math.max(0, y / (window.innerHeight || 1)));
+    };
+    function tick() {
+      cmx += (mx - cmx) * 0.07;
+      cmy += (my - cmy) * 0.07;
+      csc += (sc - csc) * 0.09;
+      var tx = cmx * 26 - csc * 60;
+      var ty = cmy * 10 - csc * 26;
+      var s = 1 + csc * 0.1;
+      svg.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(3) + ')';
+      requestAnimationFrame(tick);
+    }
+    if (!reduce) requestAnimationFrame(tick);
+  })();
 })();
 </script>
 </body>
