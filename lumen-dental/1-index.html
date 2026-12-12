@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Dental Studio — Gentle dentistry in Brighton</title>
+<meta name="description" content="Lumen Dental Studio in Brighton: check-ups, whitening, veneers, implants and clear aligners. Same-week appointments, clear quotes, open Saturdays.">
+<meta name="theme-color" content="#0f2a27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2a27;
+  --ink-soft:#3d5651;
+  --teal:#177069;
+  --teal-dark:#0f5a54;
+  --cream:#fbf8f2;
+  --sand:#efe6d8;
+  --line:#e3dccd;
+  --gold:#b98a4e;
+  --white:#fff;
+  --radius:18px;
+  --shadow:0 18px 45px -28px rgba(15,42,39,.45);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+html[lang="ar"] body{font-family:"Tajawal","Inter",system-ui,sans-serif;line-height:1.75}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.12;margin:0}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"Tajawal",system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.3}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:14px;
+}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:.82rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 24px;border-radius:999px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease;
+  font-family:inherit;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:#fff}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,248,242,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(227,220,205,.7);
+}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.brand .mark{
+  width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--cream);
+  display:grid;place-items:center;font-family:"Fraunces",serif;font-size:1.05rem;
+}
+.brand small{display:block;font-weight:400;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+html[lang="ar"] .brand small{letter-spacing:0;text-transform:none;font-size:.72rem}
+.nav{display:none;gap:26px;font-size:.9rem;color:var(--ink-soft)}
+.nav a:hover{color:var(--teal)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.lang-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:600;
+  cursor:pointer;font-family:inherit;
+}
+.lang-btn:hover{border-color:var(--teal);color:var(--teal)}
+.head-call{
+  display:none;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--teal);
+}
+.head-call svg{width:16px;height:16px}
+.head-book{display:none;padding:11px 18px;font-size:.86rem}
+
+/* hero */
+.hero{padding:34px 0 44px}
+.hero-grid{display:grid;gap:28px}
+.hero h1{font-size:clamp(2.15rem,7.2vw,3.6rem)}
+.hero .lede{color:var(--ink-soft);font-size:1.03rem;margin-top:16px;max-width:34ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-cta{flex-direction:column}
+.hero-cta .btn{width:100%;padding:15px 18px}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.hero-figure figcaption{
+  position:absolute;inset-inline-start:14px;bottom:14px;
+  background:rgba(15,42,39,.82);color:#fff;border-radius:999px;
+  padding:8px 14px;font-size:.76rem;backdrop-filter:blur(6px);
+}
+.trust{
+  display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;padding-top:20px;
+  border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft);
+}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust b{color:var(--ink);font-weight:600}
+.stars{color:var(--gold);letter-spacing:1px;font-size:.85rem}
+
+/* generic section */
+section{padding:56px 0}
+.section-head{max-width:36ch}
+.section-head h2{font-size:clamp(1.7rem,5.2vw,2.5rem)}
+.section-head p{color:var(--ink-soft);margin-top:12px}
+.section-alt{background:var(--white);border-block:1px solid var(--line)}
+
+/* services */
+.services{display:grid;gap:12px;margin-top:30px}
+.service{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;transition:border-color .18s ease,transform .18s ease;
+}
+.service:hover{border-color:#cfc4ae;transform:translateY(-2px)}
+.service .ico{
+  width:38px;height:38px;border-radius:12px;background:var(--sand);color:var(--teal);
+  display:grid;place-items:center;margin-bottom:14px;
+}
+.service .ico svg{width:19px;height:19px}
+.service h3{font-size:1.12rem;margin-bottom:7px}
+.service p{font-size:.9rem;color:var(--ink-soft)}
+.service .from{display:block;margin-top:12px;font-size:.78rem;color:var(--gold);font-weight:600}
+
+/* about */
+.about-grid{display:grid;gap:28px;align-items:center}
+.about-figure{align-self:center}
+.about-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 22%}
+.about-copy h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:16px}
+.about-copy p{color:var(--ink-soft);margin-bottom:14px}
+.about-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.about-list li{display:flex;gap:11px;font-size:.93rem}
+.about-list svg{width:18px;height:18px;color:var(--teal);flex:none;margin-top:3px}
+.sign{margin-top:26px;display:flex;align-items:center;gap:13px}
+.sign .who{font-weight:600;font-size:.93rem}
+.sign .role{font-size:.8rem;color:var(--ink-soft)}
+
+/* reviews */
+.reviews{display:grid;gap:14px;margin-top:30px}
+.review{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.review .stars{margin-bottom:10px;display:block}
+.review p{font-size:.94rem;color:var(--ink)}
+.review .by{margin-top:16px;font-size:.8rem;color:var(--ink-soft)}
+.review .by b{color:var(--ink);font-weight:600}
+.review-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.86rem;color:var(--ink-soft)}
+.review-foot a{color:var(--teal);font-weight:600;border-bottom:1px solid rgba(23,112,105,.3)}
+
+/* find us */
+.find-grid{display:grid;gap:24px;margin-top:30px}
+.map-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--sand);min-height:280px}
+.map-card iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+.info-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.info-card h3{font-size:1.1rem;margin-bottom:14px}
+.info-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.info-row:last-of-type{border-bottom:0}
+.info-row svg{width:17px;height:17px;color:var(--teal);flex:none;margin-top:3px}
+.info-row b{display:block;font-weight:600;font-size:.86rem}
+.info-row span{color:var(--ink-soft)}
+.info-card .btn{margin-top:16px;width:100%}
+
+/* booking */
+.book{background:var(--ink);color:var(--cream);border-radius:26px;padding:32px 22px;margin:8px 0}
+.book-grid{display:grid;gap:26px}
+.book h2{color:var(--cream);font-size:clamp(1.7rem,5vw,2.4rem)}
+.book p.lede{color:#b9cbc6;margin-top:12px;font-size:.95rem}
+.book-points{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px;font-size:.9rem;color:#cddbd6}
+.book-points li{display:flex;gap:10px}
+.book-points svg{width:17px;height:17px;color:#7fc4b8;flex:none;margin-top:3px}
+.form{background:#163733;border:1px solid #24504a;border-radius:18px;padding:20px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#9fb6b1;margin-bottom:6px}
+html[lang="ar"] .field label{letter-spacing:0;text-transform:none;font-size:.84rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 14px;border-radius:11px;border:1px solid #2c5b54;
+  background:#0f2a27;color:#fff;font-family:inherit;font-size:.94rem;
+}
+.field input::placeholder,.field textarea::placeholder{color:#6f8b86}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #3f8f84;outline-offset:1px}
+.field textarea{min-height:84px;resize:vertical}
+.form .btn{width:100%;margin-top:6px;background:#7fc4b8;color:#0f2a27}
+.form .btn:hover{background:#96d3c7}
+.form small{display:block;margin-top:12px;font-size:.75rem;color:#8fa8a3;text-align:center}
+.form-done{display:none;text-align:center;padding:26px 10px}
+.form-done.show{display:block}
+.form-done .tick{
+  width:48px;height:48px;border-radius:50%;background:#7fc4b8;color:#0f2a27;
+  display:grid;place-items:center;margin:0 auto 14px;
+}
+.form-done h3{color:var(--cream);font-size:1.25rem;margin-bottom:8px}
+.form-done p{color:#b9cbc6;font-size:.9rem}
+
+/* footer */
+.site-foot{background:var(--white);border-top:1px solid var(--line);padding:44px 0 96px}
+.foot-grid{display:grid;gap:26px}
+.foot-brand p{color:var(--ink-soft);font-size:.88rem;margin-top:12px;max-width:32ch}
+.foot-col h4{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+html[lang="ar"] .foot-col h4{letter-spacing:0;text-transform:none;font-size:.85rem}
+.foot-col a,.foot-col p{display:block;font-size:.89rem;color:var(--ink-soft);margin-bottom:9px}
+.foot-col a:hover{color:var(--teal)}
+.foot-bottom{
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+  font-size:.78rem;color:#7d8f8a;
+}
+
+/* mobile sticky bar */
+.mobile-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,248,242,.95);border-top:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+.mobile-bar .btn{flex:1;padding:13px 12px;font-size:.88rem}
+
+/* RTL */
+html[dir="rtl"] .hero-figure figcaption{inset-inline-start:auto;inset-inline-end:14px}
+
+/* larger screens */
+@media (min-width:700px){
+  .hero{padding:52px 0 60px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+  .hero-cta{flex-direction:row}
+  .hero-cta .btn{width:auto}
+  .services{grid-template-columns:repeat(2,1fr);gap:14px}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .find-grid{grid-template-columns:1.1fr .9fr}
+  .about-grid{grid-template-columns:.85fr 1fr;gap:44px}
+  .book{padding:44px}
+  .book-grid{grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .site-foot{padding-bottom:44px}
+  .mobile-bar{display:none}
+}
+@media (min-width:960px){
+  .nav{display:flex}
+  .head-call{display:inline-flex}
+  .head-book{display:inline-flex}
+  .services{grid-template-columns:repeat(3,1fr)}
+  .head-inner{height:74px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="mark">L</span>
+      <span>
+        <span data-i18n="brand">Lumen Dental</span>
+        <small data-i18n="brandSub">Studio · Brighton</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#services" data-i18n="navServices">Treatments</a>
+      <a href="#about" data-i18n="navAbout">The studio</a>
+      <a href="#reviews" data-i18n="navReviews">Reviews</a>
+      <a href="#visit" data-i18n="navVisit">Find us</a>
+    </nav>
+    <div class="head-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <a class="head-call" href="tel:+441273555014">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0-.6.4-1 1-1h2.6c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1L7.5 10c.9 2.2 2.3 3.6 4.5 4.5l1.2-1.5c.2-.3.6-.4 1-.3l3 .8c.5.1.8.5.8 1V17c0 .6-.4 1-1 1h-1C9.6 18 4 12.4 4 6V5z"/></svg>
+        01273 555 014
+      </a>
+      <a class="btn btn-primary head-book" href="#book" data-i18n="bookCta">Book an appointment</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="heroEyebrow">NHS &amp; private · Brighton</p>
+        <h1 data-i18n="heroTitle">Dentistry that fits around your life.</h1>
+        <p class="lede" data-i18n="heroLede">Same-week appointments, clear prices before anything starts, and a team that explains each step. Open Saturdays.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book" data-i18n="heroPrimary">Book an appointment</a>
+          <a class="btn btn-ghost" href="tel:+441273555014" data-i18n="heroSecondary">Call the studio</a>
+        </div>
+        <div class="trust">
+          <span><span class="stars">★★★★★</span> <b>4.9</b> <span data-i18n="trustReviews">312 Google reviews</span></span>
+          <span data-i18n="trustSame">Same-week emergency slots</span>
+          <span data-i18n="trustInsurance">Most insurers accepted</span>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="hero.jpg" alt="Reception of Lumen Dental Studio" width="1600" height="900">
+        <figcaption data-i18n="heroCaption">14 Marina Walk, Brighton</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="services" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="servicesEyebrow">Treatments</p>
+        <h2 data-i18n="servicesTitle">Everything under one roof.</h2>
+        <p data-i18n="servicesLede">From a routine clean to a full smile rebuild. Every plan comes with a written quote before we begin.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c3 0 5 1.6 5 4.2 0 2.4-.9 3.4-.9 5.8 0 2.6-.6 5-2 5-1.1 0-1.4-1.6-2.1-1.6S10.9 18 9.9 18c-1.4 0-2-2.4-2-5 0-2.4-.9-3.4-.9-5.8C7 4.6 9 3 12 3z"/></svg></div>
+          <h3 data-i18n="s1t">Check-ups &amp; hygiene</h3>
+          <p data-i18n="s1p">A 30-minute exam, scale and polish, with digital X-rays only when they are needed.</p>
+          <span class="from" data-i18n="s1f">From £65</span>
+        </article>
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/></svg></div>
+          <h3 data-i18n="s2t">Teeth whitening</h3>
+          <p data-i18n="s2p">In-chair whitening in a single visit, or take-home trays if you would rather go gradually.</p>
+          <span class="from" data-i18n="s2f">From £295</span>
+        </article>
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15l4-6 4 3 4-7 4 10"/><path d="M4 19h16"/></svg></div>
+          <h3 data-i18n="s3t">Veneers &amp; bonding</h3>
+          <p data-i18n="s3p">Repair chips and close small gaps, with a digital preview of the result before we touch a tooth.</p>
+          <span class="from" data-i18n="s3f">From £340 per tooth</span>
+        </article>
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c2 0 3 1.2 3 2.6 0 2-.6 3-.6 5.4 0 2.4-.5 4-1.4 4-.8 0-1-1.4-1-1.4s-.2 1.4-1 1.4c-.9 0-1.4-1.6-1.4-4C9 9.6 8.4 8.6 8.4 6.6 8.4 5.2 10 4 12 4z"/><path d="M9 9h6"/></svg></div>
+          <h3 data-i18n="s4t">Dental implants</h3>
+          <p data-i18n="s4p">Single teeth or full arches, planned with a CBCT scan and placed by our implant surgeon.</p>
+          <span class="from" data-i18n="s4f">From £1,950</span>
+        </article>
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="7" width="16" height="10" rx="5"/><path d="M9 7v10M15 7v10"/></svg></div>
+          <h3 data-i18n="s5t">Clear aligners</h3>
+          <p data-i18n="s5p">Straighten teeth without braces, with a 3D plan and check-ins every six weeks.</p>
+          <span class="from" data-i18n="s5f">From £2,400</span>
+        </article>
+        <article class="service">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="3.2"/><path d="M6 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg></div>
+          <h3 data-i18n="s6t">Children's dentistry</h3>
+          <p data-i18n="s6p">Free check-ups for under-18s on the NHS, and a first visit that is mostly about saying hello.</p>
+          <span class="from" data-i18n="s6f">NHS free</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <figure class="about-figure">
+        <img src="dentist.jpg" alt="Dr Maya Ellison at Lumen Dental Studio" width="900" height="1125">
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow" data-i18n="aboutEyebrow">The studio</p>
+        <h2 data-i18n="aboutTitle">Small practice. Long appointments.</h2>
+        <p data-i18n="aboutP1">Lumen opened in 2016 with two chairs and a simple rule: nobody gets rushed. Appointments run at 40 minutes, so there is time for questions and for the anaesthetic to actually work.</p>
+        <p data-i18n="aboutP2">Dr Maya Ellison leads the clinical team after twelve years in hospital and private practice. Everything is done in-house, from hygiene to implants, so you are not sent across town for the next step.</p>
+        <ul class="about-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="aboutL1">Written quote before treatment starts — no surprises at the desk.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="aboutL2">Nervous patients welcome: longer slots, sedation available.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="aboutL3">Evening appointments on Tuesdays and Thursdays until 8pm.</span></li>
+        </ul>
+        <div class="sign">
+          <div>
+            <div class="who">Dr Maya Ellison</div>
+            <div class="role" data-i18n="aboutRole">Principal dentist · GDC 184 552</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="reviewsEyebrow">Reviews</p>
+        <h2 data-i18n="reviewsTitle">312 reviews, 4.9 average.</h2>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <span class="stars">★★★★★</span>
+          <p data-i18n="r1p">"I had put off the dentist for six years. They talked me through every bit and I genuinely did not feel a thing. Booked my next clean before I left."</p>
+          <div class="by"><b>Hannah R.</b> · <span data-i18n="r1m">2 weeks ago</span></div>
+        </article>
+        <article class="review">
+          <span class="stars">★★★★★</span>
+          <p data-i18n="r2p">"Chipped a tooth on a Saturday morning and they fitted me in the same day. Fixed properly, and the price was exactly what they quoted."</p>
+          <div class="by"><b>Daniel K.</b> · <span data-i18n="r2m">1 month ago</span></div>
+        </article>
+        <article class="review">
+          <span class="stars">★★★★★</span>
+          <p data-i18n="r3p">"My daughter is eight and actually asks when she can go back. That tells you everything about how they treat children here."</p>
+          <div class="by"><b>Priya S.</b> · <span data-i18n="r3m">1 month ago</span></div>
+        </article>
+      </div>
+      <div class="review-foot">
+        <span data-i18n="reviewsFoot">Rated 4.9 out of 5 from 312 Google reviews.</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Lumen+Dental+Studio+Brighton" target="_blank" rel="noopener" data-i18n="reviewsLink">Read them on Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="visitEyebrow">Find us</p>
+        <h2 data-i18n="visitTitle">Two minutes from Brighton Marina.</h2>
+        <p data-i18n="visitLede">Street parking on Marina Walk, and the 7 and 21 buses stop on the corner.</p>
+      </div>
+      <div class="find-grid">
+        <div class="map-card">
+          <iframe title="Map of Lumen Dental Studio" loading="lazy" src="https://www.google.com/maps?q=Brighton+Marina,+Brighton,+UK&amp;z=15&amp;output=embed"></iframe>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="infoTitle">Opening hours</h3>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <div><b data-i18n="hoursWeek">Monday – Friday</b><span>8:30 – 18:00</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <div><b data-i18n="hoursTueThu">Tuesday &amp; Thursday</b><span data-i18n="hoursLate">Open until 20:00</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <div><b data-i18n="hoursSat">Saturday</b><span>9:00 – 14:00</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <div><b data-i18n="infoAddress">Address</b><span>14 Marina Walk, Brighton BN2 1AA</span></div>
+          </div>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lumen+Dental+Studio+Brighton" target="_blank" rel="noopener" data-i18n="infoDirections">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:0">
+    <div class="wrap">
+      <div class="book">
+        <div class="book-grid">
+          <div>
+            <p class="eyebrow" data-i18n="bookEyebrow">Appointments</p>
+            <h2 data-i18n="bookTitle">Book in under a minute.</h2>
+            <p class="lede" data-i18n="bookLede">Send your details and we will confirm by phone or WhatsApp within one working hour. If it is urgent, call us instead — we keep slots free every day for pain.</p>
+            <ul class="book-points">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="bookP1">No deposit needed to book.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="bookP2">Free to move your appointment with 24 hours' notice.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span data-i18n="bookP3">Most insurers billed directly.</span></li>
+            </ul>
+          </div>
+          <form class="form" id="bookForm" novalidate>
+            <div id="formFields">
+              <div class="field">
+                <label for="fName" data-i18n="fName">Your name</label>
+                <input id="fName" name="name" type="text" required data-i18n-ph="fNamePh" placeholder="Full name">
+              </div>
+              <div class="field">
+                <label for="fPhone" data-i18n="fPhone">Phone or email</label>
+                <input id="fPhone" name="contact" type="text" required data-i18n-ph="fPhonePh" placeholder="How should we reach you?">
+              </div>
+              <div class="field">
+                <label for="fService" data-i18n="fService">Treatment</label>
+                <select id="fService" name="service">
+                  <option data-i18n="optCheck">Check-up &amp; hygiene</option>
+                  <option data-i18n="optWhite">Teeth whitening</option>
+                  <option data-i18n="optVeneer">Veneers &amp; bonding</option>
+                  <option data-i18n="optImplant">Dental implants</option>
+                  <option data-i18n="optAlign">Clear aligners</option>
+                  <option data-i18n="optChild">Children's dentistry</option>
+                  <option data-i18n="optEmergency">I am in pain</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fWhen" data-i18n="fWhen">Preferred time</label>
+                <select id="fWhen" name="when">
+                  <option data-i18n="optAny">Any time</option>
+                  <option data-i18n="optMorning">Weekday morning</option>
+                  <option data-i18n="optAfternoon">Weekday afternoon</option>
+                  <option data-i18n="optEvening">Weekday evening</option>
+                  <option data-i18n="optSaturday">Saturday</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fNote" data-i18n="fNote">Anything we should know?</label>
+                <textarea id="fNote" name="note" data-i18n-ph="fNotePh" placeholder="Optional"></textarea>
+              </div>
+              <button class="btn" type="submit" data-i18n="fSubmit">Request appointment</button>
+              <small data-i18n="fSmall">We only use your details to arrange your visit.</small>
+            </div>
+            <div class="form-done" id="formDone">
+              <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="22" height="22"><path d="M5 13l4 4L19 7"/></svg></div>
+              <h3 data-i18n="doneTitle">Request sent.</h3>
+              <p data-i18n="doneText">Thank you — we will confirm your appointment within one working hour.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="mark">L</span>
+          <span><span data-i18n="brand">Lumen Dental</span><small data-i18n="brandSub">Studio · Brighton</small></span>
+        </a>
+        <p data-i18n="footAbout">A two-chair dental studio on Brighton Marina, open since 2016.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footContact">Contact</h4>
+        <a href="tel:+441273555014">01273 555 014</a>
+        <a href="mailto:hello@lumendental.co.uk">hello@lumendental.co.uk</a>
+        <p>14 Marina Walk, Brighton BN2 1AA</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footFollow">Follow</h4>
+        <a href="#" data-i18n="footInstagram">Instagram</a>
+        <a href="#" data-i18n="footFacebook">Facebook</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Lumen+Dental+Studio+Brighton" target="_blank" rel="noopener" data-i18n="footMaps">Google Maps</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footRights">© 2026 Lumen Dental Studio. All rights reserved.</span>
+      <span data-i18n="footReg">Registered in England · GDC registered clinicians</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+441273555014" data-i18n="barCall">Call</a>
+  <a class="btn btn-primary" href="#book" data-i18n="barBook">Book</a>
+</div>
+
+<script>
+(function(){
+  var AR = {
+    brand:"لومن لطب الأسنان",
+    brandSub:"ستوديو · برايتون",
+    navServices:"العلاجات", navAbout:"العيادة", navReviews:"التقييمات", navVisit:"موقعنا",
+    bookCta:"احجز موعد",
+    heroEyebrow:"تأمين NHS وعلاج خاص · برايتون",
+    heroTitle:"طب أسنان يناسب حياتك.",
+    heroLede:"مواعيد خلال نفس الأسبوع، وأسعار واضحة قبل بدء أي علاج، وفريق يشرح كل خطوة. مفتوح السبت.",
+    heroPrimary:"احجز موعد", heroSecondary:"اتصل بالعيادة",
+    trustReviews:"٣١٢ تقييم على جوجل", trustSame:"مواعيد طارئة خلال نفس الأسبوع", trustInsurance:"بنقبل معظم شركات التأمين",
+    heroCaption:"١٤ مارينا ووك، برايتون",
+    servicesEyebrow:"العلاجات", servicesTitle:"كل شيء في مكان واحد.",
+    servicesLede:"من التنظيف الدوري إلى إعادة بناء الابتسامة بالكامل. كل خطة علاج بنعطيك عرض سعر مكتوب قبل ما نبدأ.",
+    s1t:"الفحص وتنظيف الأسنان", s1p:"فحص في ٣٠ دقيقة مع تنظيف وتلميع، وأشعة رقمية فقط عند الحاجة.", s1f:"من ٦٥ جنيهًا إسترلينيًا",
+    s2t:"تبييض الأسنان", s2p:"تبييض داخل العيادة في زيارة واحدة، أو قوالب منزلية لو تفضّل التبييض التدريجي.", s2f:"من ٢٩٥ جنيهًا إسترلينيًا",
+    s3t:"الفينير والحشو التجميلي", s3p:"إصلاح الكسور وإغلاق الفراغات الصغيرة، مع معاينة رقمية للنتيجة قبل لمس الأسنان.", s3f:"من ٣٤٠ جنيهًا للسن",
+    s4t:"زراعة الأسنان", s4p:"سن واحد أو الفك بالكامل، بخطة تعتمد على أشعة مقطعية والزراعة على يد جراح الزراعة عندنا.", s4f:"من ١٩٥٠ جنيهًا إسترلينيًا",
+    s5t:"التقويم الشفاف", s5p:"تعديل الأسنان من غير تقويم معدني، بخطة ثلاثية الأبعاد ومتابعة كل ستة أسابيع.", s5f:"من ٢٤٠٠ جنيه إسترليني",
+    s6t:"أسنان الأطفال", s6p:"فحص مجاني لمن هم تحت ١٨ على نظام NHS، وأول زيارة هدفها الأساسي إن الطفل يتعرف علينا.", s6f:"مجانًا على NHS",
+    aboutEyebrow:"العيادة", aboutTitle:"عيادة صغيرة. مواعيد طويلة.",
+    aboutP1:"لومن فتحت في ٢٠١٦ بكرسيين وقاعدة واحدة: مفيش حد يستعجل. الموعد ٤٠ دقيقة، فيه وقت للأسئلة ووقت كافٍ للتخدير.",
+    aboutP2:"الدكتورة مايا إليسون تقود الفريق الطبي بعد ١٢ سنة بين المستشفيات والعمل الخاص. كل حاجة بنعملها هنا، من التنظيف للزراعة، فمش هتحوّل لمكان تاني للخطوة اللي بعدها.",
+    aboutL1:"عرض سعر مكتوب قبل بدء العلاج، بدون مفاجآت على الاستقبال.",
+    aboutL2:"بنرحّب بالمرضى القلقانين: مواعيد أطول وإمكانية التخدير الواعي.",
+    aboutL3:"مواعيد مسائية الثلاثاء والخميس لحد الثامنة مساءً.",
+    aboutRole:"الطبيبة المسؤولة · رقم GDC 184 552",
+    reviewsEyebrow:"التقييمات", reviewsTitle:"٣١٢ تقييم بمتوسط ٤٫٩.",
+    r1p:"«كنت مأجّل زيارة الدكتور ست سنين. شرحولي كل خطوة وحرفيًا محستش بأي حاجة. حجزت التنظيف الجاي قبل ما أمشي.»",
+    r1m:"من أسبوعين",
+    r2p:"«كسرت سن يوم سبت الصبح واستقبلوني نفس اليوم. اتصلحت صح، والسعر طلع زي ما قالولي بالظبط.»",
+    r2m:"من شهر",
+    r3p:"«بنتي عندها تمان سنين وبقت تسألني إمتى هنروح تاني. ده يقولك كل حاجة عن طريقة تعاملهم مع الأطفال.»",
+    r3m:"من شهر",
+    reviewsFoot:"تقييم ٤٫٩ من ٥ من ٣١٢ تقييم على جوجل.", reviewsLink:"شوفها على جوجل ماب",
+    visitEyebrow:"موقعنا", visitTitle:"دقيقتين من مارينا برايتون.",
+    visitLede:"باركنج على الشارع في مارينا ووك، وأتوبيس ٧ و٢١ بيقف على الناصية.",
+    infoTitle:"مواعيد العمل",
+    hoursWeek:"الاثنين – الجمعة", hoursTueThu:"الثلاثاء والخميس", hoursLate:"مفتوح لحد ٢٠:٠٠", hoursSat:"السبت",
+    infoAddress:"العنوان", infoDirections:"الاتجاهات على الخريطة",
+    bookEyebrow:"المواعيد", bookTitle:"احجز في أقل من دقيقة.",
+    bookLede:"ابعت بياناتك وهنأكد بالاتصال أو الواتساب خلال ساعة عمل واحدة. لو الحالة مستعجلة اتصل بينا، بنسيب مواعيد فاضية كل يوم للحالات اللي فيها ألم.",
+    bookP1:"مفيش عربون للحجز.", bookP2:"تغيير الموعد مجاني لو بلّغتنا قبل ٢٤ ساعة.", bookP3:"بنحاسب معظم شركات التأمين مباشرة.",
+    fName:"اسمك", fNamePh:"الاسم بالكامل", fPhone:"تليفون أو إيميل", fPhonePh:"نوصل بك إزاي؟",
+    fService:"نوع العلاج",
+    optCheck:"فحص وتنظيف", optWhite:"تبييض الأسنان", optVeneer:"فينير وحشو تجميلي", optImplant:"زراعة أسنان",
+    optAlign:"تقويم شفاف", optChild:"أسنان الأطفال", optEmergency:"عندي ألم",
+    fWhen:"الوقت المناسب",
+    optAny:"أي وقت", optMorning:"صباح يوم في الأسبوع", optAfternoon:"بعد الضهر يوم في الأسبوع", optEvening:"مساءً يوم في الأسبوع", optSaturday:"السبت",
+    fNote:"حاجة تحب تقولها؟", fNotePh:"اختياري", fSubmit:"اطلب موعد", fSmall:"بنستخدم بياناتك لترتيب زيارتك فقط.",
+    doneTitle:"تم إرسال الطلب.", doneText:"شكرًا لك، هنأكد الموعد خلال ساعة عمل واحدة.",
+    footAbout:"عيادة أسنان بكرسيين على مارينا برايتون، مفتوحة من ٢٠١٦.",
+    footContact:"التواصل", footFollow:"تابعنا", footInstagram:"إنستجرام", footFacebook:"فيسبوك", footMaps:"جوجل ماب",
+    footRights:"© ٢٠٢٦ ستوديو لومن لطب الأسنان. جميع الحقوق محفوظة.",
+    footReg:"مسجّلة في إنجلترا · أطباء مسجلون في GDC",
+    barCall:"اتصال", barBook:"احجز"
+  };
+
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var phs = document.querySelectorAll('[data-i18n-ph]');
+  var EN = {}, ENPH = {};
+  nodes.forEach(function(el){ EN[el.getAttribute('data-i18n')] = el.textContent; });
+  phs.forEach(function(el){ ENPH[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || ''; });
+
+  var lang = 'en';
+  var btn = document.getElementById('langBtn');
+  var titleEN = document.title;
+
+  function apply(l){
+    lang = l;
+    var dict = l === 'ar' ? AR : EN;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.textContent = dict[k];
+    });
+    phs.forEach(function(el){
+      var k = el.getAttribute('data-i18n-ph');
+      var v = (l === 'ar' ? AR[k] : ENPH[k]);
+      if (v != null) el.setAttribute('placeholder', v);
+    });
+    btn.textContent = l === 'ar' ? 'English' : 'العربية';
+    btn.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    document.title = l === 'ar' ? 'لومن لطب الأسنان — عيادة أسنان في برايتون' : titleEN;
+    try { localStorage.setItem('lumen-lang', l); } catch(e){}
+  }
+
+  btn.addEventListener('click', function(){ apply(lang === 'ar' ? 'en' : 'ar'); });
+
+  var form = document.getElementById('bookForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName');
+    var contact = document.getElementById('fPhone');
+    if (!name.value.trim()) { name.focus(); return; }
+    if (!contact.value.trim()) { contact.focus(); return; }
+    document.getElementById('formFields').style.display = 'none';
+    document.getElementById('formDone').classList.add('show');
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('lumen-lang'); } catch(e){}
+  var param = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+  if (param) apply(param);
+  else if (saved === 'ar') apply('ar');
+})();
+</script>
+</body>
+</html>
