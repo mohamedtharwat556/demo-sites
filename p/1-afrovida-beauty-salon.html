@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Afrovida Beauty Salon — Beauty salon in Dubai">أفروفيدا — صالون تجميل في دبي</title>
+<meta name="description" content="أفروفيدا — صالون تجميل في دبي. شعر، بشرة، وأظافر في مكان واحد. فريق يعرف ما يناسبك، وموعدك محجوز في دقيقة.">
+<meta name="theme-color" content="#fdf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:78px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.16;margin:0;letter-spacing:.01em}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bmk{color:var(--accent);display:flex;flex:0 0 auto}
+.btx{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.btx b{font-family:var(--head);font-size:1.06rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btx i{font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.78rem;letter-spacing:.06em;cursor:pointer;flex:0 0 auto}
+.hero{position:relative;min-height:clamp(420px,78svh,640px);display:flex;align-items:flex-end;overflow:hidden}
+.himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hveil{position:absolute;inset:0;background:linear-gradient(to top,var(--veil) 8%,color-mix(in srgb,var(--veil) 45%,transparent) 48%,transparent 78%)}
+.hin{position:relative;padding:0 20px 34px;width:100%;max-width:1060px;margin:0 auto;color:var(--onhero)}
+.kick{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:clamp(2.1rem,8.6vw,3.6rem);margin-bottom:12px}
+.lede{max-width:34ch;color:color-mix(in srgb,var(--onhero) 88%,transparent);font-size:1rem;margin-bottom:22px}
+.hcta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-size:.92rem;font-weight:500;border:1px solid transparent;transition:transform .15s ease}
+.btn:active{transform:scale(.985)}
+.btn.pri{background:var(--accent);color:var(--onaccent)}
+.btn.sec{border-color:color-mix(in srgb,var(--onhero) 55%,transparent);color:var(--onhero)}
+.btn.wa{background:#1faa53;color:#fff}
+.facts{border-bottom:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1fr;gap:0}
+.fact{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.fact:last-child{border-bottom:0}
+.fact b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);flex:0 0 auto;min-width:74px}
+.fact span{font-size:.92rem;color:var(--ink2)}
+.sec{padding:56px 0}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sec h2{font-size:clamp(1.6rem,6vw,2.3rem);margin-bottom:8px}
+.sub{color:var(--ink2);font-size:.95rem;max-width:46ch;margin-bottom:26px}
+.list li{display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.list .nm{font-family:var(--head);font-size:1.05rem;font-weight:700}
+.list .de{display:block;font-family:var(--body);font-size:.82rem;font-weight:400;color:var(--ink2);margin-top:3px;letter-spacing:0}
+.list .dots{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--ink2) 45%,transparent);transform:translateY(-4px)}
+.list .pr{font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--accent);white-space:nowrap;font-weight:500}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:4/5}
+.gal img:first-child{aspect-ratio:4/5}
+.revs{display:grid;gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.rev p{font-size:.95rem;color:var(--ink2)}
+.rev .who{margin-top:12px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.85rem;margin-bottom:8px}
+.book{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;margin-top:22px}
+.field{display:grid;gap:6px}
+.field label{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+input,select,textarea{font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.row2{display:grid;gap:12px}
+button.submit{font:inherit;font-size:.98rem;font-weight:600;padding:15px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--onaccent);cursor:pointer;margin-top:4px}
+.done{margin-top:18px;padding:18px;border:1px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.done p{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
+.map{width:100%;height:320px;border:0;filter:saturate(.92)}
+.foot{padding:40px 0 28px;background:var(--ink);color:color-mix(in srgb,var(--bg) 80%,transparent)}
+.foot h3{font-size:1.15rem;color:var(--bg);margin-bottom:14px}
+.foot .frow{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;margin-bottom:6px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+.copy{margin-top:22px;font-size:.72rem;letter-spacing:.06em;opacity:.62}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky a{flex:1;text-align:center;padding:13px 10px;border-radius:999px;font-size:.9rem;font-weight:600}
+.sticky .a1{background:var(--accent);color:var(--onaccent)}
+.sticky .a2{background:#1faa53;color:#fff}
+@media(min-width:640px){
+  body{padding-bottom:0}
+  .sticky{display:none}
+  .fact{border-bottom:0;flex-direction:column;gap:4px;padding:0}
+  .fgrid{grid-template-columns:repeat(3,1fr);gap:24px;padding:22px 0}
+  .row2{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:1.4fr 1fr}
+  form{max-width:640px}
+}
+@media(min-width:900px){
+  .sec{padding:80px 0}
+  .list li{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hbar">
+    <a class="brand" href="#top">
+      <span class="bmk" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30"><path d="M9 35V19a11 11 0 0 1 22 0v16" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 8v27" stroke="currentColor" stroke-width=".7" opacity=".45"/></svg></span>
+      <span class="btx"><b>أفروفيدا</b><i data-en="Beauty salon">صالون تجميل</i></span>
+    </a>
+    <button id="lang" class="lang" type="button">English</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="himg" src="/demo-sites/assets/salon-hero.jpg" alt="أفروفيدا">
+  <div class="hveil"></div>
+  <div class="hin">
+    <p class="kick"><span data-en="Beauty salon · Dubai">صالون تجميل · دبي</span></p>
+    <h1 data-en="Afrovida Beauty Salon">أفروفيدا</h1>
+    <p class="lede" data-en="Hair, skin and nails in one place. A team that knows what suits you, booked in a minute.">شعر، بشرة، وأظافر في مكان واحد. فريق يعرف ما يناسبك، وموعدك محجوز في دقيقة.</p>
+    <div class="hcta">
+      <a class="btn pri" href="#book" data-en="Book your visit">احجزي موعدك</a>
+      <a class="btn sec" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D9%81%D8%B1%D9%88%D9%81%D9%8A%D8%AF%D8%A7." data-en="WhatsApp">واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap fgrid">
+    <div class="fact"><b data-en="Hours">المواعيد</b><span data-en="Daily 10 AM – 10 PM">يوميًا 10 ص – 10 م</span></div>
+    <div class="fact"><b data-en="Where">الموقع</b><span>البرشاء، دبي</span></div>
+    <div class="fact"><b data-en="Phone">الهاتف</b><span dir="ltr">+971 50 000 0000</span></div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Our list">قائمة الأسعار</p>
+    <h2 data-en="Services &amp; prices">الخدمات والأسعار</h2>
+    <p class="sub" data-en="Clear prices from the start, nothing added at the end.">أسعار واضحة من البداية، بدون إضافات في الآخر.</p>
+    <ul class="list"><li><span class="nm"><span data-en="Haircut &amp; styling">قص وتصفيف</span><span class="de" data-en="Cut, blow-dry and finish">قص مع تصفيف وسيشوار</span></span><span class="dots"></span><span class="pr">120 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Colour &amp; gloss">صبغة وعلاج لون</span><span class="de" data-en="Full colour with a gloss treatment">صبغة كاملة مع علاج لون</span></span><span class="dots"></span><span class="pr">320 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Keratin smoothing">بروتين وتمليس</span><span class="de" data-en="Smoothing session that lasts months">جلسة بروتين تدوم أشهر</span></span><span class="dots"></span><span class="pr">700 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Evening makeup">مكياج سهرة</span><span class="de" data-en="Full makeup with lashes">مكياج كامل مع رموش</span></span><span class="dots"></span><span class="pr">350 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Manicure &amp; pedicure">مانيكير وبديكير</span><span class="de" data-en="Shape, cuticle care and polish">تنظيف، تشكيل، وطلاء</span></span><span class="dots"></span><span class="pr">150 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Facial &amp; glow">تنظيف وتوهج البشرة</span><span class="de" data-en="Deep cleanse with a mask">تنظيف عميق مع ماسك</span></span><span class="dots"></span><span class="pr">280 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Waxing">إزالة الشعر بالشمع</span><span class="de" data-en="Multiple areas">مناطق متعددة</span></span><span class="dots"></span><span class="pr">90 <i data-en="AED">د.إ</i></span></li>
+<li><span class="nm"><span data-en="Bridal package">باقة العروس</span><span class="de" data-en="Hair, makeup and nails">شعر، مكياج، وأظافر</span></span><span class="dots"></span><span class="pr">1800 <i data-en="AED">د.إ</i></span></li></ul>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="look">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Inside">من الداخل</p>
+    <h2 data-en="Inside the salon">من داخل الصالون</h2>
+    <div class="gal">
+      <img src="/demo-sites/assets/salon-a.jpg" alt="أفروفيدا" loading="lazy">
+      <img src="/demo-sites/assets/salon-b.jpg" alt="أفروفيدا" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Guests">زوارنا</p>
+    <h2 data-en="What guests say">ماذا يقول زوارنا</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p data-en="A lovely experience from the first call to the last detail.">تجربة راقية من أول اتصال حتى آخر لمسة. الاهتمام بالتفاصيل واضح.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div>
+<div class="rev"><div class="stars">★★★★★</div><p data-en="I booked on WhatsApp, they replied fast and kept the time.">حجزت عن طريق واتساب وردّوا بسرعة، والموعد كان في وقته.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div>
+<div class="rev"><div class="stars">★★★★★</div><p data-en="Clean place, prices clear before I started. I will be back.">المكان نظيف والأسعار واضحة قبل ما أبدأ. راح أكرر.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div></div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Booking">الحجز</p>
+    <h2 data-en="Book your appointment">احجزي موعدك</h2>
+    <p class="sub" data-en="Pick a service and a time, and we confirm on WhatsApp.">اختاري الخدمة والوقت، ونؤكد لك الموعد على واتساب.</p>
+    <form id="bookf">
+      <div class="row2">
+        <div class="field"><label data-en="Name">الاسم</label><input name="name" required data-en-ph="Your name" placeholder="اسمك"></div>
+        <div class="field"><label data-en="Mobile">الجوال</label><input name="phone" required inputmode="tel" dir="ltr" data-en-ph="05x xxx xxxx" placeholder="05x xxx xxxx"></div>
+      </div>
+      <div class="field"><label data-en="Service">الخدمة</label><select name="item"><option value="قص وتصفيف" data-en="Haircut &amp; styling">قص وتصفيف</option><option value="صبغة وعلاج لون" data-en="Colour &amp; gloss">صبغة وعلاج لون</option><option value="بروتين وتمليس" data-en="Keratin smoothing">بروتين وتمليس</option><option value="مكياج سهرة" data-en="Evening makeup">مكياج سهرة</option><option value="مانيكير وبديكير" data-en="Manicure &amp; pedicure">مانيكير وبديكير</option><option value="تنظيف وتوهج البشرة" data-en="Facial &amp; glow">تنظيف وتوهج البشرة</option><option value="إزالة الشعر بالشمع" data-en="Waxing">إزالة الشعر بالشمع</option><option value="باقة العروس" data-en="Bridal package">باقة العروس</option></select></div>
+      <div class="row2">
+        <div class="field"><label data-en="Date">التاريخ</label><input type="date" name="date" required></div>
+        <div class="field"><label data-en="Time">الوقت</label><select name="time"><option value="10:00 ص" data-en="10:00 AM">10:00 ص</option><option value="11:00 ص" data-en="11:00 AM">11:00 ص</option><option value="12:00 م" data-en="12:00 PM">12:00 م</option><option value="1:00 م" data-en="1:00 PM">1:00 م</option><option value="2:00 م" data-en="2:00 PM">2:00 م</option><option value="4:00 م" data-en="4:00 PM">4:00 م</option><option value="5:00 م" data-en="5:00 PM">5:00 م</option><option value="6:00 م" data-en="6:00 PM">6:00 م</option><option value="7:00 م" data-en="7:00 PM">7:00 م</option><option value="8:00 م" data-en="8:00 PM">8:00 م</option><option value="9:00 م" data-en="9:00 PM">9:00 م</option></select></div>
+      </div>
+      <div class="field"><label data-en="Notes (optional)">ملاحظات (اختياري)</label><textarea name="notes" data-en-ph="Anything we should know" placeholder="أي شيء نحتاج معرفته"></textarea></div>
+      <button class="submit" type="submit" data-en="Confirm booking">تأكيد الحجز</button>
+    </form>
+    <div class="done" id="done" hidden>
+      <p id="donetxt" data-en="Your details are ready. Tap below to send them on WhatsApp and we will confirm the appointment.">بياناتك جاهزة. اضغط بالأسفل لإرسالها على واتساب ونؤكد لك الموعد.</p>
+      <a class="btn wa" id="send" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D9%81%D8%B1%D9%88%D9%81%D9%8A%D8%AF%D8%A7." target="_blank" rel="noopener" data-en="Send on WhatsApp">إرسال على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section id="find">
+  <iframe class="map" src="https://www.google.com/maps?q=Afrovida%20Beauty%20Salon%20Dubai&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="أفروفيدا"></iframe>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <h3>أفروفيدا <span data-en="· Beauty salon, Dubai">· صالون تجميل، دبي</span></h3>
+    <div class="frow"><span data-en="Address">العنوان</span><span>البرشاء، دبي</span></div>
+    <div class="frow"><span data-en="Phone">الهاتف</span><a href="tel:+971500000000" dir="ltr">+971 50 000 0000</a></div>
+    <div class="frow"><span data-en="WhatsApp">واتساب</span><a href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D9%81%D8%B1%D9%88%D9%81%D9%8A%D8%AF%D8%A7." target="_blank" rel="noopener" dir="ltr">+971 50 000 0000</a></div>
+    <div class="frow"><span data-en="Hours">المواعيد</span><span data-en="Daily 10 AM – 10 PM">يوميًا 10 ص – 10 م</span></div>
+    <p class="copy">© <span id="yr">2026</span> أفروفيدا · <span data-en="Beauty salon in Dubai">صالون تجميل في دبي</span></p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="a1" href="#book" data-en="Book your visit">احجزي موعدك</a>
+  <a class="a2" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D9%81%D8%B1%D9%88%D9%81%D9%8A%D8%AF%D8%A7." target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a>
+</div>
+
+<script>
+(function(){
+  var KEY='lang-afrovida-beauty-salon';
+  var btn=document.getElementById('lang');
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(el.dataset.ar===undefined){el.dataset.ar=el.textContent;}
+      el.textContent=(l==='ar')?el.dataset.ar:el.dataset.en;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){
+      if(el.dataset.arPh===undefined){el.dataset.arPh=el.getAttribute('placeholder')||'';}
+      el.setAttribute('placeholder',(l==='ar')?el.dataset.arPh:el.dataset.enPh);
+    });
+    var t=document.querySelector('title');
+    if(t&&t.dataset.en){if(t.dataset.ar===undefined){t.dataset.ar=t.textContent;}t.textContent=(l==='ar')?t.dataset.ar:t.dataset.en;}
+    btn.textContent=(l==='ar')?'English':'العربية';
+    try{localStorage.setItem(KEY,l);}catch(e){}
+  }
+  var p=null,s=null;
+  try{p=new URLSearchParams(location.search).get('lang');}catch(e){}
+  try{s=localStorage.getItem(KEY);}catch(e){}
+  setLang((p==='en'||p==='ar')?p:(s==='en'?'en':'ar'));
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='ar'?'en':'ar');});
+
+  var d=new Date();
+  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var di=document.querySelector('input[name=date]'); if(di){di.min=iso;di.value=iso;}
+  document.getElementById('yr').textContent=d.getFullYear();
+
+  document.getElementById('bookf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(this),l=document.documentElement.lang,ar=(l==='ar');
+    var msg=(ar?'مرحبًا أفروفيدا، أرغب في حجز موعد.\n':'Hello Afrovida Beauty Salon, I would like to book an appointment.\n')
+      +(ar?'الاسم: ':'Name: ')+(f.get('name')||'')+'\n'
+      +(ar?'الجوال: ':'Mobile: ')+(f.get('phone')||'')+'\n'
+      +(ar?'الخدمة: ':'Service: ')+(f.get('item')||'')+'\n'
+      +(ar?'التاريخ: ':'Date: ')+(f.get('date')||'')+'\n'
+      +(ar?'الوقت: ':'Time: ')+(f.get('time')||'');
+    var n=(f.get('notes')||'').trim();
+    if(n){msg+='\n'+(ar?'ملاحظات: ':'Notes: ')+n;}
+    var a=document.getElementById('send');
+    a.href='https://wa.me/971500000000?text='+encodeURIComponent(msg);
+    document.getElementById('done').hidden=false;
+    document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>

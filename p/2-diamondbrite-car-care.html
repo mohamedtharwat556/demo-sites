@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Diamondbrite Car Care — Car care in Abu Dhabi">دايموندبرايت — العناية بالسيارات في أبوظبي</title>
+<meta name="description" content="دايموندبرايت — العناية بالسيارات في أبوظبي. غسيل، تلميع، وحماية سيراميك. سيارة تعود إليك كأنها خرجت من المعرض.">
+<meta name="theme-color" content="#15171b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:78px}
+h1,h2,h3{font-family:var(--head);font-weight:var(--headw,700);line-height:1.1;margin:0;text-transform:var(--caps,none);letter-spacing:var(--tr,0)}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.hdr{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bmk{color:var(--accent);display:flex;flex:0 0 auto}
+.btx{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.btx b{font-family:var(--head);font-size:1.04rem;font-weight:var(--headw,700);text-transform:var(--caps,none);letter-spacing:var(--tr,0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btx i{font-style:normal;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:7px 13px;font:inherit;font-size:.78rem;letter-spacing:.06em;cursor:pointer}
+.hero{position:relative;min-height:clamp(430px,80svh,660px);display:flex;align-items:flex-end;overflow:hidden;background:#111}
+.himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hveil{position:absolute;inset:0;background:linear-gradient(to top,var(--veil) 6%,color-mix(in srgb,var(--veil) 40%,transparent) 50%,transparent 80%)}
+.hin{position:relative;padding:0 20px 36px;width:100%;max-width:1080px;margin:0 auto;color:#fff}
+.kick{display:inline-block;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:14px;border:1px solid color-mix(in srgb,var(--accent2) 55%,transparent);padding:6px 12px;border-radius:4px}
+.hero h1{font-size:clamp(2.2rem,9.4vw,4.1rem);margin-bottom:14px}
+.lede{max-width:36ch;font-size:1rem;color:rgba(255,255,255,.86);margin-bottom:22px}
+.hcta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:6px;font-size:.92rem;font-weight:600;border:1px solid transparent}
+.btn.pri{background:var(--accent);color:var(--onaccent)}
+.btn.sec{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.wa{background:#1faa53;color:#fff}
+.sec{padding:54px 0}
+.eyebrow{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sec h2{font-size:clamp(1.7rem,6.4vw,2.6rem);margin-bottom:10px}
+.sub{color:var(--ink2);font-size:.95rem;max-width:48ch;margin-bottom:28px}
+.plans{display:grid;gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
+.plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.plan .tag{position:absolute;top:-11px;inset-inline-start:20px;background:var(--accent);color:var(--onaccent);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.plan h3{font-size:1.15rem;margin-bottom:6px}
+.plan .price{font-size:2rem;font-family:var(--head);font-weight:var(--headw,700);color:var(--accent);margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.plan .price small{font-size:.78rem;color:var(--ink2);font-weight:400;font-family:var(--body)}
+.plan ul{margin-top:14px;display:grid;gap:8px}
+.plan li{font-size:.9rem;color:var(--ink2);padding-inline-start:20px;position:relative}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:9px;height:9px;border:1.5px solid var(--accent);border-radius:50%}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.why div b{display:block;font-size:.95rem;margin-bottom:4px}
+.why div span{font-size:.84rem;color:var(--ink2)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.revs{display:grid;gap:12px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.rev p{font-size:.92rem;color:var(--ink2)}
+.rev .who{margin-top:10px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.book{background:var(--card);border-top:1px solid var(--line)}
+form{display:grid;gap:12px;margin-top:22px}
+.field{display:grid;gap:6px}
+.field label{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+input,select,textarea{font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:80px}
+.row2{display:grid;gap:12px}
+button.submit{font:inherit;font-size:.98rem;font-weight:700;padding:15px 20px;border:0;border-radius:6px;background:var(--accent);color:var(--onaccent);cursor:pointer;margin-top:4px}
+.done{margin-top:18px;padding:18px;border:1px solid var(--accent);border-radius:10px}
+.done p{font-size:.9rem;color:var(--ink2);margin-bottom:12px}
+.map{width:100%;height:320px;border:0;filter:grayscale(.15)}
+.foot{padding:38px 0 26px;background:#111;color:rgba(255,255,255,.78)}
+.foot h3{color:#fff;font-size:1.1rem;margin-bottom:12px}
+.frow{display:flex;gap:8px;font-size:.86rem;margin-bottom:4px;flex-wrap:wrap}
+.copy{margin-top:20px;font-size:.72rem;opacity:.6;letter-spacing:.05em}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
+.sticky a{flex:1;text-align:center;padding:13px 10px;border-radius:6px;font-size:.9rem;font-weight:700}
+.sticky .a1{background:var(--accent);color:var(--onaccent)}
+.sticky .a2{background:#1faa53;color:#fff}
+@media(min-width:640px){body{padding-bottom:0}.sticky{display:none}.row2{grid-template-columns:1fr 1fr}.plans{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(4,1fr)}.revs{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:1.5fr 1fr 1fr}form{max-width:620px}}
+@media(min-width:900px){.sec{padding:76px 0}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hbar">
+    <a class="brand" href="#top">
+      <span class="bmk" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28"><path d="M6 34V12h28v22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 20h28M14 12v8M26 12v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      <span class="btx"><b>دايموندبرايت</b><i data-en="Car care">العناية بالسيارات</i></span>
+    </a>
+    <button id="lang" class="lang" type="button">English</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="himg" src="/demo-sites/assets/car-hero.jpg" alt="دايموندبرايت">
+  <div class="hveil"></div>
+  <div class="hin">
+    <p class="kick"><span data-en="Car care · Abu Dhabi">العناية بالسيارات · أبوظبي</span></p>
+    <h1 data-en="Diamondbrite Car Care">دايموندبرايت</h1>
+    <p class="lede" data-en="Wash, polish and ceramic protection. Your car comes back showroom-clean.">غسيل، تلميع، وحماية سيراميك. سيارة تعود إليك كأنها خرجت من المعرض.</p>
+    <div class="hcta">
+      <a class="btn pri" href="#book" data-en="Book your car in">احجز موعد السيارة</a>
+      <a class="btn sec" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%A7%D9%8A%D9%85%D9%88%D9%86%D8%AF%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA." data-en="WhatsApp">واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plans">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Memberships">الاشتراكات</p>
+    <h2 data-en="Care packages">باقات العناية</h2>
+    <p class="sub" data-en="Every package includes a paint check before handover.">كل باقة تشمل فحصًا سريعًا للطلاء قبل التسليم.</p>
+    <div class="plans"><div class="plan"><h3><span data-en="Exterior wash">غسيل خارجي</span></h3><div class="price">60 <small data-en="AED / visit">د.إ / مرة</small></div><ul><li><span data-en="Hand wash, low pressure">غسيل يدوي بضغط منخفض</span></li><li><span data-en="Dry and quick shine">تنشيف وتلميع سريع</span></li><li><span data-en="Wheel clean">تنظيف الجنوط</span></li><li><span data-en="30 minutes">٣٠ دقيقة</span></li></ul></div>
+<div class="plan hot"><span class="tag" data-en="Most popular">الأكثر طلبًا</span><h3><span data-en="Wash &amp; interior">غسيل وتنظيف داخلي</span></h3><div class="price">120 <small data-en="AED / visit">د.إ / مرة</small></div><ul><li><span data-en="Full exterior wash">غسيل خارجي كامل</span></li><li><span data-en="Interior clean and dashboard care">تنظيف داخلي وتلميع التابلوه</span></li><li><span data-en="AC vent clean">تنظيف المكيف</span></li><li><span data-en="60–90 minutes">٦٠ – ٩٠ دقيقة</span></li></ul></div>
+<div class="plan"><h3><span data-en="Polish &amp; ceramic">تلميع وحماية سيراميك</span></h3><div class="price">850 <small data-en="AED / visit">د.إ / مرة</small></div><ul><li><span data-en="Three-stage polish">تلميع بثلاث مراحل</span></li><li><span data-en="Ceramic layer, one year">طبقة سيراميك تدوم سنة</span></li><li><span data-en="Glass protection">حماية الزجاج</span></li><li><span data-en="Full day">يوم كامل</span></li></ul></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why"><div><b data-en="Experience">خبرة طويلة</b><span data-en="Years of work with thousands of clients">سنوات من العمل مع آلاف العملاء</span></div><div><b data-en="Clear prices">أسعار واضحة</b><span data-en="No surprises, no hidden fees">بدون مفاجآت أو رسوم خفية</span></div><div><b data-en="Fast booking">حجز سريع</b><span data-en="Your slot on WhatsApp in a minute">موعدك على واتساب في دقيقة</span></div><div><b data-en="Easy location">موقع سهل</b><span data-en="Central, with parking nearby">في قلب المدينة ومواقف قريبة</span></div></div>
+</section>
+
+<section class="sec" id="look">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Inside">من الداخل</p>
+    <h2 data-en="Inside the bay">داخل الورشة</h2>
+    <div class="gal">
+      <img src="/demo-sites/assets/car-a.jpg" alt="دايموندبرايت" loading="lazy">
+      <img src="/demo-sites/assets/car-b.jpg" alt="دايموندبرايت" loading="lazy">
+      <img src="/demo-sites/assets/car-hero.jpg" alt="دايموندبرايت" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Members">أعضاؤنا</p>
+    <h2 data-en="What members say">ماذا يقول أعضاؤنا</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p data-en="Best place I have tried in the city, and the membership is worth it.">أفضل مكان جربته في المدينة، والاشتراك يستاهل.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div>
+<div class="rev"><div class="stars">★★★★★</div><p data-en="The team is professional and explains every step. Results in week one.">الفريق محترف ويشرح كل خطوة. النتيجة ظهرت من أول أسبوع.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div>
+<div class="rev"><div class="stars">★★★★★</div><p data-en="Clear prices and easy booking on WhatsApp.">الأسعار واضحة والحجز سهل على واتساب.</p><p class="who" data-en="Verified guest">زائر موثّق</p></div></div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Get started">ابدأ الآن</p>
+    <h2 data-en="Book now">احجز الآن</h2>
+    <p class="sub" data-en="Send your car and preferred time, we confirm right away.">أرسل نوع السيارة والوقت المناسب، ونرد عليك بالتأكيد.</p>
+    <form id="bookf">
+      <div class="row2">
+        <div class="field"><label data-en="Name">الاسم</label><input name="name" required data-en-ph="Your name" placeholder="اسمك"></div>
+        <div class="field"><label data-en="Mobile">الجوال</label><input name="phone" required inputmode="tel" dir="ltr" placeholder="05x xxx xxxx"></div>
+      </div>
+      <div class="field"><label data-en="Package">الاشتراك</label><select name="item"><option value="غسيل خارجي" data-en="Exterior wash">غسيل خارجي</option><option value="غسيل وتنظيف داخلي" data-en="Wash &amp; interior">غسيل وتنظيف داخلي</option><option value="تلميع وحماية سيراميك" data-en="Polish &amp; ceramic">تلميع وحماية سيراميك</option></select></div>
+      <div class="row2">
+        <div class="field"><label data-en="Start date">تاريخ البداية</label><input type="date" name="date" required></div>
+        <div class="field"><label data-en="Preferred time">الوقت المفضل</label><select name="time"><option value="10:00 ص" data-en="10:00 AM">10:00 ص</option><option value="11:00 ص" data-en="11:00 AM">11:00 ص</option><option value="12:00 م" data-en="12:00 PM">12:00 م</option><option value="1:00 م" data-en="1:00 PM">1:00 م</option><option value="2:00 م" data-en="2:00 PM">2:00 م</option><option value="4:00 م" data-en="4:00 PM">4:00 م</option><option value="5:00 م" data-en="5:00 PM">5:00 م</option><option value="6:00 م" data-en="6:00 PM">6:00 م</option><option value="7:00 م" data-en="7:00 PM">7:00 م</option><option value="8:00 م" data-en="8:00 PM">8:00 م</option><option value="9:00 م" data-en="9:00 PM">9:00 م</option></select></div>
+      </div>
+      <div class="field"><label data-en="Notes (optional)">ملاحظات (اختياري)</label><textarea name="notes" data-en-ph="Your goal, or anything we should know" placeholder="هدفك، أو أي شيء نحتاج معرفته"></textarea></div>
+      <button class="submit" type="submit" data-en="Send request">أرسل الطلب</button>
+    </form>
+    <div class="done" id="done" hidden>
+      <p data-en="Your details are ready. Tap below to send them on WhatsApp and we will confirm.">بياناتك جاهزة. اضغط بالأسفل لإرسالها على واتساب ونؤكد لك.</p>
+      <a class="btn wa" id="send" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%A7%D9%8A%D9%85%D9%88%D9%86%D8%AF%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA." target="_blank" rel="noopener" data-en="Send on WhatsApp">إرسال على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section id="find">
+  <iframe class="map" src="https://www.google.com/maps?q=Diamondbrite%20Car%20Care%20Abu%20Dhabi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="دايموندبرايت"></iframe>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <h3>دايموندبرايت <span data-en="· Car care, Abu Dhabi">· العناية بالسيارات، أبوظبي</span></h3>
+    <div class="frow"><span data-en="Address">العنوان</span><span>مصفح، أبوظبي</span></div>
+    <div class="frow"><span data-en="Phone">الهاتف</span><a href="tel:+971500000000" dir="ltr">+971 50 000 0000</a></div>
+    <div class="frow"><span data-en="Hours">المواعيد</span><span data-en="Sat – Thu 8 AM – 9 PM">السبت – الخميس 8 ص – 9 م</span></div>
+    <p class="copy">© <span id="yr">2026</span> دايموندبرايت · <span data-en="Car care in Abu Dhabi">العناية بالسيارات في أبوظبي</span></p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="a1" href="#book" data-en="Book your car in">احجز موعد السيارة</a>
+  <a class="a2" href="https://wa.me/971500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%A7%D9%8A%D9%85%D9%88%D9%86%D8%AF%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA." target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a>
+</div>
+
+<script>
+(function(){
+  var KEY='lang-diamondbrite-car-care',btn=document.getElementById('lang');
+  function setLang(l){
+    document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){if(el.dataset.ar===undefined){el.dataset.ar=el.textContent;}el.textContent=(l==='ar')?el.dataset.ar:el.dataset.en;});
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){if(el.dataset.arPh===undefined){el.dataset.arPh=el.getAttribute('placeholder')||'';}el.setAttribute('placeholder',(l==='ar')?el.dataset.arPh:el.dataset.enPh);});
+    var t=document.querySelector('title');if(t&&t.dataset.en){if(t.dataset.ar===undefined){t.dataset.ar=t.textContent;}t.textContent=(l==='ar')?t.dataset.ar:t.dataset.en;}
+    btn.textContent=(l==='ar')?'English':'العربية';
+    try{localStorage.setItem(KEY,l);}catch(e){}
+  }
+  var p=null,s=null;try{p=new URLSearchParams(location.search).get('lang');}catch(e){}try{s=localStorage.getItem(KEY);}catch(e){}
+  setLang((p==='en'||p==='ar')?p:(s==='en'?'en':'ar'));
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='ar'?'en':'ar');});
+  var d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var di=document.querySelector('input[name=date]');if(di){di.min=iso;di.value=iso;}
+  document.getElementById('yr').textContent=d.getFullYear();
+  document.getElementById('bookf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(this),ar=(document.documentElement.lang==='ar');
+    var msg=(ar?'مرحبًا دايموندبرايت، أرغب في الاشتراك.\n':'Hello Diamondbrite Car Care, I would like to join.\n')
+      +(ar?'الاسم: ':'Name: ')+(f.get('name')||'')+'\n'
+      +(ar?'الجوال: ':'Mobile: ')+(f.get('phone')||'')+'\n'
+      +(ar?'الاشتراك: ':'Package: ')+(f.get('item')||'')+'\n'
+      +(ar?'البداية: ':'Start: ')+(f.get('date')||'')+'\n'
+      +(ar?'الوقت: ':'Time: ')+(f.get('time')||'');
+    var n=(f.get('notes')||'').trim();if(n){msg+='\n'+(ar?'ملاحظات: ':'Notes: ')+n;}
+    document.getElementById('send').href='https://wa.me/971500000000?text='+encodeURIComponent(msg);
+    document.getElementById('done').hidden=false;
+    document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
