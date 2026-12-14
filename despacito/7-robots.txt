@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mohamedtharwat556.github.io/demo-sites/despacito/sitemap.xml
