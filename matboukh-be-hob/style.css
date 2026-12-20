@@ -745,3 +745,8 @@ main,.foot{position:relative;z-index:1}
 /* v26 — مشهد البحر يتمدّد على عرض الهيرو فوق الكل */
 .hero{flex-wrap:wrap !important}
 .seascene{flex:0 0 100% !important;width:100% !important;order:-1;margin-top:clamp(-40px,-3vw,-14px)}
+
+/* v29 — تكبير المركب شوية في مشهد الهيرو */
+.seascene{height:clamp(120px,16vh,190px)}
+.bigboat{transform-box:fill-box;transform-origin:50% 92%;scale:1.16}
+@media(max-width:760px){.seascene{height:clamp(104px,14vh,140px)}.bigboat{scale:1.08}}
