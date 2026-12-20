@@ -94,8 +94,7 @@
   if (bookEl) {
     bookEl.addEventListener('pointerdown', function (e) {
       if (e.button && e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, dir: 0, w: halfW(), next: leaves[cur] || null, prev: cur > 0 ? leaves[cur - 1] : null };
-      if (bookEl.setPointerCapture) { try { bookEl.setPointerCapture(e.pointerId); } catch (er) {} }
+      drag = { x: e.clientX, y: e.clientY, dir: 0, w: halfW(), next: leaves[cur] || null, prev: cur > 0 ? leaves[cur - 1] : null, pid: e.pointerId };
     });
     bookEl.addEventListener('pointermove', function (e) {
       if (!drag) return;
@@ -105,6 +104,7 @@
         drag.dir = dx < 0 ? 1 : -1;
         var el = drag.dir === 1 ? drag.next : drag.prev;
         if (!el) { drag = null; return; }
+        if (bookEl.setPointerCapture && drag.pid != null) { try { bookEl.setPointerCapture(drag.pid); } catch (er) {} }
         el.classList.add('dragging');
         el.style.zIndex = 400;
       }
