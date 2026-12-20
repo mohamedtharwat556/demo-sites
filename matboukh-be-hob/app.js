@@ -79,7 +79,7 @@
         if (h > max) max = h;
       });
     });
-    if (max > 160) { bookEl.style.aspectRatio = 'auto'; bookEl.style.height = max + 'px'; }
+    if (max > 160) { bookEl.style.setProperty('aspect-ratio', 'auto', 'important'); bookEl.style.setProperty('height', (max + 2) + 'px', 'important'); }
   }
   fitBook();
   window.addEventListener('load', fitBook);
