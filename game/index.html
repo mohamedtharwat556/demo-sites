@@ -422,7 +422,8 @@ function obstacleInterval(){
 }
 function nextThreshold(lv){
   if (lv < 3) return [14, 30, 48][lv];
-  return 48 + (lv - 2) * 22;
+  var k = lv - 2;
+  return 48 + k * (24 + k * 8);
 }
 
 /* ---------- update ---------- */
@@ -534,7 +535,7 @@ function update(dt){
 
   // power-ups
   spawnPu -= dt;
-  if (spawnPu <= 0){ spawnPowerup(); spawnPu = 10 + Math.random() * 6; }
+  if (spawnPu <= 0){ spawnPowerup(); spawnPu = 9 + Math.random() * 5; }
   for (var p = pus.length - 1; p >= 0; p--){
     var pu = pus[p];
     pu.x -= sp * dt; pu.rot += dt * 1.2; pu.bob += dt * 2;
@@ -625,7 +626,6 @@ function collectStar(x, y){
     state.levelName = themeObj().name;
     state.flash = 0.9;
     obs.length = 0;
-    pus.length = 0;
     spawnObs = 1.6;
     buildDecor();
     rain = []; snow = [];
