@@ -12,28 +12,38 @@
   #cv{display:block;position:fixed;inset:0}
   .hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
     gap:8px;padding:12px 14px;z-index:3;pointer-events:none}
-  .pill{font-size:13px;font-weight:900;color:#0d1c33;background:#ffd177;border-radius:999px;padding:7px 12px}
+  .pill{font-size:13px;font-weight:900;color:#0d1c33;background:#ffd177;border-radius:999px;padding:7px 12px;
+    animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
   .pill.b{color:#cfe3ff;background:rgba(10,22,44,.6);border:1px solid rgba(255,255,255,.18)}
   .pill a{color:inherit;text-decoration:none}
+  @keyframes pop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
   .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;
-    background:rgba(6,14,32,.62);backdrop-filter:blur(4px);z-index:5}
-  .ov.hidden{display:none}
-  .box{width:min(92vw,400px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
-    border-radius:22px;padding:24px 22px;text-align:center;color:#12234a;box-shadow:0 18px 50px rgba(3,10,28,.5)}
+    background:rgba(6,14,32,.62);backdrop-filter:blur(4px);z-index:5;transition:opacity .28s ease}
+  .ov.hidden{opacity:0;pointer-events:none}
+  .box{width:min(92vw,410px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
+    border-radius:22px;padding:24px 22px;text-align:center;color:#12234a;box-shadow:0 18px 50px rgba(3,10,28,.5);
+    transform:translateY(0) scale(1);transition:transform .34s cubic-bezier(.2,1.35,.4,1)}
+  .ov.hidden .box{transform:translateY(18px) scale(.93)}
   .box h2{font-size:23px;margin-bottom:6px}
   .box p{font-size:13.5px;color:#3a4a68;line-height:1.7}
   .big{font-size:40px;font-weight:900;margin:4px 0}
   .rows{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
-  .rows .pill{background:#fff5d6;color:#8a6a12;border:1px solid #ffe49a}
+  .rows .pill{background:#fff5d6;color:#8a6a12;border:1px solid #ffe49a;animation:none}
   button{width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;
-    color:#fff;background:linear-gradient(180deg,#ffb02e,#f08c00);cursor:pointer;box-shadow:0 8px 18px rgba(240,140,0,.32)}
+    color:#fff;background:linear-gradient(180deg,#ffb02e,#f08c00);cursor:pointer;box-shadow:0 8px 18px rgba(240,140,0,.32);
+    transition:transform .12s ease}
+  button:active{transform:scale(.97)}
   button.ghost{background:linear-gradient(180deg,#eef3fb,#dde7f6);color:#26385c;box-shadow:none;margin-top:8px}
+  .modes{display:flex;gap:8px;margin:0 0 14px}
+  .mode{flex:1;border:0;border-radius:13px;padding:10px 6px;font-family:inherit;font-size:12.5px;font-weight:900;
+    color:#1b2c4e;background:linear-gradient(180deg,#f4f8ff,#dde8f8);cursor:pointer;box-shadow:none}
+  .mode.on{color:#3a2600;background:linear-gradient(180deg,#ffd177,#ffb02e)}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div class="hud">
-  <span class="pill" id="round">الجولة: 1/12</span>
+  <span class="pill" id="round">الجولة: 1</span>
   <span class="pill b" id="score">النقاط: 0</span>
   <span class="pill b" id="best">أفضل: 0</span>
   <span class="pill b"><a href="./">رجوع</a></span>
@@ -42,7 +52,11 @@
 <div class="ov" id="start">
   <div class="box">
     <h2>رد الفعل</h2>
-    <p>مؤشر بيلف حوالين الدايرة. اضغط (أو دوس مسافة) بالظبط لما يدخل المنطقة الخضراء.<br>١٢ جولة، وكل جولة أسرع من اللي قبلها.</p>
+    <p>مؤشر بيلف حوالين الدايرة. اضغط (أو دوس مسافة) بالظبط لما يدخل المنطقة الخضراء.<br>في الوضع اللا نهائي الجولات مش بتخلص والسرعة بتزيد، وفي وضع ١٢ جولة بتلعب مجموعة واحدة.</p>
+    <div class="modes">
+      <button class="mode on" id="mEndless">لا نهائي</button>
+      <button class="mode" id="mRounds">١٢ جولة</button>
+    </div>
     <div class="rows"><span class="pill" id="bestStart">أفضل: 0</span></div>
     <button id="playBtn">ابدأ</button>
   </div>
@@ -52,10 +66,10 @@
   <div class="box">
     <h2 id="overTitle">خلصت!</h2>
     <div class="big" id="finalScore">0</div>
-    <p id="overSub">نقطة</p>
+    <p>نقطة</p>
     <div class="rows">
       <span class="pill" id="bestOver">أفضل: 0</span>
-      <span class="pill" id="hitsOver">إصابات: 0/12</span>
+      <span class="pill" id="hitsOver">إصابات: 0</span>
     </div>
     <button id="againBtn">إعادة</button>
     <button class="ghost" id="portalBtn">رجوع للبوابة</button>
@@ -69,12 +83,35 @@ var cv = document.getElementById('cv');
 var ctx = cv.getContext('2d', { alpha: false });
 var W = 0, H = 0, DPR = 1;
 
-var ROUNDS = 12;
-var round = 1, score = 0, hits = 0, best = 0, running = false;
-var ang = 0, speed = 2.2, zoneStart = 0, zoneSize = 0.8, state = 'idle', flashT = 0, flashCol = '#5ad1a0';
-var tick = 0, lastResult = '';
+var PG = (function(){
+  function get(){ try { return JSON.parse(localStorage.getItem('pg.v2') || '{}'); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem('pg.v2', JSON.stringify(o)); } catch(e){} }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function isYest(p, t){ if (!p) return false; var a = p.split('-'), b = t.split('-');
+    var d1 = new Date(+a[0], +a[1] - 1, +a[2]), d2 = new Date(+b[0], +b[1] - 1, +b[2]);
+    return Math.round((d2 - d1) / 86400000) === 1; }
+  function fresh(s){ var t = today();
+    if (s.day !== t){ if (s.day) s.streak = isYest(s.day, t) ? (s.streak || 1) + 1 : 1; else s.streak = 1;
+      s.day = t; s.today = { plays: 0, score: 0, bests: 0, games: {} }; }
+    if (!s.today) s.today = { plays: 0, score: 0, bests: 0, games: {} };
+    return s; }
+  return {
+    play: function(id){ var s = fresh(get()); s.plays = (s.plays || 0) + 1; s.games = s.games || {};
+      s.games[id] = (s.games[id] || 0) + 1; s.today.plays++; s.today.games[id] = 1; save(s); },
+    score: function(id, v){ var s = fresh(get()); s.best = s.best || {}; var prev = s.best[id] || 0;
+      var val = Math.max(0, v || 0); s.total = (s.total || 0) + val; s.today.score += val;
+      if (val > prev){ s.best[id] = val; s.today.bests++; save(s); return true; } save(s); return false; }
+  };
+})();
+var SKIN = (function(){ try { return localStorage.getItem('pg.skin') || '#ffd75e'; } catch(e){ return '#ffd75e'; } })();
 
-try { best = parseInt(localStorage.getItem('reaction-best') || '0', 10) || 0; } catch(e) {}
+var mode = 'endless', MAXROUNDS = 12;
+var round = 1, score = 0, hits = 0, misses = 0, best = 0, running = false;
+var ang = 0, speed = 2.2, zoneStart = 0, zoneSize = 0.8, state = 'idle', flashT = 0, flashCol = '#5ad1a0';
+var tick = 0, lastResult = '', shakeT = 0, parts = [], trail = [], last = 0;
+
+function bestKey(){ return mode === 'endless' ? 'reaction-best' : 'reaction-best-12'; }
+function loadBest(){ try { best = parseInt(localStorage.getItem(bestKey()) || '0', 10) || 0; } catch(e){ best = 0; } }
 
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -87,10 +124,10 @@ window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
 
 function newRound(){
-  zoneSize = Math.max(0.42, 0.86 - round * 0.035);
+  zoneSize = Math.max(0.3, 0.86 - round * 0.032);
   zoneStart = Math.random() * Math.PI * 2;
   ang = zoneStart + Math.PI + Math.random() * 1.2;
-  speed = 2.0 + round * 0.30;
+  speed = 2.0 + round * 0.28;
   state = 'live';
 }
 
@@ -99,61 +136,77 @@ function norm(a){
   if (a < 0) a += Math.PI * 2;
   return a;
 }
-function inZone(){
-  var d = norm(ang - zoneStart);
-  return d < zoneSize;
+
+function burst(x, y, n, col){
+  for (var i = 0; i < n; i++){
+    var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 260;
+    parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: .4 + Math.random() * .4, max: .8, col: col });
+  }
 }
 
 function press(){
   if (!running || state !== 'live') return;
+  var cx = W / 2, cy = H / 2 + 8, R = Math.min(W, H) * 0.29;
+  var mx = cx + Math.cos(ang) * R, my = cy + Math.sin(ang) * R;
   var d = norm(ang - zoneStart);
   var edge = Math.min(d, Math.abs(zoneSize - d));
   if (d < zoneSize){
     var precision = 1 - Math.min(1, edge / (zoneSize * 0.5));
-    var pts = 10 + Math.round(precision * 15);
+    var pts = 10 + Math.round(precision * 15) + Math.round(round * 0.8);
     score += pts;
     hits++;
     flashCol = '#5ad1a0';
     lastResult = '+' + pts;
+    burst(mx, my, 16, '#5ad1a0');
   } else {
+    misses++;
+    shakeT = 0.28;
     flashCol = '#ff7b8a';
     lastResult = 'فاتتك';
+    burst(mx, my, 12, '#ff7b8a');
   }
   flashT = 0.42;
   state = 'wait';
   syncHud();
   setTimeout(function(){
     if (!running) return;
-    if (round >= ROUNDS){ finish(); return; }
+    if (mode === 'rounds' && round >= MAXROUNDS){ finish(); return; }
     round++;
     syncHud();
     newRound();
-  }, 620);
+  }, 600);
 }
 
 function finish(){
   running = false;
-  if (score > best){ best = score; try { localStorage.setItem('reaction-best', String(best)); } catch(e) {} }
+  var isBest = false;
+  if (score > best){ best = score; isBest = true; try { localStorage.setItem(bestKey(), String(best)); } catch(e){} }
+  PG.score('reaction', score);
   document.getElementById('finalScore').textContent = score;
-  document.getElementById('overSub').textContent = 'نقطة';
-  document.getElementById('hitsOver').textContent = 'إصابات: ' + hits + '/' + ROUNDS;
+  document.getElementById('hitsOver').textContent = 'إصابات: ' + hits;
   document.getElementById('bestOver').textContent = 'أفضل: ' + best;
-  document.getElementById('overTitle').textContent = (score >= best && score > 0) ? 'أحسن نتيجة ليك!' : 'خلصت!';
+  document.getElementById('overTitle').textContent = isBest && score > 0 ? 'أحسن نتيجة ليك!' : 'خلصت!';
   syncHud();
-  setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 260);
+  setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 300);
 }
 
 function syncHud(){
-  document.getElementById('round').textContent = 'الجولة: ' + Math.min(round, ROUNDS) + '/' + ROUNDS;
+  document.getElementById('round').textContent = 'الجولة: ' + (mode === 'rounds' ? Math.min(round, MAXROUNDS) + '/' + MAXROUNDS : round);
   document.getElementById('score').textContent = 'النقاط: ' + score;
   document.getElementById('best').textContent = 'أفضل: ' + best;
   document.getElementById('bestStart').textContent = 'أفضل: ' + best;
+  document.getElementById('bestOver').textContent = 'أفضل: ' + best;
 }
 
 function draw(){
+  ctx.save();
+  if (shakeT > 0){
+    var m = shakeT * 30;
+    ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m);
+  }
   var g = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.7);
   g.addColorStop(0, '#16305c'); g.addColorStop(1, '#070d1e');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80);
 
   var cx = W / 2, cy = H / 2 + 8;
   var R = Math.min(W, H) * 0.29;
@@ -165,7 +218,22 @@ function draw(){
   ctx.beginPath(); ctx.arc(cx, cy, R, zoneStart, zoneStart + zoneSize); ctx.stroke();
 
   var mx = cx + Math.cos(ang) * R, my = cy + Math.sin(ang) * R;
-  ctx.fillStyle = '#ffd75e';
+  if (running && state === 'live'){
+    trail.push({ x: mx, y: my, life: .5 });
+  }
+  for (var t = trail.length - 1; t >= 0; t--){
+    trail[t].life -= 0.02;
+    if (trail[t].life <= 0) trail.splice(t, 1);
+  }
+  for (var ti = 0; ti < trail.length; ti++){
+    var tr = trail[ti];
+    ctx.globalAlpha = Math.max(0, tr.life) * .5;
+    ctx.fillStyle = '#ffd75e';
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, Math.max(3, R * 0.09 * tr.life), 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = SKIN;
   ctx.beginPath(); ctx.arc(mx, my, Math.max(9, R * 0.1), 0, 7); ctx.fill();
 
   ctx.fillStyle = 'rgba(255,255,255,.9)';
@@ -180,16 +248,30 @@ function draw(){
     ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, 7); ctx.stroke();
     ctx.globalAlpha = 1;
   }
+
+  for (var p = 0; p < parts.length; p++){
+    var q = parts[p];
+    ctx.globalAlpha = Math.max(0, q.life / q.max);
+    ctx.fillStyle = q.col;
+    ctx.beginPath(); ctx.arc(q.x, q.y, 3.2, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
 }
 
-var last = 0;
 function frame(now){
   if (!last) last = now;
   var dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   tick += dt;
   if (flashT > 0) flashT = Math.max(0, flashT - dt);
+  if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
   if (running && state === 'live') ang += speed * dt;
+  for (var p = parts.length - 1; p >= 0; p--){
+    var q = parts[p];
+    q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .95; q.vy *= .95; q.life -= dt;
+    if (q.life <= 0) parts.splice(p, 1);
+  }
   draw();
   requestAnimationFrame(frame);
 }
@@ -198,20 +280,36 @@ function begin(){
   document.getElementById('start').classList.add('hidden');
   document.getElementById('over').classList.add('hidden');
   resize();
-  round = 1; score = 0; hits = 0; lastResult = ''; running = true;
+  loadBest();
+  round = 1; score = 0; hits = 0; misses = 0; lastResult = ''; running = true;
+  parts = []; trail = [];
   newRound(); syncHud();
+  PG.play('reaction');
   last = 0;
 }
+
+var mE = document.getElementById('mEndless'), mR = document.getElementById('mRounds');
+mE.addEventListener('click', function(){
+  mode = 'endless'; mE.classList.add('on'); mR.classList.remove('on'); loadBest(); syncHud();
+});
+mR.addEventListener('click', function(){
+  mode = 'rounds'; mR.classList.add('on'); mE.classList.remove('on'); loadBest(); syncHud();
+});
+
 document.getElementById('playBtn').addEventListener('click', begin);
 document.getElementById('againBtn').addEventListener('click', begin);
 document.getElementById('portalBtn').addEventListener('click', function(){ location.href = './'; });
 
 cv.addEventListener('pointerdown', function(e){ e.preventDefault(); press(); }, { passive: false });
 window.addEventListener('keydown', function(e){
-  if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp'){ e.preventDefault(); press(); }
+  if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    if (!running) begin(); else press();
+  }
 });
 
 resize();
+loadBest();
 syncHud();
 requestAnimationFrame(frame);
 })();
