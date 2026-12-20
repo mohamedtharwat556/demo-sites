@@ -322,5 +322,9 @@ section[id]{scroll-margin-top:78px}
   .wrap{width:calc(100% - 28px)}
   .item__n{font-size:13.5px}
   .item__p{font-size:16px}
+  .item{width:100%;box-sizing:border-box;gap:6px}
+  .item__n{flex:1 1 auto;min-width:0}
+  .dots{display:none}
+  .items{margin:8px 0 0}
   .plus{width:27px;height:27px;font-size:17px}
 }
