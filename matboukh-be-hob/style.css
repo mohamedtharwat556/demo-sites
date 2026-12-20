@@ -1089,3 +1089,19 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 @keyframes frybob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
 @keyframes fishflip{0%{transform:translateY(6px) rotate(0deg);opacity:0}12%{opacity:1}50%{transform:translateY(-26px) rotate(180deg);opacity:1}88%{opacity:1}100%{transform:translateY(6px) rotate(360deg);opacity:0}}
 @media(max-width:760px){.seascene{height:clamp(92px,13vh,130px);border-radius:0 0 18px 18px}}
+
+/* v25 — الطاسة بتغيّر الأكل كل 5 ثواني + لهب طالع من تحت */
+.fl2b,.fl2c{transform-box:fill-box;transform-origin:50% 100%;animation:flameup 1.35s ease-in-out infinite alternate;will-change:transform,opacity}
+.fl2b.f1,.fl2b.f5{animation-duration:1.1s;animation-delay:-.3s}
+.fl2b.f2,.fl2b.f4{animation-duration:1.5s;animation-delay:-.6s}
+.fl2b.f3{animation-duration:1.75s}
+.fl2c{animation-duration:.95s;animation-delay:-.45s}
+@keyframes flameup{0%{transform:scaleY(.82) scaleX(1) translateY(3px);opacity:.72}60%{transform:scaleY(1.06) scaleX(.96) translateY(-2px);opacity:.95}100%{transform:scaleY(1.18) scaleX(1.03) translateY(-6px);opacity:1}}
+.foodset{transform-box:fill-box;transform-origin:50% 70%;opacity:0;animation:foodcycle 25s ease-in-out infinite}
+.fs1{animation-delay:0s}.fs2{animation-delay:5s}.fs3{animation-delay:10s}.fs4{animation-delay:15s}.fs5{animation-delay:20s}
+@keyframes foodcycle{0%{opacity:0;transform:translateY(7px) scale(.93)}3%{opacity:1;transform:none}17%{opacity:1;transform:none}20%{opacity:0;transform:translateY(-7px) scale(.96)}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .fl2b,.fl2c{animation:none!important}
+  .foodset{animation:none!important;opacity:0}
+  .fs1{opacity:1}
+}
