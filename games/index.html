@@ -52,10 +52,10 @@
 'use strict';
 var GAMES = [
   { file:'pigeon.html',   name:'رحلة النجوم', tag:'طيران', desc:'طير بالحمامة، اجمع النجوم، وخد بالك من المطارد.', thumb:drawPigeon, best:bestPigeon },
-  { file:'memory.html',   name:'لعبة الذاكرة', tag:'ذاكرة', desc:'اقلب البطاقات ووصل كل شكل بتوأمه قبل الوقت.', thumb:drawMemory, best:bestKey('memory-best') },
-  { file:'snake.html',    name:'الثعبان',      tag:'مهارة', desc:'اكل واكبر، واسحب بإيدك على الموبايل أو بالأسهم.', thumb:drawSnake, best:bestKey('snake-best') },
-  { file:'breakout.html', name:'تكسير الطوب',  tag:'أركيد', desc:'حرّك المضرب، كسّر الطوب، وكمّل الكومبو.', thumb:drawBreakout, best:bestKey('breakout-best') },
-  { file:'reaction.html', name:'رد الفعل',     tag:'سرعة', desc:'اضغط بالظبط لما المؤشر يدخل المنطقة الخضراء.', thumb:drawReaction, best:bestKey('reaction-best') }
+  { file:'memory.html',   name:'لعبة الذاكرة', tag:'ذاكرة', desc:'اقلب البطاقات ووصل كل شكل بتوأمه قبل الوقت.', thumb:drawMemory, best:function(){ return bestKey('memory-best'); } },
+  { file:'snake.html',    name:'الثعبان',      tag:'مهارة', desc:'اكل واكبر، واسحب بإيدك على الموبايل أو بالأسهم.', thumb:drawSnake, best:function(){ return bestKey('snake-best'); } },
+  { file:'breakout.html', name:'تكسير الطوب',  tag:'أركيد', desc:'حرّك المضرب، كسّر الطوب، وكمّل الكومبو.', thumb:drawBreakout, best:function(){ return bestKey('breakout-best'); } },
+  { file:'reaction.html', name:'رد الفعل',     tag:'سرعة', desc:'اضغط بالظبط لما المؤشر يدخل المنطقة الخضراء.', thumb:drawReaction, best:function(){ return bestKey('reaction-best'); } }
 ];
 
 function bestKey(k){
@@ -202,7 +202,8 @@ for (var i = 0; i < GAMES.length; i++){
     try { g.thumb(c, w, h); } catch(e) {}
     var body = document.createElement('div');
     body.className = 'body';
-    var best = g.best();
+    var best = 0;
+    try { best = (typeof g.best === 'function') ? g.best() : 0; } catch(e) { best = 0; }
     body.innerHTML = '<div class="row"><span class="name">' + g.name + '</span>' +
       '<span class="best">' + (best > 0 ? 'أفضل: ' + best : 'لسه ما لعبتش') + '</span></div>' +
       '<div class="desc">' + g.desc + '</div>' +
