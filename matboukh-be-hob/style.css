@@ -559,3 +559,7 @@ main,.foot{position:relative;z-index:1}
   .hero h1{font-size:clamp(52px,15vw,78px) !important;letter-spacing:-2px !important}
   .hero__lead{font-size:14.5px !important}
 }
+
+/* خط تحت «بحب» مش فوقها */
+.hero h1 em::after{height:.045em !important;bottom:-.14em !important;background:rgba(226,160,63,.75) !important}
+.hero h1 em{position:relative;display:inline-block}
