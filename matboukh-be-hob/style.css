@@ -782,3 +782,53 @@ main,.foot{position:relative;z-index:1}
 .minus.on{display:grid}
 #orderText{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(42,28,21,.14);background:#FFFDF8;
   font-family:inherit;font-size:12.5px;line-height:1.7;color:#3b2a20;resize:vertical;direction:rtl}
+
+/* ================= v10 — باص تصميم ================= */
+:root{
+  --clay:#B4482C; --clay-d:#8E3520; --ink10:#221812; --body10:#5C4B40;
+  --paper10:#FBF4E7; --line10:rgba(34,24,18,.12); --r10:20px;
+}
+body{background:var(--paper10) !important;color:var(--ink10) !important;font-family:'Cairo',system-ui,sans-serif}
+h1,h2,h3,h4,.bar__brand,.cover__t{font-family:'Almarai','Cairo',sans-serif !important;font-weight:800 !important;letter-spacing:-.4px}
+.head h2,.contact h2{font-size:clamp(30px,3.7vw,46px) !important;font-weight:800 !important;line-height:1.18 !important;color:var(--ink10) !important}
+.head .sub,.sub{font-size:14.5px !important;font-weight:400 !important;color:var(--body10) !important;line-height:1.9 !important}
+.kicker,.head .kicker{font-size:12.5px !important;font-weight:700 !important;letter-spacing:.12em;color:var(--clay) !important}
+.card p,.steps p{color:var(--body10) !important;font-size:14.5px;line-height:1.85}
+.btn--amber,.btn--wa{background:var(--clay) !important;color:#FFF6EA !important;border:0 !important;box-shadow:0 16px 30px -20px rgba(142,53,32,.65) !important}
+.btn--amber:hover{background:var(--clay-d) !important}
+.btn--glass{background:transparent !important;color:var(--ink10) !important;border:1.5px solid var(--line10) !important}
+.btn--glass:hover{border-color:var(--clay) !important;color:var(--clay) !important}
+.btn--line{color:var(--ink10) !important;border-color:var(--line10) !important}
+.plus,.dish .plus{background:var(--clay) !important;color:#FFF6EA !important;box-shadow:none !important}
+.qty{background:var(--ink10) !important}
+.minus{background:#F2E4D2 !important;color:var(--clay) !important}
+.strip{background:#F4E7D6 !important;border-block:1px solid var(--line10) !important}
+.strip span{color:var(--clay) !important}
+.strip i{color:rgba(34,24,18,.25) !important}
+.hero h1{color:var(--ink10) !important}
+.hero h1 em{color:var(--clay) !important}
+.hero h1 em::after{background:var(--clay) !important;height:.035em !important;opacity:.55}
+.tag--l{background:transparent !important;color:var(--body10) !important;border:1px solid var(--line10) !important}
+.tag--l i{background:var(--clay) !important}
+.hero__hi,.hero__lead{color:var(--body10) !important;font-weight:400 !important}
+.hero__facts--l{border-top:1px solid var(--line10) !important}
+.hero__facts--l b{color:var(--ink10) !important;font-weight:800 !important}
+.hero__facts--l span{color:var(--body10) !important;font-weight:400 !important}
+.item__p,.dish .item__p{color:var(--ink10) !important;font-size:clamp(20px,2.7vw,23px) !important;font-weight:800 !important;letter-spacing:-.4px}
+.item__p i{color:var(--body10) !important;font-size:.62em !important;font-weight:600 !important}
+.dots{border-bottom-color:rgba(34,24,18,.18) !important}
+.line__p{color:var(--ink10) !important;font-weight:800}
+.sec{padding-block:clamp(74px,9vw,126px) !important}
+.head{margin-bottom:clamp(28px,3.6vw,44px) !important}
+.card,.quote,.dish,.steps li{border-radius:var(--r10) !important}
+.dish figure,.rail figure{border-radius:var(--r10) !important}
+.btn{border-radius:999px !important}
+.book{border-radius:12px 22px 22px 12px !important}
+.card,.quote,.steps li{box-shadow:0 18px 40px -34px rgba(34,24,18,.45) !important;border:1px solid var(--line10) !important}
+.feat__grid{gap:26px !important}
+.rail{gap:18px !important}
+.dish figure{aspect-ratio:4/3 !important}
+.dish img,.rail img,.pg__pic img{object-fit:cover !important;object-position:center !important;filter:saturate(1.02) contrast(1.02)}
+.pg__pic{height:clamp(104px,15vh,160px) !important;border-radius:12px !important}
+.reveal{transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1) !important}
+.dish,.rail figure{transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s !important}
