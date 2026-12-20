@@ -46,12 +46,13 @@
 </script>
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <div class="loader" id="loader" aria-hidden="true"><img src="logo.png" alt=""><span></span></div>
 
 <header class="bar" id="bar">
   <a class="bar__brand" href="#top">مطبوخ <b>بحب</b></a>
   <nav class="bar__nav">
-    <a href="#book">المنيو</a><a href="#why">ليه إحنا</a><a href="#gallery">مطبخنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل</a>
+    <a href="#book">المنيو</a><a href="#dishes">أصنافنا</a><a href="#why">ليه إحنا</a><a href="#gallery">مطبخنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل</a>
   </nav>
   <button class="bar__cart" id="cartBtn" aria-label="سلة الطلب">
     <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9.2H7.2L6 6Zm0 0L5 3H2"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>
@@ -61,29 +62,24 @@
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero__bg" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <span class="tag anim" data-d="0"><i></i> مطبخ بيتي · جاهز للتسوية</span>
-        <h1 class="anim" data-d="1">مطبوخ <em>بحب</em></h1>
-        <p class="hero__lead anim" data-d="2">طعم البيت من غير تعب التحضير. أصناف متحضرة بعناية، جودة ونضافة في كل تفصيلة — وإحنا نوصّلها لحد باب البيت.</p>
-        <div class="hero__cta anim" data-d="3">
-          <a href="#book" class="btn btn--solid">افتح منيو الكتاب</a>
-          <a class="btn btn--ghost js-order" href="https://chat.whatsapp.com/CtoP26NJM9gH58QxkCqoKr?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">اطلب على واتساب</a>
-        </div>
-        <ul class="hero__facts anim" data-d="4">
-          <li><b>جاهز في دقايق</b><span>تسوية سريعة من غير تحضير</span></li>
-          <li><b>توصيل لباب البيت</b><span>طلب واحد ورسالة واتساب</span></li>
-          <li><b>نضافة وجودة</b><span>تحضير بعناية في كل طلب</span></li>
-        </ul>
+  <section class="hero" id="hero">
+    <div class="hero__media" aria-hidden="true"><img src="batatas2.webp" alt="" id="heroBg" data-par="0.09" fetchpriority="high"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <span class="tag tag--l anim" data-d="0"><i></i> مطبخ بيتي · جاهز للتسوية</span>
+      <h1 class="anim" data-d="1">مطبوخ <em>بحب</em></h1>
+      <p class="hero__lead anim" data-d="2">طعم البيت من غير تعب التحضير. أصناف متحضرة بعناية، جودة ونضافة في كل تفصيلة — وإحنا نوصّلها لحد باب البيت.</p>
+      <div class="hero__cta anim" data-d="3">
+        <a href="#book" class="btn btn--amber">افتح منيو الكتاب</a>
+        <a class="btn btn--glass js-order" href="https://chat.whatsapp.com/CtoP26NJM9gH58QxkCqoKr?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">اطلب على واتساب</a>
       </div>
-      <div class="hero__art anim" data-d="2">
-        <div class="arch"><img src="batatas2.webp" alt="بطاطس مخبوزة باللحمة والجبنة" id="heroImg"></div>
-        <figure class="hero__mini"><img src="mahshi.webp" alt="محشي الكرنب"></figure>
-        <span class="stamp">أكل بيتي<b>جاهز على التسوية</b></span>
-      </div>
+      <ul class="hero__facts hero__facts--l anim" data-d="4">
+        <li><b>جاهز في دقايق</b><span>تسوية سريعة من غير تحضير</span></li>
+        <li><b>توصيل لباب البيت</b><span>طلب واحد ورسالة واتساب</span></li>
+        <li><b>نضافة وجودة</b><span>تحضير بعناية في كل طلب</span></li>
+      </ul>
     </div>
+    <a class="hero__scroll" href="#book" aria-label="انزل للمنيو"><i></i>اسحب لتحت</a>
   </section>
 
   <div class="strip" aria-hidden="true">
@@ -128,25 +124,25 @@
               <li class="item" data-id="shawarma-meat" data-name="شاورما لحمة بلدي" data-price="300" data-unit="نص كيلو">
                 <span class="item__n">شاورما لحمة بلدي<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">300 <i>ج.م</i></span>
+                <span class="item__p" data-v="300">300 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف شاورما لحمة بلدي">+</button>
               </li>
               <li class="item" data-id="kofta" data-name="كفتة سيخ مشوي (كفتة حاتي)" data-price="250" data-unit="نص كيلو">
                 <span class="item__n">كفتة سيخ مشوي<small>كفتة حاتي · نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">250 <i>ج.م</i></span>
+                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف كفتة سيخ">+</button>
               </li>
               <li class="item" data-id="burger" data-name="برجر لحمة بيتي" data-price="250" data-unit="نص كيلو">
                 <span class="item__n">برجر لحمة بيتي<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">250 <i>ج.م</i></span>
+                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف برجر لحمة">+</button>
               </li>
               <li class="item" data-id="hawawshi" data-name="لحمة حواوشي بلدي" data-price="230" data-unit="نص كيلو">
                 <span class="item__n">لحمة حواوشي بلدي<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">230 <i>ج.م</i></span>
+                <span class="item__p" data-v="230">230 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف حواوشي">+</button>
               </li>
             </ul>
@@ -161,19 +157,19 @@
               <li class="item" data-id="cordon" data-name="كوردن بلو" data-price="200" data-unit="نص كيلو">
                 <span class="item__n">كوردن بلو<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">200 <i>ج.م</i></span>
+                <span class="item__p" data-v="200">200 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف كوردن بلو">+</button>
               </li>
               <li class="item" data-id="shawarma-chicken" data-name="شاورما فراخ" data-price="160" data-unit="نص كيلو">
                 <span class="item__n">شاورما فراخ<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">160 <i>ج.م</i></span>
+                <span class="item__p" data-v="160">160 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف شاورما فراخ">+</button>
               </li>
               <li class="item" data-id="shish" data-name="شيش طاووق" data-price="160" data-unit="نص كيلو">
                 <span class="item__n">شيش طاووق<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">160 <i>ج.م</i></span>
+                <span class="item__p" data-v="160">160 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف شيش طاووق">+</button>
               </li>
             </ul>
@@ -188,43 +184,43 @@
               <li class="item" data-id="batatas" data-name="بطاطس مخبوزة باللحمة والجبنة" data-price="50" data-unit="قطعة">
                 <span class="item__n">بطاطس مخبوزة باللحمة والجبنة<small>قطعة</small></span>
                 <span class="dots"></span>
-                <span class="item__p">50 <i>ج.م</i></span>
+                <span class="item__p" data-v="50">50 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف بطاطس">+</button>
               </li>
               <li class="item" data-id="mombar" data-name="ممبار بيتي" data-price="140" data-unit="نص كيلو">
                 <span class="item__n">ممبار بيتي<small>نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">140 <i>ج.م</i></span>
+                <span class="item__p" data-v="140">140 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف ممبار">+</button>
               </li>
               <li class="item" data-id="mahshi" data-name="كرنب محشي وملفوف" data-price="150" data-unit="كيلو">
                 <span class="item__n">كرنب محشي وملفوف<small>كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p">150 <i>ج.م</i></span>
+                <span class="item__p" data-v="150">150 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف كرنب محشي">+</button>
               </li>
               <li class="item" data-id="cabbage-boiled" data-name="طبق كرنب مسلوق (كرنبة)" data-price="60" data-unit="طبق">
                 <span class="item__n">طبق كرنب مسلوق<small>كرنبة · طبق</small></span>
                 <span class="dots"></span>
-                <span class="item__p">60 <i>ج.م</i></span>
+                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف كرنبة">+</button>
               </li>
               <li class="item" data-id="sambousek-meat" data-name="سمبوسة باللحمة المفرومة" data-price="200" data-unit="طبق ٢٥ قطعة">
                 <span class="item__n">سمبوسة باللحمة المفرومة<small>طبق ٢٥ قطعة</small></span>
                 <span class="dots"></span>
-                <span class="item__p">200 <i>ج.م</i></span>
+                <span class="item__p" data-v="200">200 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف سمبوسة لحمة">+</button>
               </li>
               <li class="item" data-id="sambousek-chicken" data-name="سمبوسة بالفراخ" data-price="170" data-unit="طبق ٢٥ قطعة">
                 <span class="item__n">سمبوسة بالفراخ<small>طبق ٢٥ قطعة</small></span>
                 <span class="dots"></span>
-                <span class="item__p">170 <i>ج.م</i></span>
+                <span class="item__p" data-v="170">170 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف سمبوسة فراخ">+</button>
               </li>
               <li class="item" data-id="sambousek-cheese" data-name="سمبوسة ميكس جبن" data-price="170" data-unit="طبق ٢٥ قطعة">
                 <span class="item__n">سمبوسة ميكس جبن<small>طبق ٢٥ قطعة</small></span>
                 <span class="dots"></span>
-                <span class="item__p">170 <i>ج.م</i></span>
+                <span class="item__p" data-v="170">170 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف سمبوسة جبن">+</button>
               </li>
             </ul>
@@ -240,6 +236,45 @@
       <div class="bookctl">
         <div class="dotsnav" id="dots"></div>
         <p class="bookhint">اسحب بصباعك أو استخدم الأسهم · <b id="pgLabel">الغلاف</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="sec feat" id="dishes">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">أصنافنا</p><h2>اللي الناس بترجعله</h2><p class="sub">أصناف من مطبخنا — دوس <b>+</b> وأضفها للسلة على طول.</p></header>
+      <div class="feat__grid">
+        <article class="dish item reveal" data-id="burger" data-name="برجر لحمة بيتي" data-price="250" data-unit="نص كيلو">
+          <figure><img src="burger.webp" alt="برجر لحمة بيتي" loading="lazy"></figure>
+          <div class="dish__b"><h3>برجر لحمة بيتي</h3><p class="dish__u">نص كيلو · جاهز للتسوية</p>
+            <div class="dish__f"><span class="item__p" data-v="250">250 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف برجر لحمة">+</button></div></div>
+        </article>
+        <article class="dish item reveal" data-id="shish" data-name="شيش طاووق" data-price="160" data-unit="نص كيلو">
+          <figure><img src="shish.webp" alt="شيش طاووق" loading="lazy"></figure>
+          <div class="dish__b"><h3>شيش طاووق</h3><p class="dish__u">نص كيلو · متبل وجاهز</p>
+            <div class="dish__f"><span class="item__p" data-v="160">160 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف شيش طاووق">+</button></div></div>
+        </article>
+        <article class="dish item reveal" data-id="cordon" data-name="كوردن بلو" data-price="200" data-unit="نص كيلو">
+          <figure><img src="cordon.webp" alt="كوردن بلو" loading="lazy"></figure>
+          <div class="dish__b"><h3>كوردن بلو</h3><p class="dish__u">نص كيلو · فراخ وجبنة</p>
+            <div class="dish__f"><span class="item__p" data-v="200">200 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف كوردن بلو">+</button></div></div>
+        </article>
+        <article class="dish item reveal" data-id="batatas" data-name="بطاطس مخبوزة باللحمة والجبنة" data-price="50" data-unit="قطعة">
+          <figure><img src="batatas.webp" alt="بطاطس مخبوزة باللحمة والجبنة" loading="lazy"></figure>
+          <div class="dish__b"><h3>بطاطس باللحمة والجبنة</h3><p class="dish__u">قطعة · مخبوزة</p>
+            <div class="dish__f"><span class="item__p" data-v="50">50 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف بطاطس">+</button></div></div>
+        </article>
+        <article class="dish item reveal" data-id="sambousek-meat" data-name="سمبوسة باللحمة المفرومة" data-price="200" data-unit="طبق ٢٥ قطعة">
+          <figure><img src="sambousek.webp" alt="سمبوسة باللحمة" loading="lazy"></figure>
+          <div class="dish__b"><h3>سمبوسة باللحمة</h3><p class="dish__u">طبق ٢٥ قطعة</p>
+            <div class="dish__f"><span class="item__p" data-v="200">200 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف سمبوسة لحمة">+</button></div></div>
+        </article>
+        <article class="dish item reveal" data-id="mahshi" data-name="كرنب محشي وملفوف" data-price="150" data-unit="كيلو">
+          <figure><img src="mahshi.webp" alt="كرنب محشي" loading="lazy"></figure>
+          <div class="dish__b"><h3>كرنب محشي وملفوف</h3><p class="dish__u">كيلو · بيتي</p>
+            <div class="dish__f"><span class="item__p" data-v="150">150 <i>ج.م</i></span><button class="plus" data-add aria-label="أضف كرنب محشي">+</button></div></div>
+        </article>
       </div>
     </div>
   </section>
@@ -261,12 +296,17 @@
   <section class="sec gal" id="gallery">
     <div class="wrap">
       <header class="head reveal"><p class="kicker">من مطبخنا</p><h2>الأكل اللي بيوصلك</h2><p class="sub">صور من مطبخنا نفسه — نفس الشكل ونفس الجودة اللي بتوصلك لحد باب البيت.</p></header>
-      <div class="gal__grid">
-        <figure class="gcard gcard--big reveal"><img src="mahshi.webp" alt="محشي الكرنب والورق" loading="lazy" data-par="0.06"><figcaption>محشي الكرنب والورق</figcaption></figure>
-        <figure class="gcard reveal"><img src="batatas.webp" alt="بطاطس مخبوزة باللحمة والجبنة" loading="lazy" data-par="0.1"><figcaption>بطاطس مخبوزة باللحمة والجبنة</figcaption></figure>
-        <figure class="gcard reveal"><img src="burger.webp" alt="برجر لحمة بيتي" loading="lazy" data-par="0.08"><figcaption>برجر لحمة بيتي</figcaption></figure>
-        <figure class="gcard reveal"><img src="mahshi2.webp" alt="لفائف الكرنب جاهزة للتسوية" loading="lazy" data-par="0.05"><figcaption>لفائف الكرنب — جاهزة للتسوية</figcaption></figure>
-        <a class="gcard gcard--cta reveal" href="#book"><b>المنيو كامل</b><span>افتح الكتاب وشوف كل الأصناف والأسعار</span></a>
+      <div class="rail">
+        <figure class="reveal"><img src="mahshi.webp" alt="محشي الكرنب والورق" loading="lazy"><figcaption>محشي الكرنب والورق</figcaption></figure>
+        <figure class="reveal"><img src="batatas.webp" alt="بطاطس مخبوزة باللحمة والجبنة" loading="lazy"><figcaption>بطاطس باللحمة والجبنة</figcaption></figure>
+        <figure class="reveal"><img src="burger.webp" alt="برجر لحمة بيتي" loading="lazy"><figcaption>برجر لحمة بيتي</figcaption></figure>
+        <figure class="reveal"><img src="shish.webp" alt="شيش طاووق" loading="lazy"><figcaption>شيش طاووق</figcaption></figure>
+        <figure class="reveal"><img src="cordon.webp" alt="كوردن بلو" loading="lazy"><figcaption>كوردن بلو</figcaption></figure>
+        <figure class="reveal"><img src="sambousek.webp" alt="سمبوسة" loading="lazy"><figcaption>سمبوسة باللحمة</figcaption></figure>
+        <figure class="reveal"><img src="mahshi2.webp" alt="لفائف الكرنب" loading="lazy"><figcaption>لفائف الكرنب</figcaption></figure>
+        <figure class="reveal"><img src="mahshiroll.webp" alt="محشي ملفوف" loading="lazy"><figcaption>محشي ملفوف</figcaption></figure>
+        <figure class="reveal"><img src="kofta.webp" alt="كفتة سيخ" loading="lazy"><figcaption>كفتة سيخ مشوي</figcaption></figure>
+        <figure class="reveal"><img src="batatas2.webp" alt="بطاطس مخبوزة" loading="lazy"><figcaption>بطاطس مخبوزة</figcaption></figure>
       </div>
     </div>
   </section>
@@ -349,5 +389,34 @@
 
 <script src="qrcode.js"></script>
 <script src="app.js" defer></script>
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  function up(){var h=document.documentElement,b=document.body,y=window.scrollY||h.scrollTop||0,tot=(h.scrollHeight||b.scrollHeight)-window.innerHeight;prog.style.transform='scaleX('+(tot>0?Math.min(1,y/tot):0)+')';}
+  window.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
+
+  var prices=[].slice.call(document.querySelectorAll('.item__p[data-v]'));
+  function run(el){
+    var to=+el.getAttribute('data-v'),t0=0,dur=820;
+    function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);var e=1-Math.pow(1-k,3);el.innerHTML=Math.round(to*e)+' <i>ج.م</i>';if(k<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.5});
+    prices.forEach(function(p){io.observe(p);});
+  }
+
+  var cards=[].slice.call(document.querySelectorAll('.dish'));
+  cards.forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(900px) rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg) translateY(-4px)';
+    });
+    c.addEventListener('mouseleave',function(){c.style.transform='';});
+    c.addEventListener('touchstart',function(){c.classList.add('tap');},{passive:true});
+    c.addEventListener('touchend',function(){setTimeout(function(){c.classList.remove('tap');},420);},{passive:true});
+  });
+})();
+</script>
 </body>
 </html>
