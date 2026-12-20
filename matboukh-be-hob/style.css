@@ -1056,7 +1056,7 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 .book__shadow{inset:18px -4px -22px 4px !important}
 .bookwrap{gap:clamp(6px,1.4vw,18px) !important}
 @media (max-width:760px){
-  .book{width:100% !important;aspect-ratio:4/4.9 !important}
+  .book{width:100% !important;aspect-ratio:4/4.9 !important;overflow:hidden !important}
   .book.closed{transform:none}
   .leaf{width:100%}
   .leaf__face{padding:16px 14px;border-radius:8px 14px 14px 8px}
