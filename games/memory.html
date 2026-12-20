@@ -18,33 +18,35 @@
   .back{font-size:12.5px;font-weight:800;color:#a9c6ee;text-decoration:none;
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px}
   h1{font-size:20px;font-weight:900}
-  .stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
   .pill{font-size:12px;font-weight:800;color:#0d1c33;background:#ffd177;border-radius:999px;padding:6px 11px}
   .pill.b{color:#cfe3ff;background:rgba(120,170,255,.18);border:1px solid rgba(120,170,255,.32)}
-  .diffs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
-  .diff{flex:1;max-width:150px;border:0;border-radius:13px;padding:10px 8px;font-family:inherit;
-    font-size:13px;font-weight:900;color:#1b2c4e;background:linear-gradient(180deg,#f4f8ff,#dde8f8);cursor:pointer}
-  .diff.on{color:#3a2600;background:linear-gradient(180deg,#ffd177,#ffb02e)}
-  .grid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
-  .card{position:relative;aspect-ratio:1/1.12;border-radius:14px;cursor:pointer;
-    background:linear-gradient(160deg,#1d3363,#122247);border:1px solid rgba(140,180,255,.22);
-    box-shadow:0 8px 18px rgba(2,8,22,.4);transition:transform .12s ease,background .2s ease;
-    display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .card::after{content:'';position:absolute;inset:0;
-    background:linear-gradient(140deg,rgba(255,255,255,.12),transparent 55%)}
-  .card .sym{font-size:clamp(22px,7vw,34px);opacity:0;transform:scale(.5);transition:opacity .16s,transform .16s}
+  .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 12px}
+  .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5ad1a0,#ffd177);transition:width .2s linear}
+  .grid{display:grid;gap:8px}
+  .card{position:relative;aspect-ratio:1/1.12;border-radius:14px;cursor:pointer;border:1px solid rgba(140,180,255,.22);
+    background:linear-gradient(160deg,#1d3363,#122247);box-shadow:0 8px 18px rgba(2,8,22,.4);
+    transition:transform .16s ease,background .22s ease;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;animation:in .32s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes in{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+  .card::after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,255,255,.12),transparent 55%)}
+  .card .sym{font-size:clamp(22px,7vw,34px);opacity:0;transform:scale(.4) rotate(-20deg);
+    transition:opacity .18s,transform .22s cubic-bezier(.2,1.5,.4,1)}
   .card.flip{background:linear-gradient(160deg,#f7fbff,#dbe7f8);border-color:#fff}
-  .card.flip .sym{opacity:1;transform:scale(1)}
-  .card.done{background:linear-gradient(160deg,#1f5c42,#14402f);border-color:rgba(120,240,180,.5);cursor:default}
-  .card.done .sym{opacity:.85;transform:scale(1)}
+  .card.flip .sym{opacity:1;transform:scale(1) rotate(0)}
+  .card.done{background:linear-gradient(160deg,#1f5c42,#14402f);border-color:rgba(120,240,180,.5);cursor:default;
+    animation:done .4s ease}
+  @keyframes done{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+  .card.done .sym{opacity:.9;transform:scale(1)}
   .card.bad{animation:shake .3s}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;
-    background:rgba(6,14,32,.6);backdrop-filter:blur(4px);z-index:5}
-  .ov.hidden{display:none}
-  .box{width:min(92vw,400px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
-    border-radius:22px;padding:24px 22px;text-align:center;color:#12234a;
-    box-shadow:0 18px 50px rgba(3,10,28,.5)}
+    background:rgba(6,14,32,.62);backdrop-filter:blur(4px);z-index:5;transition:opacity .28s ease}
+  .ov.hidden{opacity:0;pointer-events:none}
+  .box{width:min(92vw,410px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
+    border-radius:22px;padding:24px 22px;text-align:center;color:#12234a;box-shadow:0 18px 50px rgba(3,10,28,.5);
+    transform:translateY(0) scale(1);transition:transform .34s cubic-bezier(.2,1.35,.4,1)}
+  .ov.hidden .box{transform:translateY(18px) scale(.93)}
   .box h2{font-size:23px;margin-bottom:8px}
   .box p{font-size:13.5px;color:#3a4a68;line-height:1.7}
   .big{font-size:40px;font-weight:900;margin:6px 0}
@@ -52,8 +54,18 @@
   .box .pill{background:#fff5d6;color:#8a6a12;border:1px solid #ffe49a}
   button{width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;
     color:#fff;background:linear-gradient(180deg,#ffb02e,#f08c00);cursor:pointer;
-    box-shadow:0 8px 18px rgba(240,140,0,.32)}
+    box-shadow:0 8px 18px rgba(240,140,0,.32);transition:transform .12s ease}
+  button:active{transform:scale(.97)}
   button.ghost{background:linear-gradient(180deg,#eef3fb,#dde7f6);color:#26385c;box-shadow:none;margin-top:8px}
+  .modes{display:flex;gap:8px;margin:0 0 12px}
+  .mode{flex:1;border:0;border-radius:13px;padding:11px 6px;font-family:inherit;font-size:13px;font-weight:900;
+    color:#1b2c4e;background:linear-gradient(180deg,#f4f8ff,#dde8f8);cursor:pointer;box-shadow:none}
+  .mode.on{color:#3a2600;background:linear-gradient(180deg,#ffd177,#ffb02e)}
+  .diffs{display:flex;gap:8px;margin:0 0 14px}
+  .diff{flex:1;border:0;border-radius:12px;padding:9px 6px;font-family:inherit;font-size:12px;font-weight:900;
+    color:#1b2c4e;background:linear-gradient(180deg,#f4f8ff,#dde8f8);cursor:pointer;box-shadow:none}
+  .diff.on{color:#3a2600;background:linear-gradient(180deg,#ffd177,#ffb02e)}
+  .hide{display:none}
 </style>
 </head>
 <body>
@@ -63,29 +75,44 @@
     <a class="back" href="./">رجوع للبوابة</a>
   </div>
   <div class="stats">
+    <span class="pill" id="lvl">المستوى: 1</span>
     <span class="pill" id="moves">حركات: 0</span>
     <span class="pill b" id="timer">الوقت: 0:00</span>
     <span class="pill b" id="bestP">أفضل: -</span>
   </div>
-  <div class="diffs">
-    <button class="diff on" data-d="0">سهل</button>
-    <button class="diff" data-d="1">صعب</button>
-    <button class="diff" data-d="2">قوي جدًا</button>
-  </div>
+  <div class="bar"><i id="barFill"></i></div>
   <div class="grid" id="grid"></div>
+</div>
+
+<div class="ov" id="start">
+  <div class="box">
+    <h2>لعبة الذاكرة</h2>
+    <p>اقلب البطاقات ووصل كل شكل بتوأمه.<br>في الوضع اللا نهائي المستويات بتزيد للأبد والوقت بيقل، وفي وضع المستويات بتخلص لوحة واحدة بأقل حركات.</p>
+    <div class="modes">
+      <button class="mode on" id="mEndless">لا نهائي</button>
+      <button class="mode" id="mLevels">مستويات</button>
+    </div>
+    <div class="diffs hide" id="diffRow">
+      <button class="diff on" data-d="0">سهل</button>
+      <button class="diff" data-d="1">صعب</button>
+      <button class="diff" data-d="2">قوي جدًا</button>
+    </div>
+    <div class="rows"><span class="pill" id="bestStart">أفضل: -</span></div>
+    <button id="playBtn">ابدأ</button>
+  </div>
 </div>
 
 <div class="ov hidden" id="win">
   <div class="box">
-    <h2>خلصت!</h2>
+    <h2 id="winTitle">خلصت!</h2>
     <div class="big" id="winMoves">0</div>
-    <p>حركة · <span id="winTime">0:00</span></p>
+    <p id="winSub">حركة</p>
     <div class="rows">
       <span class="pill" id="winBest">أفضل: -</span>
       <span class="pill" id="winDiff">سهل</span>
     </div>
     <button id="again">من الأول</button>
-    <button class="ghost" id="other">صعوبة تانية</button>
+    <button class="ghost" id="portalBtn">رجوع للبوابة</button>
   </div>
 </div>
 
@@ -94,14 +121,34 @@
 'use strict';
 var SYMS = ['★','♥','◆','●','▲','✦','☾','✚','☀','♣','■','♦'];
 var COLORS = ['#ffb02e','#ff7b8a','#5ad1a0','#7aa8ff','#c2b0ff','#ffd75e','#63d9e8','#f29ad0','#9dffb0','#ffa46b','#8fd4ff','#ffe27a'];
-var LEVELS = [
-  { key:'easy',   name:'سهل',      pairs:6,  cols:4 },
-  { key:'hard',   name:'صعب',      pairs:8,  cols:4 },
-  { key:'expert', name:'قوي جدًا', pairs:10, cols:4 }
-];
+var LEVELS = [ { key:'easy', name:'سهل', pairs:6, cols:4 }, { key:'hard', name:'صعب', pairs:8, cols:4 }, { key:'expert', name:'قوي جدًا', pairs:10, cols:4 } ];
 
-var diff = 0, deck = [], first = null, second = null, lock = false;
-var moves = 0, matched = 0, started = 0, timerId = null;
+var PG = (function(){
+  function get(){ try { return JSON.parse(localStorage.getItem('pg.v2') || '{}'); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem('pg.v2', JSON.stringify(o)); } catch(e){} }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function isYest(p, t){ if (!p) return false; var a = p.split('-'), b = t.split('-');
+    var d1 = new Date(+a[0], +a[1] - 1, +a[2]), d2 = new Date(+b[0], +b[1] - 1, +b[2]);
+    return Math.round((d2 - d1) / 86400000) === 1; }
+  function fresh(s){ var t = today();
+    if (s.day !== t){ if (s.day) s.streak = isYest(s.day, t) ? (s.streak || 1) + 1 : 1; else s.streak = 1;
+      s.day = t; s.today = { plays: 0, score: 0, bests: 0, games: {} }; }
+    if (!s.today) s.today = { plays: 0, score: 0, bests: 0, games: {} };
+    return s; }
+  return {
+    play: function(id){ var s = fresh(get()); s.plays = (s.plays || 0) + 1; s.games = s.games || {};
+      s.games[id] = (s.games[id] || 0) + 1; s.today.plays++; s.today.games[id] = 1; save(s); },
+    score: function(id, v){ var s = fresh(get()); s.best = s.best || {}; var prev = s.best[id] || 0;
+      var val = Math.max(0, v || 0); s.total = (s.total || 0) + val; s.today.score += val;
+      if (val > prev){ s.best[id] = val; s.today.bests++; save(s); return true; } save(s); return false; }
+  };
+})();
+var SKIN = (function(){ try { return localStorage.getItem('pg.skin') || '#ffd75e'; } catch(e){ return '#ffd75e'; } })();
+
+var mode = 'endless', diff = 0, level = 1;
+var deck = [], first = null, second = null, lock = false;
+var moves = 0, matched = 0, pairsNow = 6, colsNow = 4;
+var score = 0, started = 0, timerId = null, timeLeft = 0, timeMax = 0, running = false;
 
 var grid = document.getElementById('grid');
 var movesEl = document.getElementById('moves');
@@ -109,30 +156,53 @@ var timerEl = document.getElementById('timer');
 var bestEl = document.getElementById('bestP');
 var winEl = document.getElementById('win');
 
-function bestKey(){ return 'memory-best-' + LEVELS[diff].key; }
-function getBest(){ try { return parseInt(localStorage.getItem(bestKey()) || '0', 10) || 0; } catch(e) { return 0; } }
-function setBest(v){ try { localStorage.setItem(bestKey(), String(v)); } catch(e) {} }
-
 function fmt(sec){
+  sec = Math.max(0, Math.floor(sec));
   var m = Math.floor(sec / 60), s = sec % 60;
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
+function lsGet(k){ try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch(e){ return 0; } }
+function lsSet(k, v){ try { localStorage.setItem(k, String(v)); } catch(e) {} }
+
+function bestLabel(){
+  if (mode === 'endless'){ var b = lsGet('memory-best-endless'); return b > 0 ? 'أفضل: ' + b + ' نقطة' : 'أفضل: -'; }
+  var b2 = lsGet('memory-best-' + LEVELS[diff].key);
+  return b2 > 0 ? 'أفضل: ' + b2 + ' حركة' : 'أفضل: -';
+}
+
+function syncBest(){
+  var t = bestLabel();
+  bestEl.textContent = t;
+  document.getElementById('bestStart').textContent = t;
+  document.getElementById('winBest').textContent = t;
+}
+
+function shuffle(a){
+  for (var j = a.length - 1; j > 0; j--){
+    var k = Math.floor(Math.random() * (j + 1));
+    var t = a[j]; a[j] = a[k]; a[k] = t;
+  }
+  return a;
+}
 
 function build(){
-  var L = LEVELS[diff];
-  var pool = [];
-  for (var i = 0; i < L.pairs; i++){ pool.push(i); pool.push(i); }
-  for (var j = pool.length - 1; j > 0; j--){
-    var k = Math.floor(Math.random() * (j + 1));
-    var t = pool[j]; pool[j] = pool[k]; pool[k] = t;
+  if (mode === 'endless'){
+    pairsNow = Math.min(18, 5 + level);
+    colsNow = pairsNow > 12 ? 6 : 4;
+  } else {
+    pairsNow = LEVELS[diff].pairs; colsNow = LEVELS[diff].cols;
   }
-  grid.style.gridTemplateColumns = 'repeat(' + L.cols + ',1fr)';
+  var pool = [];
+  for (var i = 0; i < pairsNow; i++){ pool.push(i); pool.push(i); }
+  shuffle(pool);
+  grid.style.gridTemplateColumns = 'repeat(' + colsNow + ',1fr)';
   grid.innerHTML = '';
   deck = [];
   for (var n = 0; n < pool.length; n++){
     var el = document.createElement('div');
     el.className = 'card';
     el.dataset.v = pool[n];
+    el.style.animationDelay = (n * 16) + 'ms';
     el.innerHTML = '<span class="sym" style="color:' + COLORS[pool[n] % COLORS.length] + '">' + SYMS[pool[n] % SYMS.length] + '</span>';
     el.addEventListener('click', onPick);
     grid.appendChild(el);
@@ -140,26 +210,38 @@ function build(){
   }
   first = second = null; lock = false; moves = 0; matched = 0;
   movesEl.textContent = 'حركات: 0';
-  timerEl.textContent = 'الوقت: 0:00';
-  started = 0;
-  var b = getBest();
-  bestEl.textContent = b > 0 ? 'أفضل: ' + b + ' حركة' : 'أفضل: -';
-  if (timerId){ clearInterval(timerId); timerId = null; }
+  document.getElementById('lvl').textContent = 'المستوى: ' + level;
+  if (mode === 'endless'){
+    timeMax = Math.max(16, 26 + pairsNow * 2.2 - level * 0.8);
+    timeLeft = timeMax;
+    timerEl.textContent = 'الوقت: ' + fmt(timeLeft);
+  } else {
+    timeMax = 0; timeLeft = 0;
+    started = Date.now();
+    timerEl.textContent = 'الوقت: 0:00';
+  }
+  document.getElementById('barFill').style.width = '100%';
+  syncBest();
   winEl.classList.add('hidden');
 }
 
-function startTimer(){
-  if (timerId) return;
-  started = Date.now();
-  timerId = setInterval(function(){
-    timerEl.textContent = 'الوقت: ' + fmt(Math.floor((Date.now() - started) / 1000));
-  }, 250);
+function tickTimer(){
+  if (!running) return;
+  if (mode === 'endless'){
+    timeLeft -= 0.25;
+    timerEl.textContent = 'الوقت: ' + fmt(timeLeft);
+    document.getElementById('barFill').style.width = Math.max(0, timeLeft / timeMax * 100) + '%';
+    if (timeLeft <= 0) lose();
+  } else {
+    var s = Math.floor((Date.now() - started) / 1000);
+    timerEl.textContent = 'الوقت: ' + fmt(s);
+    document.getElementById('barFill').style.width = Math.max(0, 100 - s * 2) + '%';
+  }
 }
 
 function onPick(e){
   var el = e.currentTarget;
-  if (lock || el.classList.contains('flip') || el.classList.contains('done')) return;
-  startTimer();
+  if (lock || !running || el.classList.contains('flip') || el.classList.contains('done')) return;
   el.classList.add('flip');
   if (!first){ first = el; return; }
   second = el;
@@ -168,8 +250,9 @@ function onPick(e){
   if (first.dataset.v === second.dataset.v){
     first.classList.add('done'); second.classList.add('done');
     matched++;
+    if (mode === 'endless'){ score += 12 + level * 3; }
     first = second = null;
-    if (matched === LEVELS[diff].pairs) finish();
+    if (matched === pairsNow) levelDone();
   } else {
     lock = true;
     var a = first, b = second;
@@ -180,24 +263,75 @@ function onPick(e){
         a.classList.remove('flip', 'bad'); b.classList.remove('flip', 'bad');
         lock = false;
       }, 260);
-    }, 420);
+    }, 360);
   }
 }
 
-function finish(){
-  if (timerId){ clearInterval(timerId); timerId = null; }
-  var secs = Math.floor((Date.now() - started) / 1000);
-  var b = getBest();
-  var isBest = (b === 0 || moves < b);
-  if (isBest) { setBest(moves); b = moves; }
-  document.getElementById('winMoves').textContent = moves;
-  document.getElementById('winTime').textContent = fmt(secs);
-  document.getElementById('winBest').textContent = 'أفضل: ' + b + ' حركة';
-  document.getElementById('winDiff').textContent = LEVELS[diff].name;
-  document.querySelector('#win h2').textContent = isBest ? 'أحسن نتيجة ليك!' : 'خلصت!';
-  bestEl.textContent = 'أفضل: ' + b + ' حركة';
-  setTimeout(function(){ winEl.classList.remove('hidden'); }, 350);
+function levelDone(){
+  if (mode === 'endless'){
+    score += Math.round(timeLeft * 6);
+    level++;
+    grid.style.opacity = '0';
+    grid.style.transform = 'scale(.96)';
+    setTimeout(function(){
+      grid.style.opacity = '1'; grid.style.transform = 'none';
+      build();
+    }, 280);
+    return;
+  }
+  win('حركات ' + moves);
 }
+
+function lose(){
+  running = false;
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  var isBest = false;
+  if (score > lsGet('memory-best-endless')){ lsSet('memory-best-endless', score); isBest = true; }
+  PG.score('memory', score);
+  document.getElementById('winTitle').textContent = isBest && score > 0 ? 'أحسن نتيجة ليك!' : 'خلص الوقت!';
+  document.getElementById('winMoves').textContent = score;
+  document.getElementById('winSub').textContent = 'نقطة · وصلت للمستوى ' + level;
+  document.getElementById('winDiff').textContent = 'لا نهائي';
+  syncBest();
+  setTimeout(function(){ winEl.classList.remove('hidden'); }, 320);
+}
+
+function win(sub){
+  running = false;
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  var prev = lsGet('memory-best-' + LEVELS[diff].key);
+  var isBest = prev === 0 || moves < prev;
+  if (isBest) lsSet('memory-best-' + LEVELS[diff].key, moves);
+  PG.score('memory', Math.max(1, pairsNow * 40 - moves * 5));
+  document.getElementById('winTitle').textContent = isBest ? 'أحسن نتيجة ليك!' : 'خلصت!';
+  document.getElementById('winMoves').textContent = moves;
+  document.getElementById('winSub').textContent = 'حركة · ' + sub;
+  document.getElementById('winDiff').textContent = LEVELS[diff].name;
+  syncBest();
+  setTimeout(function(){ winEl.classList.remove('hidden'); }, 380);
+}
+
+function begin(){
+  document.getElementById('start').classList.add('hidden');
+  winEl.classList.add('hidden');
+  level = 1; score = 0; running = true;
+  build();
+  PG.play('memory');
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(tickTimer, 250);
+}
+
+var mE = document.getElementById('mEndless'), mL = document.getElementById('mLevels');
+mE.addEventListener('click', function(){
+  mode = 'endless'; mE.classList.add('on'); mL.classList.remove('on');
+  document.getElementById('diffRow').classList.add('hide');
+  syncBest();
+});
+mL.addEventListener('click', function(){
+  mode = 'levels'; mL.classList.add('on'); mE.classList.remove('on');
+  document.getElementById('diffRow').classList.remove('hide');
+  syncBest();
+});
 
 var diffs = document.querySelectorAll('.diff');
 for (var i = 0; i < diffs.length; i++){
@@ -206,21 +340,21 @@ for (var i = 0; i < diffs.length; i++){
       for (var j = 0; j < diffs.length; j++) diffs[j].classList.remove('on');
       btn.classList.add('on');
       diff = parseInt(btn.getAttribute('data-d'), 10) || 0;
-      build();
+      syncBest();
     });
   })(diffs[i]);
 }
-document.getElementById('again').addEventListener('click', build);
-document.getElementById('other').addEventListener('click', function(){
-  winEl.classList.add('hidden');
-  diff = (diff + 1) % LEVELS.length;
-  for (var j = 0; j < diffs.length; j++) diffs[j].classList.toggle('on', j === diff);
-  build();
-});
+
+document.getElementById('playBtn').addEventListener('click', begin);
+document.getElementById('again').addEventListener('click', begin);
+document.getElementById('portalBtn').addEventListener('click', function(){ location.href = './'; });
 window.addEventListener('keydown', function(e){
+  if (e.key === ' ' && !running){ e.preventDefault(); begin(); }
   if (e.key === 'Escape') location.href = './';
 });
-build();
+
+syncBest();
+document.getElementById('lvl').textContent = 'المستوى: 1';
 })();
 </script>
 </body>
