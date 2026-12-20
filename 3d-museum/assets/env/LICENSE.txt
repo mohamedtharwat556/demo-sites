@@ -1,0 +1,4 @@
+HDRI environment map: "brown_photostudio_02" (1k) from Poly Haven — CC0.
+https://polyhaven.com/a/brown_photostudio_02
+Downloaded as assets/env/brown_photostudio_02-1k.hdr and prefiltered at runtime
+with THREE.PMREMGenerator (no external requests at runtime).
