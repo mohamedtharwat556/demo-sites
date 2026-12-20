@@ -1,7 +1,7 @@
-/* مطبوخ بحب — v9 */
+/* مطعم أبو ثروت — v11 */
 (function () {
   'use strict';
-  var WA_GROUP = 'https://chat.whatsapp.com/CtoP26NJM9gH58QxkCqoKr?s=cl&p=i&iam=2';
+  var WA_GROUP = '';
   var KEY = 'mbh_cart_v9';
 
   /* ---- loader ---- */
@@ -126,7 +126,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
 
   function orderText() {
-    var L = ['طلب جديد من موقع مطبوخ بحب 🥘', ''];
+    var L = ['طلب جديد من موقع مطعم أبو ثروت 🥘', ''];
     Object.keys(cart).forEach(function (id) {
       var d = dishes[id]; if (!d || !cart[id]) return;
       L.push('• ' + d.name + (d.unit ? ' (' + d.unit + ')' : '') + ' × ' + cart[id] + ' = ' + money(cart[id] * d.price));
@@ -231,6 +231,7 @@
     return ok;
   }
   function openGroup() {
+    if (!WA_GROUP) { toast('الطلب اتنسخ — الصقه في واتساب المطعم بعد إضافة الرقم'); return; }
     var w = window.open(WA_GROUP, '_blank', 'noopener');
     if (!w) location.href = WA_GROUP;
   }
@@ -262,7 +263,7 @@
 
   /* ---- QR ---- */
   var qrHost = document.getElementById('qr');
-  if (qrHost && typeof qrcode === 'function') {
+  if (qrHost && WA_GROUP && typeof qrcode === 'function') {
     try {
       var qr = qrcode(0, 'M');
       qr.addData(WA_GROUP);

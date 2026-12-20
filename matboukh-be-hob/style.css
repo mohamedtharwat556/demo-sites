@@ -1,4 +1,4 @@
-/* ===== مطبوخ بحب — v2 (warm kitchen identity) ===== */
+/* ===== مطعم أبو ثروت — warm kitchen identity ===== */
 :root{
   color-scheme:light only;
   --paper:#FBF4E7; --paper2:#F4E8D3; --paper3:#EEDFC5;
@@ -838,3 +838,17 @@ h1,h2,h3,h4,.bar__brand,.cover__t{font-family:'Almarai','Cairo',sans-serif !impo
 
 #orderText{min-height:190px;font-size:13px;line-height:1.85}
 @media(max-width:600px){#orderText{min-height:220px}}
+
+/* ---- أبو ثروت: علامة نصية + أماكن فاضية ---- */
+.loader__mark{font-family:var(--disp);font-weight:800;font-size:28px;color:var(--terra);animation:bob 1.2s ease-in-out infinite}
+.cover__mark{width:min(210px,58%);background:var(--paper);border-radius:26px;padding:16px 12px 14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5);display:grid;gap:2px;text-align:center}
+.cover__mark span{font-size:12px;letter-spacing:.6px;color:#8A6A55;font-weight:700}
+.cover__mark b{font-family:var(--disp);font-weight:800;font-size:26px;color:var(--ink);line-height:1.1}
+.foot__mark{display:inline-block;font-family:var(--disp);font-weight:800;font-size:22px;color:var(--ink);margin-bottom:6px}
+.ph-btn{cursor:default;opacity:.85;border-style:dashed}
+.ph-line{list-style:none;border:1.5px dashed rgba(42,28,21,.22);border-radius:12px;padding:10px 14px;color:#8A7263;font-size:14px;background:#FFFDF8;display:inline-block;margin:0}
+.quote.ph{background:#FFFDF8;border:1.5px dashed rgba(42,28,21,.2);box-shadow:none}
+.quote.ph blockquote{color:#8A7263}
+.quote.ph figcaption{color:#A08A7A}
+.qr.ph{display:grid;place-items:center;gap:10px;border:1.5px dashed rgba(42,28,21,.2);border-radius:20px;padding:26px 18px;background:#FFFDF8}
+.qr__ph{width:96px;height:96px;border-radius:14px;background:var(--paper3);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:20px;color:#A08A7A}
