@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="batatas2.webp" type="image/webp">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Restaurant","name":"مطعم أبو ثروت",
@@ -167,115 +167,818 @@
             </div>
           </article>
 
-          <!-- page 1 -->
-          <article class="page" data-i="1">
-            <header class="pg__head"><span class="pg__num">01</span><h3>أصناف اللحوم</h3><span class="pg__note">جاهزة للتسوية</span></header>
-            <ul class="items">
-              <li class="item" data-id="shawarma-meat" data-name="شاورما لحمة بلدي" data-price="300" data-unit="نص كيلو">
-                <span class="item__n">شاورما لحمة بلدي<small>نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="300">300 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف شاورما لحمة بلدي">+</button>
-              </li>
-              <li class="item" data-id="kofta" data-name="كفتة سيخ مشوي (كفتة حاتي)" data-price="250" data-unit="نص كيلو">
-                <span class="item__n">كفتة سيخ مشوي<small>كفتة حاتي · نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف كفتة سيخ">+</button>
-              </li>
-              <li class="item" data-id="burger" data-name="برجر لحمة بيتي" data-price="250" data-unit="نص كيلو">
-                <span class="item__n">برجر لحمة بيتي<small>نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف برجر لحمة">+</button>
-              </li>
-              <li class="item" data-id="hawawshi" data-name="لحمة حواوشي بلدي" data-price="230" data-unit="نص كيلو">
-                <span class="item__n">لحمة حواوشي بلدي<small>نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="230">230 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف حواوشي">+</button>
-              </li>
+          <!-- page 1: index -->
+          <article class="page page--idx" data-i="1">
+            <header class="pg__head"><span class="pg__num">01</span><h3>فهرس المنيو</h3><span class="pg__note">١٩ قسم</span></header>
+            <p class="idx__note">الأسعار تجريبية وقابلة للتغيير.</p>
+            <ul class="idx">
+              <li><a href="#book" data-go="2"><span>مشاوي</span><i></i><b>٢</b></a></li>
+              <li><a href="#book" data-go="3"><span>دواجن</span><i></i><b>٣</b></a></li>
+              <li><a href="#book" data-go="4"><span>لحوم</span><i></i><b>٤</b></a></li>
+              <li><a href="#book" data-go="5"><span>أسماك ومأكولات بحرية</span><i></i><b>٥</b></a></li>
+              <li><a href="#book" data-go="6"><span>صواني عائلية</span><i></i><b>٦</b></a></li>
+              <li><a href="#book" data-go="7"><span>أرز ومعكرات</span><i></i><b>٧</b></a></li>
+              <li><a href="#book" data-go="8"><span>ساندويتشات</span><i></i><b>٨</b></a></li>
+              <li><a href="#book" data-go="9"><span>برجر</span><i></i><b>٩</b></a></li>
+              <li><a href="#book" data-go="10"><span>بيتزا</span><i></i><b>١٠</b></a></li>
+              <li><a href="#book" data-go="11"><span>فطائر</span><i></i><b>١١</b></a></li>
+              <li><a href="#book" data-go="12"><span>مقبلات وسلطات</span><i></i><b>١٢</b></a></li>
+              <li><a href="#book" data-go="13"><span>محاشي</span><i></i><b>١٣</b></a></li>
+              <li><a href="#book" data-go="14"><span>شوربة</span><i></i><b>١٤</b></a></li>
+              <li><a href="#book" data-go="15"><span>إفطار</span><i></i><b>١٥</b></a></li>
+              <li><a href="#book" data-go="16"><span>وجبات أطفال</span><i></i><b>١٦</b></a></li>
+              <li><a href="#book" data-go="17"><span>حلويات شرقية</span><i></i><b>١٧</b></a></li>
+              <li><a href="#book" data-go="18"><span>حلويات غربية</span><i></i><b>١٨</b></a></li>
+              <li><a href="#book" data-go="19"><span>مشروبات ساخنة</span><i></i><b>١٩</b></a></li>
+              <li><a href="#book" data-go="20"><span>عصائر ومشروبات باردة</span><i></i><b>٢٠</b></a></li>
             </ul>
-            <figure class="pg__pic"><img src="n/burger.webp" alt="برجر لحمة بيتي" loading="lazy"></figure>
             <span class="pg__foot">مطعم أبو ثروت · صفحة ١</span>
           </article>
 
           <!-- page 2 -->
           <article class="page" data-i="2">
-            <header class="pg__head"><span class="pg__num">02</span><h3>أصناف الفراخ</h3><span class="pg__note">تسوية / قلي</span></header>
+            <header class="pg__head"><span class="pg__num">٢</span><h3>مشاوي</h3><span class="pg__note">على الفحم</span></header>
             <ul class="items">
-              <li class="item" data-id="cordon" data-name="كوردن بلو" data-price="200" data-unit="نص كيلو">
-                <span class="item__n">كوردن بلو<small>نص كيلو</small></span>
+              <li class="item" data-id="grill-kofta" data-name="كفتة مشوية" data-price="250" data-unit="نص كيلو">
+                <span class="item__n">كفتة مشوية<small>كفتة بلدي مفرومة طازة على الفحم · نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p" data-v="200">200 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف كوردن بلو">+</button>
+                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كفتة مشوية">+</button>
               </li>
-              <li class="item" data-id="shawarma-chicken" data-name="شاورما فراخ" data-price="160" data-unit="نص كيلو">
-                <span class="item__n">شاورما فراخ<small>نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="160">160 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف شاورما فراخ">+</button>
-              </li>
-              <li class="item" data-id="shish" data-name="شيش طاووق" data-price="160" data-unit="نص كيلو">
-                <span class="item__n">شيش طاووق<small>نص كيلو</small></span>
+              <li class="item" data-id="grill-shish" data-name="شيش طاووق" data-price="160" data-unit="نص كيلو">
+                <span class="item__n">شيش طاووق<small>فراخ متبلة بالزبادي والليمون · نص كيلو</small></span>
                 <span class="dots"></span>
                 <span class="item__p" data-v="160">160 <i>ج.م</i></span>
                 <button class="plus" data-add aria-label="أضف شيش طاووق">+</button>
               </li>
+              <li class="item" data-id="grill-kebab" data-name="كباب لحمة" data-price="320" data-unit="نص كيلو">
+                <span class="item__n">كباب لحمة<small>قطع لحمة بلدي متبلة ومشوية · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="320">320 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كباب لحمة">+</button>
+              </li>
+              <li class="item" data-id="grill-riyash" data-name="ريش ضاني" data-price="650" data-unit="كيلو">
+                <span class="item__n">ريش ضاني<small>ريش ضاني مشوية على الفحم · كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="650">650 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ريش ضاني">+</button>
+              </li>
+              <li class="item" data-id="grill-shish-cheese" data-name="شيش كفتة بالجبنة" data-price="280" data-unit="نص كيلو">
+                <span class="item__n">شيش كفتة بالجبنة<small>كفتة محشية جبنة موتزاريلا · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="280">280 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شيش كفتة بالجبنة">+</button>
+              </li>
             </ul>
-            <figure class="pg__pic"><img src="n/shish.webp" alt="شيش طاووق" loading="lazy"></figure>
+            <figure class="pg__pic"><img src="n/kofta.webp" alt="مشاوي" loading="lazy"></figure>
             <span class="pg__foot">مطعم أبو ثروت · صفحة ٢</span>
           </article>
 
           <!-- page 3 -->
           <article class="page" data-i="3">
-            <header class="pg__head"><span class="pg__num">03</span><h3>محاشي ومقبلات</h3><span class="pg__note">ووجبات سريعة</span></header>
-            <ul class="items items--tight">
-              <li class="item" data-id="batatas" data-name="بطاطس مخبوزة باللحمة والجبنة" data-price="50" data-unit="قطعة">
-                <span class="item__n">بطاطس مخبوزة باللحمة والجبنة<small>قطعة</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="50">50 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف بطاطس">+</button>
-              </li>
-              <li class="item" data-id="mombar" data-name="ممبار بيتي" data-price="140" data-unit="نص كيلو">
-                <span class="item__n">ممبار بيتي<small>نص كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="140">140 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف ممبار">+</button>
-              </li>
-              <li class="item" data-id="mahshi" data-name="كرنب محشي وملفوف" data-price="150" data-unit="كيلو">
-                <span class="item__n">كرنب محشي وملفوف<small>كيلو</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="150">150 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف كرنب محشي">+</button>
-              </li>
-              <li class="item" data-id="cabbage-boiled" data-name="طبق كرنب مسلوق (كرنبة)" data-price="60" data-unit="طبق">
-                <span class="item__n">طبق كرنب مسلوق<small>كرنبة · طبق</small></span>
-                <span class="dots"></span>
-                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف كرنبة">+</button>
-              </li>
-              <li class="item" data-id="sambousek-meat" data-name="سمبوسة باللحمة المفرومة" data-price="200" data-unit="طبق ٢٥ قطعة">
-                <span class="item__n">سمبوسة باللحمة المفرومة<small>طبق ٢٥ قطعة</small></span>
+            <header class="pg__head"><span class="pg__num">٣</span><h3>دواجن</h3><span class="pg__note">تسوية / قلي</span></header>
+            <ul class="items">
+              <li class="item" data-id="cordon" data-name="كوردن بلو" data-price="200" data-unit="نص كيلو">
+                <span class="item__n">كوردن بلو<small>فراخ بانيه محشية جبنة وبسطرمة · نص كيلو</small></span>
                 <span class="dots"></span>
                 <span class="item__p" data-v="200">200 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف سمبوسة لحمة">+</button>
+                <button class="plus" data-add aria-label="أضف كوردن بلو">+</button>
               </li>
-              <li class="item" data-id="sambousek-chicken" data-name="سمبوسة بالفراخ" data-price="170" data-unit="طبق ٢٥ قطعة">
-                <span class="item__n">سمبوسة بالفراخ<small>طبق ٢٥ قطعة</small></span>
+              <li class="item" data-id="shawarma-chicken" data-name="شاورما فراخ" data-price="160" data-unit="نص كيلو">
+                <span class="item__n">شاورما فراخ<small>شاورما فراخ متبلة جاهزة للتسوية · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="160">160 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شاورما فراخ">+</button>
+              </li>
+              <li class="item" data-id="chick-grill" data-name="فراخ مشوية" data-price="170" data-unit="نص كيلو">
+                <span class="item__n">فراخ مشوية<small>فراخ بلدي متبلة بالتوابل · نص كيلو</small></span>
                 <span class="dots"></span>
                 <span class="item__p" data-v="170">170 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف سمبوسة فراخ">+</button>
+                <button class="plus" data-add aria-label="أضف فراخ مشوية">+</button>
               </li>
-              <li class="item" data-id="sambousek-cheese" data-name="سمبوسة ميكس جبن" data-price="170" data-unit="طبق ٢٥ قطعة">
-                <span class="item__n">سمبوسة ميكس جبن<small>طبق ٢٥ قطعة</small></span>
+              <li class="item" data-id="chick-pane" data-name="فراخ بانيه" data-price="180" data-unit="نص كيلو">
+                <span class="item__n">فراخ بانيه<small>بانيه مخبوز مقرمش · نص كيلو</small></span>
                 <span class="dots"></span>
-                <span class="item__p" data-v="170">170 <i>ج.م</i></span>
-                <button class="plus" data-add aria-label="أضف سمبوسة جبن">+</button>
+                <span class="item__p" data-v="180">180 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فراخ بانيه">+</button>
+              </li>
+              <li class="item" data-id="chick-yog" data-name="شيش فراخ بالزبادي" data-price="175" data-unit="نص كيلو">
+                <span class="item__n">شيش فراخ بالزبادي<small>مكعبات فراخ في تتبيلة زبادي · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="175">175 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شيش فراخ بالزبادي">+</button>
               </li>
             </ul>
+            <figure class="pg__pic"><img src="n/cordon.webp" alt="دواجن" loading="lazy"></figure>
             <span class="pg__foot">مطعم أبو ثروت · صفحة ٣</span>
           </article>
+
+          <!-- page 4 -->
+          <article class="page" data-i="4">
+            <header class="pg__head"><span class="pg__num">٤</span><h3>لحوم</h3><span class="pg__note">جاهزة للتسوية</span></header>
+            <ul class="items">
+              <li class="item" data-id="burger" data-name="برجر لحمة بيتي" data-price="250" data-unit="نص كيلو">
+                <span class="item__n">برجر لحمة بيتي<small>برجر لحمة مفروم طازة كل يوم · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="250">250 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر لحمة بيتي">+</button>
+              </li>
+              <li class="item" data-id="shawarma-meat" data-name="شاورما لحمة بلدي" data-price="300" data-unit="نص كيلو">
+                <span class="item__n">شاورما لحمة بلدي<small>شاورما لحمة بتتبيلة بيتي · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="300">300 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شاورما لحمة بلدي">+</button>
+              </li>
+              <li class="item" data-id="hawawshi" data-name="لحمة حواوشي بلدي" data-price="230" data-unit="نص كيلو">
+                <span class="item__n">لحمة حواوشي بلدي<small>حواوشي بلدي متبل وفلفل · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="230">230 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف لحمة حواوشي بلدي">+</button>
+              </li>
+              <li class="item" data-id="beef-steak" data-name="بوفتيك لحمة" data-price="320" data-unit="نص كيلو">
+                <span class="item__n">بوفتيك لحمة<small>شرائح بوفتيك طرية للتسوية · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="320">320 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بوفتيك لحمة">+</button>
+              </li>
+              <li class="item" data-id="liver-isk" data-name="كبدة إسكندراني" data-price="220" data-unit="نص كيلو">
+                <span class="item__n">كبدة إسكندراني<small>كبدة بالفلفل والليمون · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="220">220 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كبدة إسكندراني">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/burger.webp" alt="لحوم" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٤</span>
+          </article>
+
+          <!-- page 5 -->
+          <article class="page" data-i="5">
+            <header class="pg__head"><span class="pg__num">٥</span><h3>أسماك ومأكولات بحرية</h3><span class="pg__note">طازة من البحر</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="fish-bolti" data-name="سمك بلطي مشوي" data-price="180" data-unit="كيلو">
+                <span class="item__n">سمك بلطي مشوي<small>بلطي طازة متبل ومشوي · كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="180">180 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمك بلطي مشوي">+</button>
+              </li>
+              <li class="item" data-id="fish-bouri" data-name="سمك بوري" data-price="220" data-unit="كيلو">
+                <span class="item__n">سمك بوري<small>بوري طازة جاهز للشوي · كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="220">220 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمك بوري">+</button>
+              </li>
+              <li class="item" data-id="fish-dennis" data-name="سمك دنيس" data-price="320" data-unit="كيلو">
+                <span class="item__n">سمك دنيس<small>دنيس بحري طازة · كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="320">320 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمك دنيس">+</button>
+              </li>
+              <li class="item" data-id="shrimp-grill" data-name="جمبري مشوي" data-price="400" data-unit="نص كيلو">
+                <span class="item__n">جمبري مشوي<small>جمبري متبل بالثوم والليمون · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="400">400 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف جمبري مشوي">+</button>
+              </li>
+              <li class="item" data-id="calamari" data-name="كاليماري مقلي" data-price="180" data-unit="طبق">
+                <span class="item__n">كاليماري مقلي<small>حلقات كاليماري مقرمشة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="180">180 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كاليماري مقلي">+</button>
+              </li>
+              <li class="item" data-id="sardine" data-name="سردين مقلي" data-price="120" data-unit="طبق">
+                <span class="item__n">سردين مقلي<small>سردين طازة مقلي · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="120">120 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سردين مقلي">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٥</span>
+          </article>
+
+          <!-- page 6 -->
+          <article class="page" data-i="6">
+            <header class="pg__head"><span class="pg__num">٦</span><h3>صواني عائلية</h3><span class="pg__note">تكفي ٤ أفراد</span></header>
+            <ul class="items">
+              <li class="item" data-id="tray-kofta" data-name="صينية كفتة بالطحينة" data-price="450" data-unit="تكفي ٤">
+                <span class="item__n">صينية كفتة بالطحينة<small>كفتة في طحينة وبطاطس · تكفي ٤</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="450">450 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف صينية كفتة بالطحينة">+</button>
+              </li>
+              <li class="item" data-id="tray-potato" data-name="صينية بطاطس باللحمة" data-price="380" data-unit="تكفي ٤">
+                <span class="item__n">صينية بطاطس باللحمة<small>بطاطس وقطع لحمة في الفرن · تكفي ٤</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="380">380 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف صينية بطاطس باللحمة">+</button>
+              </li>
+              <li class="item" data-id="tray-bechamel" data-name="صينية مكرونة بشاميل" data-price="300" data-unit="تكفي ٤">
+                <span class="item__n">صينية مكرونة بشاميل<small>مكرونة بشاميل باللحمة المفرومة · تكفي ٤</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="300">300 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف صينية مكرونة بشاميل">+</button>
+              </li>
+              <li class="item" data-id="tray-rice-chick" data-name="صينية رز خلطة وفراخ" data-price="420" data-unit="تكفي ٤">
+                <span class="item__n">صينية رز خلطة وفراخ<small>رز بالخلطة مع فراخ مشوية · تكفي ٤</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="420">420 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف صينية رز خلطة وفراخ">+</button>
+              </li>
+              <li class="item" data-id="tray-fish" data-name="صينية سمك بالطحينة" data-price="480" data-unit="تكفي ٤">
+                <span class="item__n">صينية سمك بالطحينة<small>سمك بلطي في طحينة وطماطم · تكفي ٤</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="480">480 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف صينية سمك بالطحينة">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/mahshiroll.webp" alt="صواني عائلية" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٦</span>
+          </article>
+
+          <!-- page 7 -->
+          <article class="page" data-i="7">
+            <header class="pg__head"><span class="pg__num">٧</span><h3>أرز ومعكرات</h3><span class="pg__note">أطباق فردية</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="rice-plain" data-name="رز بشيري" data-price="40" data-unit="طبق">
+                <span class="item__n">رز بشيري<small>رز مصري بالشعرية · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="40">40 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف رز بشيري">+</button>
+              </li>
+              <li class="item" data-id="rice-khalta" data-name="رز بالخلطة" data-price="55" data-unit="طبق">
+                <span class="item__n">رز بالخلطة<small>رز بالخلطة والمكسرات · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف رز بالخلطة">+</button>
+              </li>
+              <li class="item" data-id="pasta-bechamel" data-name="مكرونة بشاميل" data-price="85" data-unit="طبق">
+                <span class="item__n">مكرونة بشاميل<small>بشاميل كريمي باللحمة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="85">85 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مكرونة بشاميل">+</button>
+              </li>
+              <li class="item" data-id="pasta-negr" data-name="مكرونة نجرسكو" data-price="95" data-unit="طبق">
+                <span class="item__n">مكرونة نجرسكو<small>مكرونة بالفراخ والبشاميل · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="95">95 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مكرونة نجرسكو">+</button>
+              </li>
+              <li class="item" data-id="koshary" data-name="كشري" data-price="45" data-unit="طبق">
+                <span class="item__n">كشري<small>كشري بلدي بالدقة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كشري">+</button>
+              </li>
+              <li class="item" data-id="pasta-meat" data-name="مكرونة باللحمة المفرومة" data-price="90" data-unit="طبق">
+                <span class="item__n">مكرونة باللحمة المفرومة<small>مكرونة بصوص اللحمة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="90">90 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مكرونة باللحمة المفرومة">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٧</span>
+          </article>
+
+          <!-- page 8 -->
+          <article class="page" data-i="8">
+            <header class="pg__head"><span class="pg__num">٨</span><h3>ساندويتشات</h3><span class="pg__note">طازة على الطلب</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="sw-meat" data-name="ساندويتش شاورما لحمة" data-price="70" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش شاورما لحمة<small>شاورما لحمة في عيش بلدي · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="70">70 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش شاورما لحمة">+</button>
+              </li>
+              <li class="item" data-id="sw-chicken" data-name="ساندويتش شاورما فراخ" data-price="55" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش شاورما فراخ<small>شاورما فراخ بالثومية · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش شاورما فراخ">+</button>
+              </li>
+              <li class="item" data-id="sw-kofta" data-name="ساندويتش كفتة" data-price="65" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش كفتة<small>كفتة مشوية مع سلطة وطحينة · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="65">65 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش كفتة">+</button>
+              </li>
+              <li class="item" data-id="sw-hawawshi" data-name="ساندويتش حواوشي" data-price="50" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش حواوشي<small>حواوشي بلدي سخن · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="50">50 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش حواوشي">+</button>
+              </li>
+              <li class="item" data-id="sw-falafel" data-name="ساندويتش فلافل" data-price="20" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش فلافل<small>فلافل بالخضار والطحينة · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="20">20 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش فلافل">+</button>
+              </li>
+              <li class="item" data-id="sw-liver" data-name="ساندويتش كبدة" data-price="45" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش كبدة<small>كبدة إسكندراني بالفلفل · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش كبدة">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٨</span>
+          </article>
+
+          <!-- page 9 -->
+          <article class="page" data-i="9">
+            <header class="pg__head"><span class="pg__num">٩</span><h3>برجر</h3><span class="pg__note">لحمة ١٠٠٪</span></header>
+            <ul class="items">
+              <li class="item" data-id="bg-classic" data-name="برجر كلاسيك" data-price="75" data-unit="ساندويتش">
+                <span class="item__n">برجر كلاسيك<small>قطعة لحمة وجبنة وصوص · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="75">75 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر كلاسيك">+</button>
+              </li>
+              <li class="item" data-id="bg-double" data-name="برجر دبل تشيز" data-price="120" data-unit="ساندويتش">
+                <span class="item__n">برجر دبل تشيز<small>قطعتين لحمة وجبنة شيدر · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="120">120 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر دبل تشيز">+</button>
+              </li>
+              <li class="item" data-id="bg-crispy" data-name="برجر فراخ كرسبي" data-price="85" data-unit="ساندويتش">
+                <span class="item__n">برجر فراخ كرسبي<small>فراخ مقرمشة وصوص حار · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="85">85 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر فراخ كرسبي">+</button>
+              </li>
+              <li class="item" data-id="bg-mush" data-name="برجر مشروم" data-price="95" data-unit="ساندويتش">
+                <span class="item__n">برجر مشروم<small>صوص مشروم وجبنة سويسري · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="95">95 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر مشروم">+</button>
+              </li>
+              <li class="item" data-id="bg-fish" data-name="برجر بحري" data-price="130" data-unit="ساندويتش">
+                <span class="item__n">برجر بحري<small>قطعة جمبري مقرمشة · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="130">130 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر بحري">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/burger.webp" alt="برجر" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٩</span>
+          </article>
+
+          <!-- page 10 -->
+          <article class="page" data-i="10">
+            <header class="pg__head"><span class="pg__num">١٠</span><h3>بيتزا</h3><span class="pg__note">عجينة طازة</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="pz-marg" data-name="بيتزا مارجريتا" data-price="130" data-unit="وسط">
+                <span class="item__n">بيتزا مارجريتا<small>صلصة وموتزاريلا وريحان · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="130">130 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا مارجريتا">+</button>
+              </li>
+              <li class="item" data-id="pz-veg" data-name="بيتزا خضار" data-price="150" data-unit="وسط">
+                <span class="item__n">بيتزا خضار<small>فلفل وزيتون ومشروم · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="150">150 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا خضار">+</button>
+              </li>
+              <li class="item" data-id="pz-bbq" data-name="بيتزا فراخ باربكيو" data-price="180" data-unit="وسط">
+                <span class="item__n">بيتزا فراخ باربكيو<small>فراخ وصوص باربكيو · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="180">180 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا فراخ باربكيو">+</button>
+              </li>
+              <li class="item" data-id="pz-meat" data-name="بيتزا لحمة مفرومة" data-price="175" data-unit="وسط">
+                <span class="item__n">بيتزا لحمة مفرومة<small>لحمة مفرومة وفلفل · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="175">175 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا لحمة مفرومة">+</button>
+              </li>
+              <li class="item" data-id="pz-cheese" data-name="بيتزا ميكس جبن" data-price="165" data-unit="وسط">
+                <span class="item__n">بيتزا ميكس جبن<small>أربع أنواع جبنة · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="165">165 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا ميكس جبن">+</button>
+              </li>
+              <li class="item" data-id="pz-seafood" data-name="بيتزا سي فود" data-price="220" data-unit="وسط">
+                <span class="item__n">بيتزا سي فود<small>جمبري وتونة وكاليماري · وسط</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="220">220 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيتزا سي فود">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٠</span>
+          </article>
+
+          <!-- page 11 -->
+          <article class="page" data-i="11">
+            <header class="pg__head"><span class="pg__num">١١</span><h3>فطائر</h3><span class="pg__note">مخبوزة طازة</span></header>
+            <ul class="items">
+              <li class="item" data-id="ft-meat" data-name="فطيرة لحمة" data-price="70" data-unit="قطعة">
+                <span class="item__n">فطيرة لحمة<small>لحمة مفرومة بالبهارات · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="70">70 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطيرة لحمة">+</button>
+              </li>
+              <li class="item" data-id="ft-cheese" data-name="فطيرة جبنة" data-price="60" data-unit="قطعة">
+                <span class="item__n">فطيرة جبنة<small>خلطة جبن سايحة · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطيرة جبنة">+</button>
+              </li>
+              <li class="item" data-id="ft-spinach" data-name="فطيرة سبانخ" data-price="55" data-unit="قطعة">
+                <span class="item__n">فطيرة سبانخ<small>سبانخ وبصل وسماق · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطيرة سبانخ">+</button>
+              </li>
+              <li class="item" data-id="ft-sausage" data-name="فطيرة سجق" data-price="65" data-unit="قطعة">
+                <span class="item__n">فطيرة سجق<small>سجق بلدي وفلفل · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="65">65 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطيرة سجق">+</button>
+              </li>
+              <li class="item" data-id="ft-mix" data-name="فطيرة مشكل" data-price="75" data-unit="قطعة">
+                <span class="item__n">فطيرة مشكل<small>لحمة وجبنة وسجق · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="75">75 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطيرة مشكل">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/sambousek.webp" alt="فطائر" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١١</span>
+          </article>
+
+          <!-- page 12 -->
+          <article class="page" data-i="12">
+            <header class="pg__head"><span class="pg__num">١٢</span><h3>مقبلات وسلطات</h3><span class="pg__note">على كل سوفرة</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="salad-baladi" data-name="سلطة بلدي" data-price="35" data-unit="طبق">
+                <span class="item__n">سلطة بلدي<small>طماطم وخيار وبصل · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سلطة بلدي">+</button>
+              </li>
+              <li class="item" data-id="tahina" data-name="طحينة" data-price="25" data-unit="طبق">
+                <span class="item__n">طحينة<small>طحينة بالليمون والثوم · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="25">25 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف طحينة">+</button>
+              </li>
+              <li class="item" data-id="baba" data-name="بابا غنوج" data-price="35" data-unit="طبق">
+                <span class="item__n">بابا غنوج<small>باذنجان مشوي بالطحينة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بابا غنوج">+</button>
+              </li>
+              <li class="item" data-id="hummus" data-name="حمص بالطحينة" data-price="40" data-unit="طبق">
+                <span class="item__n">حمص بالطحينة<small>حمص كريمي بالليمون · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="40">40 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف حمص بالطحينة">+</button>
+              </li>
+              <li class="item" data-id="fries" data-name="بطاطس مقلية" data-price="35" data-unit="طبق">
+                <span class="item__n">بطاطس مقلية<small>بطاطس مقرمشة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بطاطس مقلية">+</button>
+              </li>
+              <li class="item" data-id="batatas" data-name="بطاطس مخبوزة باللحمة والجبنة" data-price="50" data-unit="قطعة">
+                <span class="item__n">بطاطس مخبوزة باللحمة والجبنة<small>بطاطس باللحمة والجبنة · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="50">50 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بطاطس مخبوزة باللحمة والجبنة">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/batatas.webp" alt="مقبلات وسلطات" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٢</span>
+          </article>
+
+          <!-- page 13 -->
+          <article class="page" data-i="13">
+            <header class="pg__head"><span class="pg__num">١٣</span><h3>محاشي</h3><span class="pg__note">بيتي</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="mahshi" data-name="كرنب محشي وملفوف" data-price="150" data-unit="كيلو">
+                <span class="item__n">كرنب محشي وملفوف<small>كرنب محشي بالرز واللحمة · كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="150">150 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كرنب محشي وملفوف">+</button>
+              </li>
+              <li class="item" data-id="cabbage-boiled" data-name="طبق كرنب مسلوق" data-price="60" data-unit="طبق">
+                <span class="item__n">طبق كرنب مسلوق<small>كرنبة مسلوقة بالثوم · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف طبق كرنب مسلوق">+</button>
+              </li>
+              <li class="item" data-id="mombar" data-name="ممبار بيتي" data-price="140" data-unit="نص كيلو">
+                <span class="item__n">ممبار بيتي<small>ممبار محشي بالأرز · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="140">140 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ممبار بيتي">+</button>
+              </li>
+              <li class="item" data-id="sambousek-meat" data-name="سمبوسة باللحمة المفرومة" data-price="200" data-unit="طبق ٢٥ قطعة">
+                <span class="item__n">سمبوسة باللحمة المفرومة<small>سمبوسة مقرمشة باللحمة · طبق ٢٥ قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="200">200 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمبوسة باللحمة المفرومة">+</button>
+              </li>
+              <li class="item" data-id="sambousek-chicken" data-name="سمبوسة بالفراخ" data-price="170" data-unit="طبق ٢٥ قطعة">
+                <span class="item__n">سمبوسة بالفراخ<small>سمبوسة بالفراخ والبهارات · طبق ٢٥ قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="170">170 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمبوسة بالفراخ">+</button>
+              </li>
+              <li class="item" data-id="sambousek-cheese" data-name="سمبوسة ميكس جبن" data-price="170" data-unit="طبق ٢٥ قطعة">
+                <span class="item__n">سمبوسة ميكس جبن<small>سمبوسة بخلطة جبن · طبق ٢٥ قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="170">170 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سمبوسة ميكس جبن">+</button>
+              </li>
+            </ul>
+            <figure class="pg__pic"><img src="n/mahshi.webp" alt="محاشي" loading="lazy"></figure>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٣</span>
+          </article>
+
+          <!-- page 14 -->
+          <article class="page" data-i="14">
+            <header class="pg__head"><span class="pg__num">١٤</span><h3>شوربة</h3><span class="pg__note">سخنة على طول</span></header>
+            <ul class="items">
+              <li class="item" data-id="sp-lentil" data-name="شوربة عدس" data-price="35" data-unit="طبق">
+                <span class="item__n">شوربة عدس<small>عدس أصفر بالكمون · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شوربة عدس">+</button>
+              </li>
+              <li class="item" data-id="sp-chicken" data-name="شوربة فراخ" data-price="45" data-unit="طبق">
+                <span class="item__n">شوربة فراخ<small>شوربة فراخ بالشعرية · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شوربة فراخ">+</button>
+              </li>
+              <li class="item" data-id="sp-lisan" data-name="شوربة لسان عصفور" data-price="40" data-unit="طبق">
+                <span class="item__n">شوربة لسان عصفور<small>لسان عصفور في مرقة فراخ · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="40">40 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شوربة لسان عصفور">+</button>
+              </li>
+              <li class="item" data-id="sp-seafood" data-name="شوربة سي فود" data-price="65" data-unit="طبق">
+                <span class="item__n">شوربة سي فود<small>شوربة بحرية بالكريمة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="65">65 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شوربة سي فود">+</button>
+              </li>
+              <li class="item" data-id="sp-veg" data-name="شوربة خضار" data-price="30" data-unit="طبق">
+                <span class="item__n">شوربة خضار<small>خضار طازة في مرقة خفيفة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="30">30 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شوربة خضار">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٤</span>
+          </article>
+
+          <!-- page 15 -->
+          <article class="page" data-i="15">
+            <header class="pg__head"><span class="pg__num">١٥</span><h3>إفطار</h3><span class="pg__note">من الصبح</span></header>
+            <ul class="items">
+              <li class="item" data-id="bf-foul" data-name="فول مدمس" data-price="30" data-unit="طبق">
+                <span class="item__n">فول مدمس<small>فول بلدي بالزيت والليمون · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="30">30 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فول مدمس">+</button>
+              </li>
+              <li class="item" data-id="bf-taamia" data-name="طعمية" data-price="25" data-unit="٥ قطع">
+                <span class="item__n">طعمية<small>طعمية مقرمشة · ٥ قطع</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="25">25 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف طعمية">+</button>
+              </li>
+              <li class="item" data-id="bf-eggs" data-name="بيض بالبسطرمة" data-price="55" data-unit="طبق">
+                <span class="item__n">بيض بالبسطرمة<small>بيض مقلي بالبسطرمة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بيض بالبسطرمة">+</button>
+              </li>
+              <li class="item" data-id="bf-full" data-name="فطار كامل" data-price="90" data-unit="وجبة">
+                <span class="item__n">فطار كامل<small>فول وطعمية وجبنة وعيش · وجبة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="90">90 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف فطار كامل">+</button>
+              </li>
+              <li class="item" data-id="bf-cheese" data-name="جبنة بالطماطم" data-price="40" data-unit="طبق">
+                <span class="item__n">جبنة بالطماطم<small>جبنة بيضاء بالطماطم · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="40">40 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف جبنة بالطماطم">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٥</span>
+          </article>
+
+          <!-- page 16 -->
+          <article class="page" data-i="16">
+            <header class="pg__head"><span class="pg__num">١٦</span><h3>وجبات أطفال</h3><span class="pg__note">حجم صغير</span></header>
+            <ul class="items">
+              <li class="item" data-id="kd-nuggets" data-name="ناجتس وبطاطس" data-price="85" data-unit="وجبة">
+                <span class="item__n">ناجتس وبطاطس<small>ناجتس فراخ مع بطاطس · وجبة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="85">85 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ناجتس وبطاطس">+</button>
+              </li>
+              <li class="item" data-id="kd-burger" data-name="برجر صغير وبطاطس" data-price="80" data-unit="وجبة">
+                <span class="item__n">برجر صغير وبطاطس<small>برجر صغير مع بطاطس · وجبة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="80">80 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف برجر صغير وبطاطس">+</button>
+              </li>
+              <li class="item" data-id="kd-pasta" data-name="مكرونة بالجبنة" data-price="60" data-unit="طبق">
+                <span class="item__n">مكرونة بالجبنة<small>مكرونة بصوص الجبنة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مكرونة بالجبنة">+</button>
+              </li>
+              <li class="item" data-id="kd-sandwich" data-name="ساندويتش جبنة" data-price="35" data-unit="ساندويتش">
+                <span class="item__n">ساندويتش جبنة<small>جبنة شيدر وعيش طري · ساندويتش</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ساندويتش جبنة">+</button>
+              </li>
+              <li class="item" data-id="kd-combo" data-name="عصير وكيك" data-price="55" data-unit="وجبة">
+                <span class="item__n">عصير وكيك<small>عصير طازة وقطعة كيك · وجبة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف عصير وكيك">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٦</span>
+          </article>
+
+          <!-- page 17 -->
+          <article class="page" data-i="17">
+            <header class="pg__head"><span class="pg__num">١٧</span><h3>حلويات شرقية</h3><span class="pg__note">بيتي</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="sw-basbousa" data-name="بسبوسة" data-price="25" data-unit="قطعة">
+                <span class="item__n">بسبوسة<small>بسبوسة بالسمن البلدي · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="25">25 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بسبوسة">+</button>
+              </li>
+              <li class="item" data-id="sw-konafa" data-name="كنافة بالكريمة" data-price="60" data-unit="قطعة">
+                <span class="item__n">كنافة بالكريمة<small>كنافة طازة بالكريمة · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="60">60 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كنافة بالكريمة">+</button>
+              </li>
+              <li class="item" data-id="sw-ommali" data-name="أم علي" data-price="70" data-unit="طبق">
+                <span class="item__n">أم علي<small>أم علي بالمكسرات · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="70">70 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف أم علي">+</button>
+              </li>
+              <li class="item" data-id="sw-ricepud" data-name="رز بلبن" data-price="35" data-unit="طبق">
+                <span class="item__n">رز بلبن<small>رز بلبن بالقشطة · طبق</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف رز بلبن">+</button>
+              </li>
+              <li class="item" data-id="sw-qatayef" data-name="قطايف" data-price="45" data-unit="٣ قطع">
+                <span class="item__n">قطايف<small>قطايف بالمكسرات · ٣ قطع</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف قطايف">+</button>
+              </li>
+              <li class="item" data-id="sw-baklava" data-name="بقلاوة" data-price="120" data-unit="نص كيلو">
+                <span class="item__n">بقلاوة<small>بقلاوة بالفستق · نص كيلو</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="120">120 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف بقلاوة">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٧</span>
+          </article>
+
+          <!-- page 18 -->
+          <article class="page" data-i="18">
+            <header class="pg__head"><span class="pg__num">١٨</span><h3>حلويات غربية</h3><span class="pg__note">طازة كل يوم</span></header>
+            <ul class="items">
+              <li class="item" data-id="ws-cheesecake" data-name="تشيز كيك" data-price="65" data-unit="قطعة">
+                <span class="item__n">تشيز كيك<small>تشيز كيك بالكراميل · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="65">65 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف تشيز كيك">+</button>
+              </li>
+              <li class="item" data-id="ws-brownie" data-name="براوني" data-price="55" data-unit="قطعة">
+                <span class="item__n">براوني<small>براوني شوكولاتة سخن · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف براوني">+</button>
+              </li>
+              <li class="item" data-id="ws-cake" data-name="كيك شوكولاتة" data-price="50" data-unit="قطعة">
+                <span class="item__n">كيك شوكولاتة<small>كيك طري بصوص الشوكولاتة · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="50">50 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كيك شوكولاتة">+</button>
+              </li>
+              <li class="item" data-id="ws-ice" data-name="آيس كريم" data-price="45" data-unit="٣ كور">
+                <span class="item__n">آيس كريم<small>آيس كريم بنكهات مختارة · ٣ كور</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف آيس كريم">+</button>
+              </li>
+              <li class="item" data-id="ws-tiramisu" data-name="تيراميسو" data-price="70" data-unit="قطعة">
+                <span class="item__n">تيراميسو<small>تيراميسو بالقهوة · قطعة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="70">70 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف تيراميسو">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٨</span>
+          </article>
+
+          <!-- page 19 -->
+          <article class="page" data-i="19">
+            <header class="pg__head"><span class="pg__num">١٩</span><h3>مشروبات ساخنة</h3><span class="pg__note">على البخار</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="ht-tea" data-name="شاي" data-price="15" data-unit="كوباية">
+                <span class="item__n">شاي<small>شاي مصري · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="15">15 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شاي">+</button>
+              </li>
+              <li class="item" data-id="ht-mint" data-name="شاي بالنعناع" data-price="20" data-unit="كوباية">
+                <span class="item__n">شاي بالنعناع<small>شاي طازة بالنعناع · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="20">20 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف شاي بالنعناع">+</button>
+              </li>
+              <li class="item" data-id="ht-turkish" data-name="قهوة تركي" data-price="25" data-unit="فنجان">
+                <span class="item__n">قهوة تركي<small>قهوة تركي على الرملة · فنجان</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="25">25 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف قهوة تركي">+</button>
+              </li>
+              <li class="item" data-id="ht-french" data-name="قهوة فرنساوي" data-price="30" data-unit="فنجان">
+                <span class="item__n">قهوة فرنساوي<small>قهوة فرنساوي بالحليب · فنجان</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="30">30 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف قهوة فرنساوي">+</button>
+              </li>
+              <li class="item" data-id="ht-nescafe" data-name="نسكافيه" data-price="30" data-unit="كوباية">
+                <span class="item__n">نسكافيه<small>نسكافيه بالحليب · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="30">30 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف نسكافيه">+</button>
+              </li>
+              <li class="item" data-id="ht-sahlab" data-name="سحلب" data-price="35" data-unit="كوباية">
+                <span class="item__n">سحلب<small>سحلب بالقرفة والمكسرات · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف سحلب">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ١٩</span>
+          </article>
+
+          <!-- page 20 -->
+          <article class="page" data-i="20">
+            <header class="pg__head"><span class="pg__num">٢٠</span><h3>عصائر ومشروبات باردة</h3><span class="pg__note">طازة</span></header>
+            <ul class="items items--tight">
+              <li class="item" data-id="cd-orange" data-name="عصير برتقال" data-price="35" data-unit="كوباية">
+                <span class="item__n">عصير برتقال<small>برتقال طازة معصور · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="35">35 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف عصير برتقال">+</button>
+              </li>
+              <li class="item" data-id="cd-lemon" data-name="ليمون بالنعناع" data-price="30" data-unit="كوباية">
+                <span class="item__n">ليمون بالنعناع<small>ليمون طازة ونعناع · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="30">30 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف ليمون بالنعناع">+</button>
+              </li>
+              <li class="item" data-id="cd-mango" data-name="عصير مانجو" data-price="45" data-unit="كوباية">
+                <span class="item__n">عصير مانجو<small>مانجو طازة · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="45">45 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف عصير مانجو">+</button>
+              </li>
+              <li class="item" data-id="cd-cocktail" data-name="كوكتيل فواكه" data-price="55" data-unit="كوباية">
+                <span class="item__n">كوكتيل فواكه<small>خليط فواكه طازة · كوباية</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="55">55 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف كوكتيل فواكه">+</button>
+              </li>
+              <li class="item" data-id="cd-soda" data-name="مشروب غازي" data-price="20" data-unit="زجاجة">
+                <span class="item__n">مشروب غازي<small>مشروب غازي مبرد · زجاجة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="20">20 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مشروب غازي">+</button>
+              </li>
+              <li class="item" data-id="cd-water" data-name="مياه معدنية" data-price="10" data-unit="زجاجة">
+                <span class="item__n">مياه معدنية<small>مياه معدنية · زجاجة</small></span>
+                <span class="dots"></span>
+                <span class="item__p" data-v="10">10 <i>ج.م</i></span>
+                <button class="plus" data-add aria-label="أضف مياه معدنية">+</button>
+              </li>
+            </ul>
+            <span class="pg__foot">مطعم أبو ثروت · صفحة ٢٠</span>
+          </article>
+
         </div>
 
         <button class="navbtn navbtn--next" id="nextPage" aria-label="الصفحة التالية">
@@ -446,7 +1149,7 @@
 </div>
 
 <script src="qrcode.js?v=7"></script>
-<script src="app.js?v=13" defer></script>
+<script src="app.js?v=15" defer></script>
 <script>
 (function(){
   var prog=document.getElementById('prog');

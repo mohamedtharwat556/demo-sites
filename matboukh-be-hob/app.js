@@ -37,7 +37,7 @@
   /* ---- book ---- */
   var bookEl = document.getElementById('bookEl');
   var pages = bookEl ? [].slice.call(bookEl.querySelectorAll('.page')).sort(function (a, b) { return (+a.dataset.i) - (+b.dataset.i); }) : [];
-  var labels = ['الغلاف', 'أصناف اللحوم', 'أصناف الفراخ', 'محاشي ومقبلات'];
+  var labels = pages.map(function (p, i) { var hh = p.querySelector('.pg__head h3'); return hh ? hh.textContent.trim() : (i === 0 ? 'الغلاف' : 'صفحة ' + i); });
   var cur = 0;
   var dotsBox = document.getElementById('dots');
   var pgLabel = document.getElementById('pgLabel');
@@ -78,6 +78,16 @@
     }, { passive: true });
   }
   paint();
+
+  /* فهرس المنيو: الضغط على قسم يوديك لصفحته */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (!t) return;
+    e.preventDefault();
+    var n = +t.getAttribute('data-go');
+    if (n === 1 && cur === 0) n = 1;
+    go(n);
+  });
 
   /* ---- dishes ---- */
   var dishes = {};

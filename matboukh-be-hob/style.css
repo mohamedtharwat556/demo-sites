@@ -1006,3 +1006,24 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 .cartbar__l strong{color:#0D2A3D !important}
 .cartbar__l b{background:#0E7F8C !important;color:#FDF8EC !important}
 .toast{background:#0D2A3D !important;color:#FDF8EC !important}
+
+/* v15 — فهرس المنيو الموسّع */
+.idx__note{margin:8px 0 4px;font-size:12px;font-weight:800;color:#0E7F8C;background:#EAF4F5;border:1px dashed rgba(14,127,140,.4);border-radius:10px;padding:6px 10px;text-align:center}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;flex:1;align-content:start;margin:6px 0 0}
+.idx li{min-width:0}
+.idx a{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12.5px;font-weight:700;color:#0D2A3D;border-bottom:1px dashed rgba(13,42,61,.14)}
+.idx a i{flex:1;border-bottom:1px dotted rgba(13,42,61,.25);transform:translateY(-3px)}
+.idx a b{color:#0E7F8C;font-size:11.5px}
+.idx a:hover{color:#0E7F8C}
+#dots{flex-wrap:wrap;justify-content:center;row-gap:6px;max-width:100%}
+#dots button{width:7px;height:7px}
+#dots button.on{width:20px}
+@media(max-width:600px){
+  .idx{gap:1px 12px}
+  .idx a{font-size:11px;padding:3px 0}
+  .idx__note{font-size:10.5px;padding:5px 8px}
+  #dots button{width:6px;height:6px}
+  #dots button.on{width:16px}
+  .page .item{padding:6px 0}
+  .item__n small{font-size:9.5px}
+}
