@@ -563,3 +563,5 @@ main,.foot{position:relative;z-index:1}
 /* خط تحت «بحب» مش فوقها */
 .hero h1 em::after{height:.045em !important;bottom:-.14em !important;background:rgba(226,160,63,.75) !important}
 .hero h1 em{position:relative;display:inline-block}
+
+.hero h1 em::after{display:none !important}
