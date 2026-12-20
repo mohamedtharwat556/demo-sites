@@ -174,8 +174,18 @@ function diffObj(){ return DIFFS[state.diff] || DIFFS[1]; }
 function bestKey(kind){ return 'pigeon-v3-' + kind + '-' + diffObj().key; }
 function loadBest(){
   try {
-    state.best = parseInt(localStorage.getItem(bestKey('best')) || '0', 10) || 0;
-    state.bestCombo = parseInt(localStorage.getItem(bestKey('combo')) || '0', 10) || 0;
+    var b = localStorage.getItem(bestKey('best'));
+    var c = localStorage.getItem(bestKey('combo'));
+    if (b === null && state.diff === 1){
+      var ob = localStorage.getItem('pigeon-stars-best');
+      if (ob){ b = ob; localStorage.setItem(bestKey('best'), ob); }
+    }
+    if (c === null && state.diff === 1){
+      var oc = localStorage.getItem('pigeon-stars-combo');
+      if (oc){ c = oc; localStorage.setItem(bestKey('combo'), oc); }
+    }
+    state.best = parseInt(b || '0', 10) || 0;
+    state.bestCombo = parseInt(c || '0', 10) || 0;
   } catch(e) { state.best = 0; state.bestCombo = 0; }
 }
 function saveBest(){
@@ -374,7 +384,9 @@ function showRetry(){
   state.mode = 'retry';
   document.getElementById('retryNum').textContent = state.attempt;
   document.getElementById('retryMax').textContent = state.attemptsMax;
-  document.getElementById('retryWhy').textContent = state.deathWhy === 'chaser' ? 'المطارد وصلك.' : 'خبطت في عائق.';
+  document.getElementById('retryWhy').textContent =
+    state.deathWhy === 'chaser' ? 'المطارد وصلك.' :
+    state.deathWhy === 'water' ? 'وقعت في الميّة.' : 'خبطت في عائق.';
   document.getElementById('retryLevel').textContent = 'المستوى: ' + (state.level + 1);
   document.getElementById('retryScore').textContent = 'النجوم: ' + state.score;
   document.getElementById('retry').classList.remove('hidden');
@@ -1610,10 +1622,10 @@ function drawHUD(){
   var atxt = '♥ ' + left + '/' + state.attemptsMax;
   ctx.font = '800 12.5px Tahoma, "Segoe UI", sans-serif';
   var aw = ctx.measureText(atxt).width + 26;
-  chip(pad, H - 64, aw, 32, 16);
+  chip(W / 2 - aw / 2, H - 64, aw, 32, 16);
   ctx.textAlign = 'center';
   ctx.fillStyle = left > 1 ? '#ffd0d8' : '#ff9d9d';
-  ctx.fillText(atxt, pad + aw / 2, H - 48);
+  ctx.fillText(atxt, W / 2, H - 48);
 
   // chaser warning
   if (state.chase < 0.42 && state.mode === 'playing'){
