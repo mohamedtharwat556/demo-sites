@@ -68,6 +68,25 @@
     if (bookEl) bookEl.classList.toggle('closed', cur === 0);
   }
   function go(i) { cur = Math.max(0, Math.min(leaves.length, i)); paint(); }
+
+  /* ---- ضبط ارتفاع الكتاب على أطول صفحة عشان مفيش كلام يتقطع ---- */
+  function fitBook() {
+    if (!bookEl || !leaves.length) return;
+    var max = 0;
+    leaves.forEach(function (l) {
+      [].forEach.call(l.querySelectorAll('.leaf__face'), function (f) {
+        var h = f.scrollHeight;
+        if (h > max) max = h;
+      });
+    });
+    if (max > 160) { bookEl.style.aspectRatio = 'auto'; bookEl.style.height = max + 'px'; }
+  }
+  fitBook();
+  window.addEventListener('load', fitBook);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBook);
+  setTimeout(fitBook, 600);
+  var rz;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(fitBook, 180); });
   function goPage(p) { go(Math.floor((p + 1) / 2)); }
   if (prevBtn) prevBtn.addEventListener('click', function () { go(cur - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { go(cur + 1); });
