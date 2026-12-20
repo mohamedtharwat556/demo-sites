@@ -541,3 +541,21 @@ main,.foot{position:relative;z-index:1}
 
 .book{width:min(500px,100%) !important}
 .bookwrap{align-items:center}
+
+/* ===== v5 — هيرو كتابة، من غير صورة ===== */
+.hero{min-height:auto !important;display:flex !important;align-items:center;justify-content:center;
+  padding:clamp(104px,15vh,150px) 0 clamp(54px,8vw,90px) !important;text-align:center}
+.hero__text2{max-width:820px;margin-inline:auto;position:relative;z-index:2}
+.hero__hi{font-family:var(--disp);font-size:clamp(19px,2.2vw,27px);font-weight:800;color:rgba(251,244,231,.72);margin:18px 0 2px;letter-spacing:.2px}
+.hero h1{font-size:clamp(58px,9vw,124px) !important;line-height:.95 !important;letter-spacing:-3px !important;margin:0 0 18px !important;color:var(--cream)}
+.hero h1 em{color:var(--amber2) !important}
+.hero__lead{margin-inline:auto !important;max-width:52ch !important;text-align:center}
+.hero__cta{justify-content:center !important}
+.hero__facts--l{justify-content:center !important;text-align:center}
+.hero__facts--l li{align-items:center}
+.hero__art2,.hero__media,.hero__veil,.hero__scroll{display:none !important}
+@media (max-width:720px){
+  .hero{padding:clamp(92px,15vh,120px) 0 46px !important}
+  .hero h1{font-size:clamp(52px,15vw,78px) !important;letter-spacing:-2px !important}
+  .hero__lead{font-size:14.5px !important}
+}
