@@ -1133,3 +1133,6 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 
 /* v32 — منع التمرير الأفقي الناتج عن إزاحة الكتاب المقفول */
 #book{overflow-x:clip}
+
+/* v33 — نقاط التنقل تحت الكتاب كانت بتتداخل مع الكتاب وظله */
+.bookctl{position:relative;z-index:3;margin-top:clamp(30px,4vw,48px) !important}
