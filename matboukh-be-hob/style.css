@@ -705,3 +705,11 @@ main,.foot{position:relative;z-index:1}
 .lite .spx{display:none}
 .lite .st{animation-duration:7s}
 .lite .fl{animation-duration:2.4s}
+
+@media (max-width:900px){
+  .hero__text3 .hero__facts--l{display:none !important}
+  .scene{width:min(250px,64
+@media (max-width:900px){
+  .hero__text3 .hero__facts--l{display:none !important}
+  .scene{width:min(250px,64%) !important;margin-top:6px}
+}
