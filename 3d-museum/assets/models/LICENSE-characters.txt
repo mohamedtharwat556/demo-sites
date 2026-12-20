@@ -1,0 +1,14 @@
+Character models
+================
+boy.glb  = "Soldier" (Vanguard) from the three.js examples assets
+girl.glb = "HVGirl" from the three.js examples assets
+Source: https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+The three.js repository is MIT licensed. Model credits are listed in the
+three.js repository; check the per-model credit there before commercial use.
+Both files are used unmodified except for material colour tweaks at runtime.
+
+Placeholder photos (assets/photos/*.jpg)
+========================================
+Random sample photos from Lorem Picsum (https://picsum.photos), served from
+Unsplash. They are placeholders only: replace them with the real photos in
+content.json before using this page as a gift.
