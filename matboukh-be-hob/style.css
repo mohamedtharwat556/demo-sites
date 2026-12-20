@@ -772,3 +772,13 @@ main,.foot{position:relative;z-index:1}
   .story__pic img,.reserve__pic img{height:clamp(200px,52vw,280px)}
 }
 @media (max-width:560px){ .gal2__grid{grid-template-columns:1fr} }
+
+/* ===== v9 — سلة حقيقية ===== */
+.qty{display:none;min-width:22px;height:22px;border-radius:11px;background:#2A1C15;color:#FFF6EA;
+  font-size:12px;font-weight:900;place-items:center;padding:0 6px;margin-inline-start:2px}
+.qty.on{display:grid}
+.minus{display:none;width:30px;height:30px;flex:none;border-radius:50%;background:#F1E3CF;color:#8a3a22;
+  font-size:18px;font-weight:900;line-height:1;place-items:center;border:1px solid rgba(42,28,21,.12)}
+.minus.on{display:grid}
+#orderText{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(42,28,21,.14);background:#FFFDF8;
+  font-family:inherit;font-size:12.5px;line-height:1.7;color:#3b2a20;resize:vertical;direction:rtl}
