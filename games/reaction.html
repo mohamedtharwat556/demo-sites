@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<title>رد الفعل</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#08122b;color:#eaf3ff;
+    font-family:"Tahoma","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #cv{display:block;position:fixed;inset:0}
+  .hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+    gap:8px;padding:12px 14px;z-index:3;pointer-events:none}
+  .pill{font-size:13px;font-weight:900;color:#0d1c33;background:#ffd177;border-radius:999px;padding:7px 12px}
+  .pill.b{color:#cfe3ff;background:rgba(10,22,44,.6);border:1px solid rgba(255,255,255,.18)}
+  .pill a{color:inherit;text-decoration:none}
+  .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(6,14,32,.62);backdrop-filter:blur(4px);z-index:5}
+  .ov.hidden{display:none}
+  .box{width:min(92vw,400px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
+    border-radius:22px;padding:24px 22px;text-align:center;color:#12234a;box-shadow:0 18px 50px rgba(3,10,28,.5)}
+  .box h2{font-size:23px;margin-bottom:6px}
+  .box p{font-size:13.5px;color:#3a4a68;line-height:1.7}
+  .big{font-size:40px;font-weight:900;margin:4px 0}
+  .rows{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
+  .rows .pill{background:#fff5d6;color:#8a6a12;border:1px solid #ffe49a}
+  button{width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;
+    color:#fff;background:linear-gradient(180deg,#ffb02e,#f08c00);cursor:pointer;box-shadow:0 8px 18px rgba(240,140,0,.32)}
+  button.ghost{background:linear-gradient(180deg,#eef3fb,#dde7f6);color:#26385c;box-shadow:none;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud">
+  <span class="pill" id="round">الجولة: 1/12</span>
+  <span class="pill b" id="score">النقاط: 0</span>
+  <span class="pill b" id="best">أفضل: 0</span>
+  <span class="pill b"><a href="./">رجوع</a></span>
+</div>
+
+<div class="ov" id="start">
+  <div class="box">
+    <h2>رد الفعل</h2>
+    <p>مؤشر بيلف حوالين الدايرة. اضغط (أو دوس مسافة) بالظبط لما يدخل المنطقة الخضراء.<br>١٢ جولة، وكل جولة أسرع من اللي قبلها.</p>
+    <div class="rows"><span class="pill" id="bestStart">أفضل: 0</span></div>
+    <button id="playBtn">ابدأ</button>
+  </div>
+</div>
+
+<div class="ov hidden" id="over">
+  <div class="box">
+    <h2 id="overTitle">خلصت!</h2>
+    <div class="big" id="finalScore">0</div>
+    <p id="overSub">نقطة</p>
+    <div class="rows">
+      <span class="pill" id="bestOver">أفضل: 0</span>
+      <span class="pill" id="hitsOver">إصابات: 0/12</span>
+    </div>
+    <button id="againBtn">إعادة</button>
+    <button class="ghost" id="portalBtn">رجوع للبوابة</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d', { alpha: false });
+var W = 0, H = 0, DPR = 1;
+
+var ROUNDS = 12;
+var round = 1, score = 0, hits = 0, best = 0, running = false;
+var ang = 0, speed = 2.2, zoneStart = 0, zoneSize = 0.8, state = 'idle', flashT = 0, flashCol = '#5ad1a0';
+var tick = 0, lastResult = '';
+
+try { best = parseInt(localStorage.getItem('reaction-best') || '0', 10) || 0; } catch(e) {}
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
+
+function newRound(){
+  zoneSize = Math.max(0.42, 0.86 - round * 0.035);
+  zoneStart = Math.random() * Math.PI * 2;
+  ang = zoneStart + Math.PI + Math.random() * 1.2;
+  speed = 2.0 + round * 0.30;
+  state = 'live';
+}
+
+function norm(a){
+  a = a % (Math.PI * 2);
+  if (a < 0) a += Math.PI * 2;
+  return a;
+}
+function inZone(){
+  var d = norm(ang - zoneStart);
+  return d < zoneSize;
+}
+
+function press(){
+  if (!running || state !== 'live') return;
+  var d = norm(ang - zoneStart);
+  var edge = Math.min(d, Math.abs(zoneSize - d));
+  if (d < zoneSize){
+    var precision = 1 - Math.min(1, edge / (zoneSize * 0.5));
+    var pts = 10 + Math.round(precision * 15);
+    score += pts;
+    hits++;
+    flashCol = '#5ad1a0';
+    lastResult = '+' + pts;
+  } else {
+    flashCol = '#ff7b8a';
+    lastResult = 'فاتتك';
+  }
+  flashT = 0.42;
+  state = 'wait';
+  syncHud();
+  setTimeout(function(){
+    if (!running) return;
+    if (round >= ROUNDS){ finish(); return; }
+    round++;
+    syncHud();
+    newRound();
+  }, 620);
+}
+
+function finish(){
+  running = false;
+  if (score > best){ best = score; try { localStorage.setItem('reaction-best', String(best)); } catch(e) {} }
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('overSub').textContent = 'نقطة';
+  document.getElementById('hitsOver').textContent = 'إصابات: ' + hits + '/' + ROUNDS;
+  document.getElementById('bestOver').textContent = 'أفضل: ' + best;
+  document.getElementById('overTitle').textContent = (score >= best && score > 0) ? 'أحسن نتيجة ليك!' : 'خلصت!';
+  syncHud();
+  setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 260);
+}
+
+function syncHud(){
+  document.getElementById('round').textContent = 'الجولة: ' + Math.min(round, ROUNDS) + '/' + ROUNDS;
+  document.getElementById('score').textContent = 'النقاط: ' + score;
+  document.getElementById('best').textContent = 'أفضل: ' + best;
+  document.getElementById('bestStart').textContent = 'أفضل: ' + best;
+}
+
+function draw(){
+  var g = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.7);
+  g.addColorStop(0, '#16305c'); g.addColorStop(1, '#070d1e');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  var cx = W / 2, cy = H / 2 + 8;
+  var R = Math.min(W, H) * 0.29;
+  ctx.lineWidth = Math.max(10, R * 0.16);
+  ctx.strokeStyle = 'rgba(255,255,255,.12)';
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(90,209,160,.9)';
+  ctx.beginPath(); ctx.arc(cx, cy, R, zoneStart, zoneStart + zoneSize); ctx.stroke();
+
+  var mx = cx + Math.cos(ang) * R, my = cy + Math.sin(ang) * R;
+  ctx.fillStyle = '#ffd75e';
+  ctx.beginPath(); ctx.arc(mx, my, Math.max(9, R * 0.1), 0, 7); ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.font = '900 ' + Math.round(R * 0.32) + 'px Tahoma';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(state === 'live' ? '!' : (lastResult || '·'), cx, cy + 2);
+
+  if (flashT > 0){
+    ctx.globalAlpha = Math.min(1, flashT * 1.6);
+    ctx.strokeStyle = flashCol;
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+}
+
+var last = 0;
+function frame(now){
+  if (!last) last = now;
+  var dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  tick += dt;
+  if (flashT > 0) flashT = Math.max(0, flashT - dt);
+  if (running && state === 'live') ang += speed * dt;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+function begin(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('over').classList.add('hidden');
+  resize();
+  round = 1; score = 0; hits = 0; lastResult = ''; running = true;
+  newRound(); syncHud();
+  last = 0;
+}
+document.getElementById('playBtn').addEventListener('click', begin);
+document.getElementById('againBtn').addEventListener('click', begin);
+document.getElementById('portalBtn').addEventListener('click', function(){ location.href = './'; });
+
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); press(); }, { passive: false });
+window.addEventListener('keydown', function(e){
+  if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp'){ e.preventDefault(); press(); }
+});
+
+resize();
+syncHud();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
