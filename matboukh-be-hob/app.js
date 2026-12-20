@@ -34,17 +34,20 @@
     revs.forEach(function (el, i) { el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms'; io.observe(el); });
   } else { revs.forEach(function (el) { el.classList.add('in'); }); }
 
-  /* ---- book ---- */
+  /* ---- book (سبريد: ورقتين جنب بعض + قلب حقيقي) ---- */
   var bookEl = document.getElementById('bookEl');
-  var pages = bookEl ? [].slice.call(bookEl.querySelectorAll('.page')).sort(function (a, b) { return (+a.dataset.i) - (+b.dataset.i); }) : [];
-  var labels = pages.map(function (p, i) { var hh = p.querySelector('.pg__head h3'); return hh ? hh.textContent.trim() : (i === 0 ? 'الغلاف' : 'صفحة ' + i); });
+  var leaves = bookEl ? [].slice.call(bookEl.querySelectorAll('.leaf')).sort(function (a, b) { return (+a.dataset.k) - (+b.dataset.k); }) : [];
+  var labels = leaves.map(function (l, i) {
+    var hh = l.querySelector('.leaf__face--f .pg__head h3');
+    return hh ? hh.textContent.trim() : (i === 0 ? 'الغلاف' : 'صفحة ' + (i * 2));
+  });
   var cur = 0;
   var dotsBox = document.getElementById('dots');
   var pgLabel = document.getElementById('pgLabel');
   var prevBtn = document.getElementById('prevPage');
   var nextBtn = document.getElementById('nextPage');
   if (dotsBox) {
-    pages.forEach(function (p, i) {
+    leaves.forEach(function (p, i) {
       var b = document.createElement('button');
       b.setAttribute('aria-label', labels[i] || ('صفحة ' + i));
       b.addEventListener('click', function () { go(i); });
@@ -52,13 +55,20 @@
     });
   }
   function paint() {
-    pages.forEach(function (p, i) { p.style.zIndex = i < cur ? 0 : (6 - i); p.classList.toggle('flipped', i < cur); });
-    if (dotsBox) [].forEach.call(dotsBox.children, function (d, i) { d.classList.toggle('on', i === cur); });
-    if (pgLabel) pgLabel.textContent = labels[cur] || '';
+    leaves.forEach(function (l, i) {
+      var f = i < cur;
+      l.classList.toggle('flipped', f);
+      l.style.zIndex = f ? (300 + i) : (200 - i);
+    });
+    var di = Math.min(leaves.length - 1, Math.max(0, cur));
+    if (dotsBox) [].forEach.call(dotsBox.children, function (d, i) { d.classList.toggle('on', i === di); });
+    if (pgLabel) pgLabel.textContent = labels[di] || '';
     if (prevBtn) prevBtn.disabled = cur === 0;
-    if (nextBtn) nextBtn.disabled = cur === pages.length - 1;
+    if (nextBtn) nextBtn.disabled = cur === leaves.length;
+    if (bookEl) bookEl.classList.toggle('closed', cur === 0);
   }
-  function go(i) { if (!pages.length) return; cur = Math.max(0, Math.min(pages.length - 1, i)); paint(); }
+  function go(i) { cur = Math.max(0, Math.min(leaves.length, i)); paint(); }
+  function goPage(p) { go(Math.floor((p + 1) / 2)); }
   if (prevBtn) prevBtn.addEventListener('click', function () { go(cur - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { go(cur + 1); });
   var openBtn = document.getElementById('openBook');
@@ -67,27 +77,67 @@
     if (e.key === 'ArrowLeft') go(cur + 1);
     if (e.key === 'ArrowRight') go(cur - 1);
   });
-  if (bookEl) {
-    var sx = 0, sy = 0, tracking = false;
-    bookEl.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true; }, { passive: true });
-    bookEl.addEventListener('touchend', function (e) {
-      if (!tracking) return; tracking = false;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
-      if (dx < 0) go(cur + 1); else go(cur - 1);
-    }, { passive: true });
+
+  /* السحب بالإيد أو الماوس */
+  var drag = null;
+  function halfW() { return (bookEl.getBoundingClientRect().width) / (window.matchMedia('(max-width:760px)').matches ? 1 : 2); }
+  function place(el, deg, animate) {
+    el.style.transition = animate ? '' : 'none';
+    el.style.transform = 'rotateY(' + deg + 'deg)';
   }
-  paint();
+  function release(el) { el.style.transition = ''; el.style.transform = ''; el.classList.remove('dragging'); }
+  function settle(el, toDeg, newCur) {
+    el.style.transition = 'transform .42s cubic-bezier(.22,.61,.36,1)';
+    el.style.transform = 'rotateY(' + toDeg + 'deg)';
+    setTimeout(function () { release(el); cur = newCur; paint(); }, 400);
+  }
+  if (bookEl) {
+    bookEl.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, dir: 0, w: halfW(), next: leaves[cur] || null, prev: cur > 0 ? leaves[cur - 1] : null };
+      if (bookEl.setPointerCapture) { try { bookEl.setPointerCapture(e.pointerId); } catch (er) {} }
+    });
+    bookEl.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.dir) {
+        if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
+        drag.dir = dx < 0 ? 1 : -1;
+        var el = drag.dir === 1 ? drag.next : drag.prev;
+        if (!el) { drag = null; return; }
+        el.classList.add('dragging');
+        el.style.zIndex = 400;
+      }
+      var p = Math.min(1, Math.abs(dx) / Math.max(80, drag.w));
+      if (drag.dir === 1) place(drag.next, -180 * p, false);
+      else place(drag.prev, -180 + 180 * p, false);
+    });
+    function endDrag(e) {
+      if (!drag) return;
+      var d = drag; drag = null;
+      if (!d.dir) return;
+      var dx = (e && typeof e.clientX === 'number' ? e.clientX : d.x) - d.x;
+      var p = Math.min(1, Math.abs(dx) / Math.max(80, d.w));
+      if (d.dir === 1 && d.next) {
+        if (p > 0.3) settle(d.next, -180, cur + 1); else settle(d.next, 0, cur);
+      } else if (d.dir === -1 && d.prev) {
+        if (p > 0.3) settle(d.prev, 0, cur - 1); else settle(d.prev, -180, cur);
+      }
+    }
+    bookEl.addEventListener('pointerup', endDrag);
+    bookEl.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+  }
 
   /* فهرس المنيو: الضغط على قسم يوديك لصفحته */
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-go]') : null;
     if (!t) return;
     e.preventDefault();
-    var n = +t.getAttribute('data-go');
-    if (n === 1 && cur === 0) n = 1;
-    go(n);
+    goPage(+t.getAttribute('data-go'));
   });
+
+  paint();
 
   /* ---- dishes ---- */
   var dishes = {};

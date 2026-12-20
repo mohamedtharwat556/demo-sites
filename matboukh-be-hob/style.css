@@ -1033,3 +1033,37 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 @media(max-width:600px){.drawer__b{max-height:none !important;flex:1 1 auto}}
 
 @media(max-width:600px){.drawer__p{overflow-y:auto}.drawer__b{overflow:visible !important;flex:0 0 auto !important;max-height:none !important}.hint{display:none}}
+
+/* ================= v19 — كتاب مفتوح (سبريد) وقلب حقيقي ================= */
+.book{width:min(940px,100%) !important;aspect-ratio:1.62/1 !important;perspective:2600px !important;perspective-origin:50% 50%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.61,.36,1);touch-action:pan-y;overflow:visible !important;border-radius:0 !important;box-shadow:none !important}
+.book.closed{transform:translateX(-24%)}
+.leaf{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf.dragging{transition:none !important}
+.leaf__face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#FDF8EC;border-radius:6px 12px 12px 6px;padding:clamp(13px,1.7vw,24px);overflow:hidden;
+  box-shadow:0 18px 40px -34px rgba(13,42,61,.65),0 0 0 1px rgba(13,42,61,.07);
+  background-image:radial-gradient(120% 100% at 100% 0%,rgba(243,231,206,.85),transparent 55%),repeating-linear-gradient(0deg,rgba(13,42,61,.022) 0 1px,transparent 1px 26px)}
+.leaf__face--b{transform:rotateY(180deg);border-radius:12px 6px 6px 12px}
+.leaf__face--f{box-shadow:inset 14px 0 22px -18px rgba(13,42,61,.55),0 18px 40px -34px rgba(13,42,61,.65),0 0 0 1px rgba(13,42,61,.07)}
+.leaf__face--b{box-shadow:inset -14px 0 22px -18px rgba(13,42,61,.55),0 18px 40px -34px rgba(13,42,61,.65),0 0 0 1px rgba(13,42,61,.07)}
+.leaf__face--cover{padding:0 !important;background:linear-gradient(160deg,#12818F 0%,#0A5F6B 70%,#0D2A3D 130%) !important;border-radius:6px 14px 14px 6px}
+.leaf__face--cover .cover{border:0;height:100%}
+.leaf__face .items{flex:1}
+.leaf__face .pg__foot{margin-top:auto}
+.leaf__face--end{align-items:center;justify-content:center;background:#F6EBD6 !important}
+.book__shadow{inset:18px -4px -22px 4px !important}
+.bookwrap{gap:clamp(6px,1.4vw,18px) !important}
+@media (max-width:760px){
+  .book{width:100% !important;aspect-ratio:4/4.9 !important}
+  .book.closed{transform:none}
+  .leaf{width:100%}
+  .leaf__face{padding:16px 14px;border-radius:8px 14px 14px 8px}
+  .leaf__face--b{transform:rotateY(180deg)}
+  .leaf__face--f{box-shadow:inset 10px 0 18px -16px rgba(13,42,61,.5),0 18px 40px -34px rgba(13,42,61,.6),0 0 0 1px rgba(13,42,61,.07)}
+  .leaf__face--b{box-shadow:inset -10px 0 18px -16px rgba(13,42,61,.5),0 18px 40px -34px rgba(13,42,61,.6),0 0 0 1px rgba(13,42,61,.07)}
+}
+@media (min-width:761px) and (max-width:1080px){
+  .book{width:min(760px,100%) !important}
+}
