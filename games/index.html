@@ -430,7 +430,7 @@ function render(){
     var body = document.createElement('div');
     body.className = 'body';
     body.innerHTML = '<div class="row"><span class="name">' + g.name + '</span>' +
-      '<span class="best">' + (b > 0 ? 'أفضل: ' + b : 'لسه ما لعبتش') + '</span></div>' +
+      '<span class="best">' + (b > 0 ? 'أفضل: ' + b : (((s.games && s.games[g.id]) || 0) > 0 ? 'أفضل: 0' : 'لسه ما لعبتش')) + '</span></div>' +
       '<div class="desc">' + g.desc + '</div>' +
       '<span class="tag">' + g.tag + '</span><span class="endless">لا نهائي</span>';
 
