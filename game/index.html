@@ -1622,10 +1622,10 @@ function drawHUD(){
   var atxt = '♥ ' + left + '/' + state.attemptsMax;
   ctx.font = '800 12.5px Tahoma, "Segoe UI", sans-serif';
   var aw = ctx.measureText(atxt).width + 26;
-  chip(W / 2 - aw / 2, H - 64, aw, 32, 16);
+  chip(W / 2 - aw / 2, H - 108, aw, 32, 16);
   ctx.textAlign = 'center';
   ctx.fillStyle = left > 1 ? '#ffd0d8' : '#ff9d9d';
-  ctx.fillText(atxt, W / 2, H - 48);
+  ctx.fillText(atxt, W / 2, H - 92);
 
   // chaser warning
   if (state.chase < 0.42 && state.mode === 'playing'){
