@@ -832,3 +832,6 @@ h1,h2,h3,h4,.bar__brand,.cover__t{font-family:'Almarai','Cairo',sans-serif !impo
 .pg__pic{height:clamp(104px,15vh,160px) !important;border-radius:12px !important}
 .reveal{transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1) !important}
 .dish,.rail figure{transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s !important}
+
+.cover__open{background:var(--clay) !important;color:#FFF6EA !important;border:0 !important}
+.dotsnav button.on{background:var(--clay) !important}
