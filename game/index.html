@@ -77,6 +77,7 @@ var state = {
 };
 
 var bird = { x: 0, y: 0, vy: 0, rot: 0, wing: 0 };
+var holding = false;
 var stars = [], obs = [], parts = [], rain = [], clouds = [], seaSparks = [];
 var spawnStar = 0, spawnObs = 0, spawnRain = 0;
 var bestKey = 'pigeon-stars-best';
@@ -215,19 +216,28 @@ document.getElementById('againBtn').addEventListener('click', start);
 window.addEventListener('keydown', function(e){
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === ' ' || e.key === 'ArrowUp'){
     e.preventDefault();
-    if (state.mode === 'playing') flap();
+    if (e.repeat) return;
+    if (state.mode === 'playing'){ holding = true; flap(); }
     else if (state.mode === 'menu') start();
     else if (state.mode === 'over' && !document.getElementById('over').classList.contains('hidden')) start();
   }
 }, { passive: false });
 
+window.addEventListener('keyup', function(e){
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === ' ' || e.key === 'ArrowUp') holding = false;
+});
+
 cv.addEventListener('pointerdown', function(e){
   e.preventDefault();
-  if (state.mode === 'playing') flap();
+  if (state.mode === 'playing'){ holding = true; flap(); }
 }, { passive: false });
 cv.addEventListener('touchstart', function(e){
-  if (state.mode === 'playing'){ e.preventDefault(); flap(); }
+  if (state.mode === 'playing'){ e.preventDefault(); holding = true; flap(); }
 }, { passive: false });
+window.addEventListener('pointerup', function(){ holding = false; });
+window.addEventListener('pointercancel', function(){ holding = false; });
+window.addEventListener('touchend', function(){ holding = false; });
+window.addEventListener('blur', function(){ holding = false; });
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
 /* ---------- spawning ---------- */
@@ -307,6 +317,11 @@ function update(dt){
   var speed = state.speed;
 
   bird.vy += 1720 * dt;
+  if (holding){
+    bird.vy -= 2160 * dt;
+    if (bird.vy < -430) bird.vy = -430;
+    bird.wing = Math.min(1, bird.wing + dt * 4);
+  }
   if (bird.vy > 900) bird.vy = 900;
   bird.y += bird.vy * dt;
   bird.rot = Math.max(-0.5, Math.min(0.85, bird.vy / 900));
@@ -334,6 +349,8 @@ function update(dt){
         state.level = 2;
         state.levelMsg = 2.6;
         state.flash = 0.9;
+        obs.length = 0;
+        spawnObs = 1.4;
         sfx('level');
       }
     }
@@ -595,8 +612,8 @@ function drawSea(){
   }
 
   // water surface line
-  ctx.strokeStyle = state.level === 1 ? 'rgba(255,255,255,.45)' : 'rgba(160,205,255,.25)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = state.level === 1 ? 'rgba(255,255,255,.72)' : 'rgba(170,210,255,.34)';
+  ctx.lineWidth = 2.4;
   ctx.beginPath();
   for (var x2 = 0; x2 <= W + 10; x2 += 12){
     var y2 = waterY + Math.sin((x2 + state.t * 70) / 130) * 5;
@@ -707,58 +724,61 @@ function drawBird(){
   ctx.translate(x, y);
   ctx.rotate(bird.rot * 0.55);
 
-  // shadow / aura
-  ctx.fillStyle = state.level === 1 ? 'rgba(255,255,255,.18)' : 'rgba(180,210,255,.10)';
-  ctx.beginPath(); ctx.ellipse(0, 4, 30, 24, 0, 0, 7); ctx.fill();
+  var day = state.level === 1;
+  var bodyCol = day ? '#e2eaf4' : '#a3b6d2';
+  var shade   = day ? '#b6c7dc' : '#788cab';
+  var dark    = day ? '#8fa3bd' : '#5d7192';
 
-  var bodyCol = state.level === 1 ? '#c8d6e8' : '#8fa3c2';
-  var bodyCol2 = state.level === 1 ? '#a8bcd6' : '#6e83a3';
+  // soft aura
+  ctx.fillStyle = day ? 'rgba(255,255,255,.16)' : 'rgba(170,205,255,.09)';
+  ctx.beginPath(); ctx.ellipse(0, 4, 34, 26, 0, 0, 7); ctx.fill();
 
   // tail
-  ctx.fillStyle = bodyCol2;
+  ctx.fillStyle = shade;
   ctx.beginPath();
-  ctx.moveTo(-16, -2); ctx.lineTo(-34, -10); ctx.lineTo(-30, 2); ctx.lineTo(-16, 6);
+  ctx.moveTo(-14, -2); ctx.lineTo(-38, -12); ctx.lineTo(-34, 2); ctx.lineTo(-15, 7);
+  ctx.closePath(); ctx.fill();
+
+  // wing (behind body)
+  var wf = bird.wing;
+  var lift = -10 - wf * 26;
+  ctx.fillStyle = dark;
+  ctx.beginPath();
+  ctx.moveTo(-2, -2);
+  ctx.quadraticCurveTo(-6, lift, 10, lift * 0.72);
+  ctx.quadraticCurveTo(6, -1, 2, 4);
   ctx.closePath(); ctx.fill();
 
   // body
-  ctx.fillStyle = bodyCol;
-  ctx.beginPath(); ctx.ellipse(0, 0, 21, 14, -0.12, 0, 7); ctx.fill();
-
-  // wing
-  var wf = bird.wing; // 0..1
-  var wingUp = -18 - wf * 16;
-  ctx.fillStyle = bodyCol2;
-  ctx.beginPath();
-  ctx.moveTo(-4, -2);
-  ctx.quadraticCurveTo(-2, wingUp, 14, wingUp * 0.55);
-  ctx.quadraticCurveTo(10, 2, -4, 6);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = state.level === 1 ? 'rgba(120,140,170,.55)' : 'rgba(40,55,80,.55)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
+  var bg = ctx.createLinearGradient(0, -16, 0, 16);
+  bg.addColorStop(0, bodyCol); bg.addColorStop(1, shade);
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.ellipse(0, 0, 23, 15, -0.10, 0, 7); ctx.fill();
+  ctx.strokeStyle = day ? 'rgba(255,255,255,.55)' : 'rgba(200,220,255,.30)';
+  ctx.lineWidth = 1.2; ctx.stroke();
 
   // head
   ctx.fillStyle = bodyCol;
-  ctx.beginPath(); ctx.arc(17, -9, 10.5, 0, 7); ctx.fill();
-  // neck shine
-  ctx.fillStyle = 'rgba(120,190,200,.55)';
-  ctx.beginPath(); ctx.ellipse(13, -6, 7, 6, 0.4, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(18, -10, 11.5, 0, 7); ctx.fill();
+  // neck sheen
+  ctx.fillStyle = day ? 'rgba(110,185,190,.45)' : 'rgba(90,150,175,.40)';
+  ctx.beginPath(); ctx.ellipse(13, -6, 8, 6.5, 0.45, 0, 7); ctx.fill();
 
   // beak
-  ctx.fillStyle = '#f3a03a';
-  ctx.beginPath(); ctx.moveTo(26, -10); ctx.lineTo(35, -7); ctx.lineTo(26, -3); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f2a03c';
+  ctx.beginPath(); ctx.moveTo(28, -11); ctx.lineTo(38, -7.5); ctx.lineTo(28, -3); ctx.closePath(); ctx.fill();
 
   // eye
   ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.arc(21, -12, 3.6, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(23, -13, 3.8, 0, 7); ctx.fill();
   ctx.fillStyle = '#1a2233';
-  ctx.beginPath(); ctx.arc(22, -12, 2.1, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(24, -13, 2.2, 0, 7); ctx.fill();
 
   // feet
   ctx.strokeStyle = '#e08a2c'; ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(2, 12); ctx.lineTo(0, 18);
-  ctx.moveTo(8, 12); ctx.lineTo(7, 18);
+  ctx.moveTo(3, 13); ctx.lineTo(1, 19);
+  ctx.moveTo(9, 13); ctx.lineTo(8, 19);
   ctx.stroke();
 
   ctx.restore();
