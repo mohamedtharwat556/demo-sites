@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطبوخ بحب | أكل بيتي جاهز في دقائق — توصيل لحد باب البيت</title>
+<meta name="description" content="مطبوخ بحب — أكل بيتي متحضر بعناية وجاهز للتسوية: شاورما، كفتة، برجر، كوردن بلو، شيش طاووق، محشي وسمبوسة. اطلب من المنيو ووصّل لحد باب البيت.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0f11">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="مطبوخ بحب | أكل بيتي جاهز في دقائق">
+<meta property="og:description" content="أكل البيت من غير تعب التحضير — جاهز للتسوية، جودة ونضافة، وتوصيل لحد باب البيت.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo-small.png" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "مطبوخ بحب",
+  "description": "أكل بيتي متحضر بعناية وجاهز للتسوية، مع توصيل لحد باب البيت.",
+  "servesCuisine": ["مأكولات بيتية", "مصري"],
+  "priceRange": "50–300 ج.م",
+  "telephone": "+201157851753",
+  "url": "https://www.facebook.com/profile.php?id=100076861923153",
+  "image": "hero.jpg",
+  "hasMenu": {
+    "@type": "Menu",
+    "hasMenuSection": [
+      {"@type":"MenuSection","name":"أصناف اللحوم","hasMenuItem":[
+        {"@type":"MenuItem","name":"شاورما لحمة بلدي","offers":{"@type":"Offer","price":"300","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"كفتة سيخ مشوي (كفتة حاتي)","offers":{"@type":"Offer","price":"250","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"برجر لحمة بيتي","offers":{"@type":"Offer","price":"250","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"لحمة حواوشي بلدي","offers":{"@type":"Offer","price":"230","priceCurrency":"EGP"}}]},
+      {"@type":"MenuSection","name":"أصناف الفراخ","hasMenuItem":[
+        {"@type":"MenuItem","name":"كوردن بلو","offers":{"@type":"Offer","price":"200","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"شاورما فراخ","offers":{"@type":"Offer","price":"160","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"شيش طاووق","offers":{"@type":"Offer","price":"160","priceCurrency":"EGP"}}]},
+      {"@type":"MenuSection","name":"المحاشي والمقبلات","hasMenuItem":[
+        {"@type":"MenuItem","name":"بطاطس مخبوزة باللحمة والجبنة","offers":{"@type":"Offer","price":"50","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"ممبار بيتي","offers":{"@type":"Offer","price":"140","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"كرنب محشي وملفوف","offers":{"@type":"Offer","price":"150","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"طبق كرنب مسلوق","offers":{"@type":"Offer","price":"60","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"سمبوسة باللحمة المفرومة","offers":{"@type":"Offer","price":"200","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"سمبوسة بالفراخ","offers":{"@type":"Offer","price":"170","priceCurrency":"EGP"}},
+        {"@type":"MenuItem","name":"سمبوسة ميكس جبن","offers":{"@type":"Offer","price":"170","priceCurrency":"EGP"}}]}
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="logo-light.png" alt="" class="loader__logo">
+  <span class="loader__bar"><i></i></span>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="topbar__brand" href="#top" aria-label="مطبوخ بحب">
+    <span class="topbar__name">مطبوخ <b>بحب</b></span>
+  </a>
+  <nav class="topbar__nav" aria-label="أقسام الموقع">
+    <a href="#menu">المنيو</a>
+    <a href="#why">ليه إحنا</a>
+    <a href="#gallery">من مطبخنا</a>
+    <a href="#reviews">آراء العملاء</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+  <a class="btn btn--wa btn--sm" href="https://wa.me/201157851753?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%A8%D9%88%D8%AE%20%D8%A8%D8%AD%D8%A8" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/><path d="M17.3 14.4c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.5-.3Z"/></svg>
+    اطلب على واتساب
+  </a>
+  <button class="topbar__cart" id="cartBtn" aria-label="سلة الطلب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12L6 6Zm0 0L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+    <span class="topbar__count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap hero__wrap">
+      <div class="hero__text">
+        <div class="hero__badge reveal">
+          <span class="dot"></span> مطبخ بيتي · جاهز للتسوية
+        </div>
+        <h1 class="hero__title reveal">مطبوخ <span>بحب</span></h1>
+        <p class="hero__lead reveal">طعم البيت من غير تعب التحضير. أصناف متحضرة بعناية، جودة ونضافة في كل تفصيلة — وإحنا نوصّلها لحد باب البيت.</p>
+        <div class="hero__cta reveal">
+          <a href="#menu" class="btn btn--solid">شوف المنيو والأسعار</a>
+          <a class="btn btn--ghost" href="https://wa.me/201157851753?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%A8%D9%88%D8%AE%20%D8%A8%D8%AD%D8%A8" target="_blank" rel="noopener">اطلب على واتساب</a>
+        </div>
+        <ul class="hero__facts reveal">
+          <li><b>جاهز في دقايق</b><span>تسوية سريعة من غير تحضير</span></li>
+          <li><b>توصيل لباب البيت</b><span>طلب واحد ورسالة واتساب</span></li>
+          <li><b>نضافة وجودة</b><span>تحضير بعناية في كل طلب</span></li>
+        </ul>
+      </div>
+      <div class="hero__art reveal">
+        <figure class="hero__frame" id="heroImg">
+          <img src="batatas2.webp" alt="بطاطس مخبوزة باللحمة والجبنة من مطبخ مطبوخ بحب">
+        </figure>
+        <figure class="hero__mini">
+          <img src="mahshi.webp" alt="محشي الكرنب من مطبخ مطبوخ بحب">
+        </figure>
+        <span class="hero__stamp">أكل بيتي<br><b>جاهز على التسوية</b></span>
+      </div>
+    </div>
+    <a href="#gallery" class="hero__scroll" aria-label="انزل للأسفل"><span></span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>أكل بيتي</span><i>◆</i><span>جاهز للتسوية</span><i>◆</i><span>توصيل لحد باب البيت</span><i>◆</i><span>نضافة وجودة</span><i>◆</i><span>تحضير بعناية</span><i>◆</i>
+      <span>أكل بيتي</span><i>◆</i><span>جاهز للتسوية</span><i>◆</i><span>توصيل لحد باب البيت</span><i>◆</i><span>نضافة وجودة</span><i>◆</i><span>تحضير بعناية</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <header class="shead">
+        <p class="kicker">من مطبخنا</p>
+        <h2 class="stitle">الأكل اللي بيوصلك</h2>
+        <p class="slead">صور من مطبخنا نفسه — نفس الشكل ونفس الجودة اللي بتوصلك لحد باب البيت.</p>
+      </header>
+      <div class="gallery__grid">
+        <figure class="gcard gcard--tall reveal">
+          <img src="mahshi.webp" alt="محشي الكرنب والورق" loading="lazy">
+          <figcaption>محشي الكرنب والورق</figcaption>
+        </figure>
+        <figure class="gcard reveal">
+          <img src="batatas.webp" alt="بطاطس مخبوزة باللحمة والجبنة" loading="lazy">
+          <figcaption>بطاطس مخبوزة باللحمة والجبنة</figcaption>
+        </figure>
+        <figure class="gcard reveal">
+          <img src="burger.webp" alt="برجر لحمة بيتي" loading="lazy">
+          <figcaption>برجر لحمة بيتي</figcaption>
+        </figure>
+        <figure class="gcard reveal">
+          <img src="mahshi2.webp" alt="لفائف الكرنب جاهزة للتسوية" loading="lazy">
+          <figcaption>لفائف الكرنب — جاهزة للتسوية</figcaption>
+        </figure>
+        <a class="gcard gcard--cta reveal" href="#menu">
+          <b>المنيو كامل</b>
+          <span>شوف كل الأصناف والأسعار</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section why" id="why">
+    <div class="wrap">
+      <header class="shead">
+        <p class="kicker">ليه مطبوخ بحب</p>
+        <h2 class="stitle">أكل البيت… من غير تعب البيت</h2>
+      </header>
+      <div class="why__grid">
+        <article class="why__card reveal">
+          <span class="why__ico">
+            <svg viewBox="0 0 24 24"><path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z"/><path d="M2 10h20"/><path d="M8 6c0-1 1-1.5 1-2.5S8 2 8 2"/><path d="M12 6c0-1 1-1.5 1-2.5S12 2 12 2"/><path d="M16 6c0-1 1-1.5 1-2.5S16 2 16 2"/></svg>
+          </span>
+          <h3>متحضر بحب</h3>
+          <p>كل صنف بيتحضّر في المطبخ بإيدين بتعرف طعم البيت، مش خط إنتاج.</p>
+        </article>
+        <article class="why__card reveal">
+          <span class="why__ico">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>جاهز في دقايق</h3>
+          <p>الأصناف جاهزة على التسوية — توفر عليك وقت ومجهود وتحط الأكل على السفرة بسرعة.</p>
+        </article>
+        <article class="why__card reveal">
+          <span class="why__ico">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>جودة ونضافة</h3>
+          <p>نضافة في كل تفصيلة، ومكونات مختارة — عشان تطمن على اللي بيدخل بيتك.</p>
+        </article>
+        <article class="why__card reveal">
+          <span class="why__ico">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+          </span>
+          <h3>توصيل لحد باب البيت</h3>
+          <p>اختار أصنافك، ابعت الطلب على واتساب، وهو يوصلك لحد عندك.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <header class="shead">
+        <p class="kicker">المنيو</p>
+        <h2 class="stitle">أصنافنا وأسعارنا</h2>
+        <p class="slead">اختار اللي بتحبه، حدّد الكمية، وابعت الطلب على واتساب في رسالة واحدة فيها الأصناف والإجمالي.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="أقسام المنيو">
+        <button class="tab is-active" role="tab" aria-selected="true" data-cat="meat">أصناف اللحوم</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="chicken">أصناف الفراخ</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="sides">المحاشي والمقبلات</button>
+      </div>
+
+      <div class="menu__panel is-active" data-panel="meat">
+        <div class="menu__grid">
+          <article class="dish" data-id="shawarma-meat" data-name="شاورما لحمة بلدي" data-price="300" data-unit="نص كيلو">
+            <div class="dish__media dish__media--plain"><span>شاورما</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>شاورما لحمة بلدي</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">لحمة بلدي متبّلة على الأصول — جاهزة للتسوية.</p>
+              <div class="dish__foot">
+                <span class="price">300 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="kofta" data-name="كفتة سيخ مشوي (كفتة حاتي)" data-price="250" data-unit="نص كيلو">
+            <div class="dish__media"><img src="kofta.webp" alt="كفتة سيخ مشوي" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>كفتة سيخ مشوي</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">كفتة حاتي متبّلة ومجهزة على السيخ.</p>
+              <div class="dish__foot">
+                <span class="price">250 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="burger" data-name="برجر لحمة بيتي" data-price="250" data-unit="نص كيلو">
+            <div class="dish__media"><img src="burger.webp" alt="برجر لحمة بيتي" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>برجر لحمة بيتي</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">قطع برجر بيتي مستوية وجاهزة على الطاسة أو الشواية.</p>
+              <div class="dish__foot">
+                <span class="price">250 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="hawawshi" data-name="لحمة حواوشي بلدي" data-price="230" data-unit="نص كيلو">
+            <div class="dish__media dish__media--plain"><span>حواوشي</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>لحمة حواوشي بلدي</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">خلطة الحواوشي البلدي جاهزة للحشو والتسوية.</p>
+              <div class="dish__foot">
+                <span class="price">230 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu__panel" data-panel="chicken">
+        <div class="menu__grid">
+          <article class="dish" data-id="cordon" data-name="كوردن بلو" data-price="200" data-unit="نص كيلو">
+            <div class="dish__media"><img src="cordon.webp" alt="كوردن بلو" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>كوردن بلو</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">فراخ محشية جبنة — جاهزة للتسوية أو القلي.</p>
+              <div class="dish__foot">
+                <span class="price">200 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="shawarma-chicken" data-name="شاورما فراخ" data-price="160" data-unit="نص كيلو">
+            <div class="dish__media dish__media--plain"><span>شاورما</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>شاورما فراخ</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">شرائح فراخ متبّلة بتوابل الشاورما.</p>
+              <div class="dish__foot">
+                <span class="price">160 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="shish" data-name="شيش طاووق" data-price="160" data-unit="نص كيلو">
+            <div class="dish__media"><img src="shish.webp" alt="شيش طاووق" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>شيش طاووق</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">مكعبات فراخ متبّلة على السيخ — جاهزة للشوي.</p>
+              <div class="dish__foot">
+                <span class="price">160 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu__panel" data-panel="sides">
+        <div class="menu__grid">
+          <article class="dish" data-id="batatas" data-name="بطاطس مخبوزة باللحمة والجبنة" data-price="50" data-unit="قطعة">
+            <div class="dish__media"><img src="batatas2.webp" alt="بطاطس مخبوزة باللحمة والجبنة" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>بطاطس مخبوزة باللحمة والجبنة</h3><span class="chip">قطعة</span></div>
+              <p class="dish__note">بطاطس محشية لحمة مفرومة وجبنة سايحة.</p>
+              <div class="dish__foot">
+                <span class="price">50 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="mombar" data-name="ممبار بيتي" data-price="140" data-unit="نص كيلو">
+            <div class="dish__media dish__media--plain"><span>ممبار</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>ممبار بيتي</h3><span class="chip">نص كيلو</span></div>
+              <p class="dish__note">ممبار محشي على الطريقة البيتي.</p>
+              <div class="dish__foot">
+                <span class="price">140 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="mahshi" data-name="كرنب محشي وملفوف" data-price="150" data-unit="كيلو">
+            <div class="dish__media"><img src="mahshiroll.webp" alt="كرنب محشي وملفوف" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>كرنب محشي وملفوف</h3><span class="chip">كيلو</span></div>
+              <p class="dish__note">لفائف كرنب وورق عنب محشية وجاهزة للتسوية.</p>
+              <div class="dish__foot">
+                <span class="price">150 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="cabbage-boiled" data-name="طبق كرنب مسلوق (كرنبة)" data-price="60" data-unit="طبق">
+            <div class="dish__media dish__media--plain"><span>كرنبة</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>طبق كرنب مسلوق (كرنبة)</h3><span class="chip">طبق</span></div>
+              <p class="dish__note">طبق كرنب مسلوق جاهز للتقديم.</p>
+              <div class="dish__foot">
+                <span class="price">60 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="sambousek-meat" data-name="سمبوسة باللحمة المفرومة" data-price="200" data-unit="طبق ٢٥ قطعة">
+            <div class="dish__media"><img src="sambousek.webp" alt="سمبوسة باللحمة المفرومة" loading="lazy"></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>سمبوسة باللحمة المفرومة</h3><span class="chip">طبق ٢٥ قطعة</span></div>
+              <p class="dish__note">سمبوسة محشية لحمة مفرومة، جاهزة للقلي.</p>
+              <div class="dish__foot">
+                <span class="price">200 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="sambousek-chicken" data-name="سمبوسة بالفراخ" data-price="170" data-unit="طبق ٢٥ قطعة">
+            <div class="dish__media dish__media--plain"><span>سمبوسة</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>سمبوسة بالفراخ</h3><span class="chip">طبق ٢٥ قطعة</span></div>
+              <p class="dish__note">سمبوسة محشية فراخ.</p>
+              <div class="dish__foot">
+                <span class="price">170 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish" data-id="sambousek-cheese" data-name="سمبوسة ميكس جبن" data-price="170" data-unit="طبق ٢٥ قطعة">
+            <div class="dish__media dish__media--plain"><span>جبن</span></div>
+            <div class="dish__body">
+              <div class="dish__top"><h3>سمبوسة ميكس جبن</h3><span class="chip">طبق ٢٥ قطعة</span></div>
+              <p class="dish__note">سمبوسة ميكس جبن سايحة.</p>
+              <div class="dish__foot">
+                <span class="price">170 <i>ج.م</i></span>
+                <button class="add" data-add>أضف للطلب</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="menu__note">الأسعار بالجنيه المصري · الطلب متاح من خلال واتساب — رسالة واحدة فيها طلبك وإجماليه.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section how">
+    <div class="wrap">
+      <header class="shead">
+        <p class="kicker">إزاي تطلب</p>
+        <h2 class="stitle">تلات خطوات وطلبك عندنا</h2>
+      </header>
+      <ol class="steps">
+        <li class="reveal"><span class="steps__n">01</span><h3>اختار من المنيو</h3><p>حدّد الأصناف والكمية، والسلة بتحسب الإجمالي لوحدها.</p></li>
+        <li class="reveal"><span class="steps__n">02</span><h3>ابعت الطلب على واتساب</h3><p>دوس «اطلب على واتساب» — بتفتح رسالة جاهزة فيها الأصناف والكميات والإجمالي.</p></li>
+        <li class="reveal"><span class="steps__n">03</span><h3>استلم لحد باب البيت</h3><p>بنأكد الطلب، وبيوصلك جاهز للتسوية في دقايق.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <header class="shead">
+        <p class="kicker">آراء العملاء</p>
+        <h2 class="stitle">كلامهم عنّا</h2>
+        <p class="slead">آراء حقيقية من عملائنا على صفحتنا.</p>
+      </header>
+      <div class="reviews__grid">
+        <figure class="quote reveal">
+          <span class="quote__mark">”</span>
+          <blockquote>تسلم ايديكم بجد، الأكل تحفة. الشيش طاووق والكوردن بلو توابلهم مظبوطة والطعم ولا غلطة، والسمبوسة ميكس جبن خطيرة والجبنة سايحة، والباكدج تحفة. تقييم ١٠ من ١٠ بجد.</blockquote>
+          <figcaption>عميل — طلب شيش طاووق وكوردن بلو وسمبوسة</figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="quote__mark">”</span>
+          <blockquote>الأكل طعمه تحفة والتوابل مظبوطة جدًا، والكوالتي والتغليف حلو جدًا. تسلم إيديكو ❤️</blockquote>
+          <figcaption>عميلة — طلب من المنيو</figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="quote__mark">”</span>
+          <blockquote>يا طنط تسلم إيديكم والله، المحشي طعمه حلو أوي وعجبهم هنا في البيت وزيادة. ربنا يجازيكم خير على تعبكم ده.</blockquote>
+          <figcaption>عميلة — طلب محشي كرنب</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__wrap">
+      <div class="contact__text">
+        <p class="kicker kicker--light">اطلب دلوقتي</p>
+        <h2 class="stitle stitle--light">أكلك البيتي على بابك</h2>
+        <p class="slead slead--light">ابعتلنا طلبك على واتساب، أو كلّمنا على أي رقم من الأرقام دي.</p>
+        <div class="contact__actions">
+          <a class="btn btn--wa btn--lg" id="contactWa" href="https://wa.me/201157851753?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%A8%D9%88%D8%AE%20%D8%A8%D8%AD%D8%A8" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn btn--outline" href="tel:+201157851753">اتصل: <span dir="ltr">01157851753</span></a>
+        </div>
+        <ul class="contact__phones">
+          <li><a href="tel:+201152202349" dir="ltr">01152202349</a></li>
+          <li><a href="tel:+201152544219" dir="ltr">01152544219</a></li>
+        </ul>
+        <p class="contact__meta">توصيل لحد باب البيت · صفحتنا على <a href="https://www.facebook.com/profile.php?id=100076861923153" target="_blank" rel="noopener">فيسبوك</a></p>
+      </div>
+      <div class="contact__qr">
+        <div class="qrbox">
+          <div id="qr" aria-label="كود QR لطلب واتساب"></div>
+          <p>امسح الكود واطلب من موبايلك</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot__wrap">
+      <img src="logo-light.png" alt="مطبوخ بحب" class="foot__logo">
+      <p>مطبوخ بحب — أكل بيتي متحضر بعناية، جاهز للتسوية.</p>
+      <p class="foot__small">الأسعار بالجنيه المصري · الأسعار قابلة للتغيير حسب السوق.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- floating whatsapp -->
+<a class="fab" id="fabWa" href="https://wa.me/201157851753?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%A8%D9%88%D8%AE%20%D8%A8%D8%AD%D8%A8" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/><path d="M17.3 14.4c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- order bar -->
+<div class="orderbar" id="orderbar" aria-hidden="true">
+  <button class="orderbar__open" id="openCart">
+    <span class="orderbar__count" id="barCount">0</span>
+    <span class="orderbar__label">أصناف في السلة</span>
+    <span class="orderbar__total" id="barTotal">0 ج.م</span>
+  </button>
+  <button class="btn btn--wa" id="sendOrder">اطلب على واتساب</button>
+</div>
+
+<!-- cart drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="سلة الطلب">
+    <header class="drawer__head">
+      <h3>سلة الطلب</h3>
+      <button class="drawer__close" id="closeCart" aria-label="إغلاق">✕</button>
+    </header>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <label class="field">
+        <span>الاسم والمنطقة (اختياري)</span>
+        <input id="customer" type="text" placeholder="مثال: أحمد — دمياط الجديدة" autocomplete="name">
+      </label>
+      <div class="drawer__total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
+      <button class="btn btn--wa btn--block" id="checkout">إتمام الطلب على واتساب</button>
+      <p class="drawer__hint">الطلب بيتبعت كرسالة واتساب جاهزة فيها الأصناف والكميات والإجمالي — مش فورم ولا إيميل.</p>
+    </div>
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
