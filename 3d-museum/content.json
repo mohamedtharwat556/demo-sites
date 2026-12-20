@@ -1,0 +1,52 @@
+{
+  "title": "متحفنا",
+  "startSubtitle": "جولة صغيرة في متحف بينا… صور، وذكرى، ورسالة في الآخر",
+  "startHint": "دوس «ابدأ» وامشي معانا",
+  "photos": [
+    {
+      "src": "assets/photos/photo-1.jpg",
+      "caption": "أول مرة شوفتك فيها",
+      "date": "مارس ٢٠١٩"
+    },
+    {
+      "src": "assets/photos/photo-2.jpg",
+      "caption": "أول خروجة لينا",
+      "date": "يوليو ٢٠١٩"
+    },
+    {
+      "src": "assets/photos/photo-3.jpg",
+      "caption": "اليوم اللي قلتلك فيه بحبك",
+      "date": "أكتوبر ٢٠١٩"
+    },
+    {
+      "src": "assets/photos/photo-4.jpg",
+      "caption": "ضحكتك اللي بتغيّر يومي",
+      "date": "يناير ٢٠٢٠"
+    },
+    {
+      "src": "assets/photos/photo-5.jpg",
+      "caption": "أول مرة سافرنا مع بعض",
+      "date": "أغسطس ٢٠٢١"
+    },
+    {
+      "src": "assets/photos/photo-6.jpg",
+      "caption": "وعد لسه جاي",
+      "date": "ديسمبر ٢٠٢٥"
+    }
+  ],
+  "finalTitle": "كل سنة وأنت معايا",
+  "finalMessage": "المتحف ده صغير، بس كل حاجة فيه بتفكّرني بيك.\nالصور هتتغير، والسنين هتعدّي، وأنا لسه واقف جنبك في نفس القاعة.",
+  "finalSignature": "من القلب…",
+  "characters": {
+    "boy": "assets/models/male-real.glb",
+    "girl": "assets/models/female-real.glb",
+    "clips": "assets/models/Soldier.glb"
+  },
+  "walkSpeed": 1.4,
+  "pauseSeconds": 2.6,
+  "introSeconds": 2.4,
+  "finaleSeconds": 6.0,
+  "startZ": 9.5,
+  "endZ": -12,
+  "music": true
+}
