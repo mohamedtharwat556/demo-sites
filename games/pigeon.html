@@ -12,7 +12,8 @@
     -webkit-user-select:none;user-select:none;touch-action:none}
   #cv{display:block;position:fixed;inset:0;width:100%;height:100%}
   .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
-    padding:18px;background:rgba(6,14,32,.44);backdrop-filter:blur(3px);z-index:5}
+    padding:18px;background:rgba(6,14,32,.62);backdrop-filter:blur(3px);z-index:5;overflow-y:auto}
+  .ov .card{margin:auto}
   .ov.hidden{display:none}
   .card{width:min(92vw,430px);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.97));
     border-radius:22px;padding:24px 22px 20px;text-align:center;
@@ -45,6 +46,15 @@
   .dbtn .d{font-size:12.5px;font-weight:600;color:#5d6f8f}
   .back{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#3a5c8f;text-decoration:none}
   .dbtn .b{font-size:12px;font-weight:800;color:#8a6a12;background:#fff5d6;border-radius:999px;padding:3px 10px;margin-top:5px}
+  #controls a.chip{display:inline-flex;align-items:center;text-decoration:none;line-height:1}
+  body:has(.ov:not(.hidden)) #controls{opacity:0;pointer-events:none}
+  #controls{transition:opacity .2s ease}
+  @media (max-width:560px){
+    #controls{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .chip{padding:7px 11px;font-size:11.5px}
+    .card{padding:18px 15px 16px}
+    .card h1{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -53,6 +63,7 @@
 <div id="controls">
   <button id="muteBtn" class="chip">الصوت: شغال</button>
   <button id="pauseBtn" class="chip">إيقاف</button>
+  <a class="chip" href="./">رجوع</a>
 </div>
 
 <div id="diff" class="ov hidden">
@@ -118,6 +129,7 @@
     </div>
     <button id="againBtn">إعادة</button>
     <button id="changeDiffBtn" class="ghost">تغيير الصعوبة</button>
+    <a class="back" href="./">رجوع للبوابة</a>
   </div>
 </div>
 <script>
