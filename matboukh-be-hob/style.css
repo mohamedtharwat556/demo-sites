@@ -835,3 +835,6 @@ h1,h2,h3,h4,.bar__brand,.cover__t{font-family:'Almarai','Cairo',sans-serif !impo
 
 .cover__open{background:var(--clay) !important;color:#FFF6EA !important;border:0 !important}
 .dotsnav button.on{background:var(--clay) !important}
+
+#orderText{min-height:190px;font-size:13px;line-height:1.85}
+@media(max-width:600px){#orderText{min-height:220px}}
