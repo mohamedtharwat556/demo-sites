@@ -1069,3 +1069,4 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 }
 
 @media(max-width:760px){.bookwrap{display:block !important;overflow:visible !important}.book{margin:0 auto !important;width:100@media(max-width:760px){.bookwrap{display:block !important;overflow:visible !important}.book{margin:0 auto !important;width:100% !important}.navbtn{display:none !important}}
+@media(max-width:760px){.booksec{overflow:hidden !important}.book{overflow:visible !important}}
