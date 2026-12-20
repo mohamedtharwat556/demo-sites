@@ -241,7 +241,7 @@
     if (elText) elText.value = txt;
     var ok = copyNow(txt);
     if (!ok) { openDrawer(); toast('الطلب جاهز — دوس «انسخ الطلب»'); return; }
-    toast('الطلب اتنسخ كامل — الصقه في الجروب 📋');
+    toast('الطلب اتنسخ كامل — الصقه في واتساب المطعم 📋');
     openGroup();
   }
   function copyOnly() {

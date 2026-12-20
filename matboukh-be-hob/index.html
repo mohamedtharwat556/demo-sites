@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="batatas2.webp" type="image/webp">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Restaurant","name":"مطعم أبو ثروت",
@@ -414,7 +414,7 @@
 
 <div class="cartbar" id="cartbar">
   <button class="cartbar__l" id="openCart"><b id="barCount">0</b><span>أصناف في السلة</span><strong id="barTotal">0 ج.م</strong></button>
-  <button class="btn btn--wa" id="sendOrder">أطلب على جروب واتساب</button>
+  <button class="btn btn--wa" id="sendOrder">ابعت الطلب على واتساب</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -428,7 +428,7 @@
       <div class="ttl"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
       <label class="fld"><span>نص الطلب اللي هيتنسخ</span><textarea id="orderText" rows="9" readonly></textarea></label>
       <div class="drawer__acts">
-        <button class="btn btn--wa btn--block" id="checkout">أطلب وافتح الجروب</button>
+        <button class="btn btn--wa btn--block" id="checkout">أطلب وانسخ الرسالة</button>
         <button class="btn btn--copy btn--block" id="copyOrder">انسخ الطلب</button>
       </div>
       <p class="hint">الطلب بيتبعت كرسالة واتساب جاهزة فيها الأصناف والكميات والإجمالي.</p>
@@ -437,7 +437,7 @@
 </div>
 
 <script src="qrcode.js?v=7"></script>
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 <script>
 (function(){
   var prog=document.getElementById('prog');
