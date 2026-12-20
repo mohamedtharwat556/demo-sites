@@ -561,7 +561,7 @@ main,.foot{position:relative;z-index:1}
   .hero__lead{font-size:14.5px !important}
 }
 
-/* خط تحت «بحب» مش فوقها */
+/* خط تحت الكلمة المميزة في العنوان */
 .hero h1 em::after{height:.045em !important;bottom:-.14em !important;background:rgba(226,160,63,.75) !important}
 .hero h1 em{position:relative;display:inline-block}
 
