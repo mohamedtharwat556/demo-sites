@@ -994,3 +994,15 @@ h1,h2,h3,h4,.bar__brand,.cover__t{color:#0D2A3D}
 .foot::before{content:"";position:absolute;inset-inline:0;top:0;height:18px;opacity:.5;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 13c15-11 30-11 45 0s30 11 45 0 30-11 45 0' fill='none' stroke='%233FB3BE' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
   background-size:120px 18px}
+
+/* v14 — فوتر وشريط فاتحين بدل الكحلي الغامق */
+.foot{background:linear-gradient(180deg,#F7EBD6,#F1E2C6) !important;color:#3D5A6B !important;border-top:0 !important}
+.foot::before{opacity:.7}
+.foot__mark{color:#0D2A3D !important}
+.foot p{color:#3D5A6B !important}
+.foot small{color:#6E8595 !important}
+.cartbar{background:rgba(255,252,244,.98) !important;color:#0D2A3D !important;border-top:1px solid rgba(13,42,61,.12);box-shadow:0 -12px 34px -26px rgba(13,42,61,.5) !important}
+.cartbar__l span{color:#5B7A88 !important}
+.cartbar__l strong{color:#0D2A3D !important}
+.cartbar__l b{background:#0E7F8C !important;color:#FDF8EC !important}
+.toast{background:#0D2A3D !important;color:#FDF8EC !important}
