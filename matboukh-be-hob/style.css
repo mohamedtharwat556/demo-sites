@@ -708,8 +708,17 @@ main,.foot{position:relative;z-index:1}
 
 @media (max-width:900px){
   .hero__text3 .hero__facts--l{display:none !important}
-  .scene{width:min(250px,64
 @media (max-width:900px){
   .hero__text3 .hero__facts--l{display:none !important}
-  .scene{width:min(250px,64%) !important;margin-top:6px}
+%) !important;margin-top:6px}
+}
+
+@media (max-width:900px){
+  .hero{padding-bottom:26px !important}
+  .hero h1{font-size:clamp(44px,12.6vw,62px) !important;margin-bottom:12px !important}
+  .hero__hi{margin-top:12px}
+  .hero__lead{font-size:14px !important;line-height:1.75}
+  .hero__cta{gap:8px !important;margin-top:16px !important}
+  .hero__cta .btn{padding:12px 18px !important;font-size:14.5px !important}
+  .scene{width:min(212px,56%) !important;margin-top:2px !important}
 }
