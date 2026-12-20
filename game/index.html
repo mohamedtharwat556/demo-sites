@@ -37,6 +37,13 @@
   .chip{width:auto;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:800;
     background:rgba(8,18,40,.42);color:#eaf3ff;box-shadow:none;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
   .chip:active{transform:scale(.97)}
+  .dlist{display:flex;flex-direction:column;gap:9px;margin:14px 0 8px}
+  .dbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;
+    border-radius:16px;background:linear-gradient(180deg,#f4f8ff,#e3ecfb);color:#1b2c4e;
+    box-shadow:0 4px 12px rgba(20,40,80,.10);text-align:right}
+  .dbtn .t{font-size:16.5px;font-weight:900;color:#12234a}
+  .dbtn .d{font-size:12.5px;font-weight:600;color:#5d6f8f}
+  .dbtn .b{font-size:12px;font-weight:800;color:#8a6a12;background:#fff5d6;border-radius:999px;padding:3px 10px;margin-top:5px}
 </style>
 </head>
 <body>
@@ -47,12 +54,26 @@
   <button id="pauseBtn" class="chip">إيقاف</button>
 </div>
 
+<div id="diff" class="ov hidden">
+  <div class="card">
+    <h1>اختار الصعوبة</h1>
+    <p>كل صعوبة ليها سرعتها وعوائقها، والنتيجة بتتسجل لوحدها.</p>
+    <div class="dlist">
+      <button class="dbtn" data-diff="0"><span class="t">سهل</span><span class="d">سرعة هادية، نجوم أكتر، وعوائق أقل</span><span class="b">أفضل: <b id="bestEasy">0</b></span></button>
+      <button class="dbtn" data-diff="1"><span class="t">صعب</span><span class="d">الوضع المتوازن</span><span class="b">أفضل: <b id="bestHard">0</b></span></button>
+      <button class="dbtn" data-diff="2"><span class="t">قوي جدًا</span><span class="d">سرعة عالية وعوائق كتير</span><span class="b">أفضل: <b id="bestExpert">0</b></span></button>
+    </div>
+    <button id="backBtn" class="ghost">رجوع</button>
+  </div>
+</div>
+
 <div id="menu" class="ov">
   <div class="card">
     <h1>رحلة النجوم</h1>
     <p>طير بالحمامة فوق البحر، اجمع النجوم الذهبية، وخد بالك من العوائق والميّة.</p>
-    <p class="hint">مسافة أو سهم لفوق للطيران · على الموبايل دوس بإيدك باستمرار<br>أربع أجواء: نهار، غروب، ليل مطير، وعاصفة تلج</p>
+    <p class="hint">مسافة أو سهم لفوق للطيران · على الموبايل دوس بإيدك باستمرار<br>أربع أجواء: نهار، غروب، ليل مطير، وعاصفة تلج · رياح وعواصف وبونص</p>
     <div class="rows">
+      <span class="pill" id="menuDiff">صعب</span>
       <span class="pill">أفضل نتيجة: <b id="menuBest">0</b></span>
       <span class="pill blue">أعلى كومبو: <b id="menuCombo">0</b></span>
     </div>
@@ -76,10 +97,12 @@
     <div class="big" id="finalScore">0</div>
     <div class="sub">نجمة</div>
     <div class="rows">
+      <span class="pill" id="overDiff">صعب</span>
       <span class="pill">أفضل نتيجة: <b id="bestScore">0</b></span>
       <span class="pill blue">أعلى كومبو: <b id="bestCombo">0</b></span>
     </div>
     <button id="againBtn">إعادة</button>
+    <button id="changeDiffBtn" class="ghost">تغيير الصعوبة</button>
   </div>
 </div>
 <script>
@@ -88,6 +111,12 @@
 var cv = document.getElementById('cv');
 var ctx = cv.getContext('2d', { alpha: false });
 var W = 0, H = 0, DPR = 1, waterY = 0;
+
+var DIFFS = [
+  { key:'easy',   name:'سهل',      desc:'سرعة هادية، نجوم أكتر، وعوائق أقل', spd:-30, obs:1.42, star:0.76, ramp:0.72 },
+  { key:'hard',   name:'صعب',      desc:'الوضع المتوازن',                    spd:0,   obs:1.0,  star:1.0,  ramp:1.0  },
+  { key:'expert', name:'قوي جدًا', desc:'سرعة عالية وعوائق كتير',             spd:52,  obs:0.66, star:1.18, ramp:1.45 }
+];
 
 var THEMES = [
   { name:'نهار', sky:['#3ea7e0','#7cc9ee','#d8f1ff'], sea:['#2f8fc4','#1c6fa6','#0f4a75'],
@@ -113,23 +142,35 @@ var THEMES = [
 ];
 
 var state = {
-  mode:'menu', score:0, best:0, maxCombo:0, bestCombo:0,
-  level:0, theme:0, t:0, speed:200, slowT:0, magnetT:0, shield:false,
-  invuln:0, combo:0, comboT:0, mult:1, levelMsg:0, levelName:'',
-  flash:0, shake:0, boltT:0, bolt:null, muted:false, runTime:0
+  mode:'menu', score:0, best:0, maxCombo:0, bestCombo:0, diff:1,
+  level:0, theme:0, themePrev:0, themeMix:1, t:0, speed:200, slowT:0, magnetT:0, shield:false,
+  invuln:0, combo:0, comboT:0, mult:1, levelMsg:0, levelName:'', levelAnim:0,
+  flash:0, shake:0, boltT:0, bolt:null, muted:false, runTime:0,
+  windPow:0, windDir:1, windT:7, windHold:0,
+  gustT:0, gustCd:13, gustWarn:0, bonusCd:18, dyingT:0
 };
 
 var bird = { x:0, y:0, vy:0, rot:0, wing:0, phase:0 };
 var holding = false;
-var stars = [], obs = [], pus = [], parts = [], feathers = [], rain = [], snow = [], clouds = [], sparks = [], texts = [];
+var stars = [], obs = [], pus = [], bonuses = [], bgBirds = [], parts = [], feathers = [], rain = [], snow = [], clouds = [], sparks = [], texts = [];
 var spawnStar = 0, spawnObs = 0, spawnPu = 0, spawnFeather = 0;
-var starSprite = null, skyGrad = null, seaGrad = null, gradKey = '';
+var starSprite = null, skyGrad = null, seaGrad = null, gradKey = '', gradCache = {};
 
-try {
-  state.best = parseInt(localStorage.getItem('pigeon-stars-best') || '0', 10) || 0;
-  state.bestCombo = parseInt(localStorage.getItem('pigeon-stars-combo') || '0', 10) || 0;
-  state.muted = localStorage.getItem('pigeon-stars-mute') === '1';
-} catch(e) {}
+function diffObj(){ return DIFFS[state.diff] || DIFFS[1]; }
+function bestKey(kind){ return 'pigeon-v3-' + kind + '-' + diffObj().key; }
+function loadBest(){
+  try {
+    state.best = parseInt(localStorage.getItem(bestKey('best')) || '0', 10) || 0;
+    state.bestCombo = parseInt(localStorage.getItem(bestKey('combo')) || '0', 10) || 0;
+  } catch(e) { state.best = 0; state.bestCombo = 0; }
+}
+function saveBest(){
+  try {
+    localStorage.setItem(bestKey('best'), String(state.best));
+    localStorage.setItem(bestKey('combo'), String(state.bestCombo));
+  } catch(e) {}
+}
+try { state.muted = localStorage.getItem('pigeon-stars-mute') === '1'; } catch(e) {}
 
 /* ---------- sound ---------- */
 var actx = null;
@@ -162,6 +203,12 @@ function sfx(kind, n){
   else if (kind === 'power') { tone('power', 620, 1180, 0.26, 0.05, 'square'); }
   else if (kind === 'shieldHit') { tone('sh', 320, 140, 0.30, 0.055, 'sine'); }
   else if (kind === 'hit') { tone('hit', 220, 55, 0.42, 0.075, 'sawtooth'); }
+  else if (kind === 'wind') { tone('wd', 420, 240, 0.55, 0.028, 'sine'); }
+  else if (kind === 'gust') { tone('gs', 190, 85, 0.55, 0.055, 'sawtooth'); }
+  else if (kind === 'bonus') {
+    tone('bo1', 720, 980, 0.14, 0.05, 'triangle');
+    setTimeout(function(){ tone('bo2', 1080, 1440, 0.20, 0.05, 'triangle'); }, 110);
+  }
   else if (kind === 'level') {
     tone('l1', 520, 520, 0.14, 0.045, 'sine');
     setTimeout(function(){ tone('l2', 700, 700, 0.14, 0.045, 'sine'); }, 110);
@@ -170,6 +217,7 @@ function sfx(kind, n){
 }
 
 /* ---------- layout ---------- */
+function baseBirdX(){ return Math.max(60, W * 0.24); }
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = window.innerWidth; H = window.innerHeight;
@@ -177,9 +225,10 @@ function resize(){
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   waterY = H * 0.80;
-  bird.x = Math.max(60, W * 0.24);
+  bird.x = baseBirdX();
+  gradCache = {};
   buildDecor();
-  if (state.mode === 'menu') bird.y = H * 0.45;
+  if (state.mode === 'menu' || state.mode === 'diff') bird.y = H * 0.45;
 }
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
@@ -224,21 +273,30 @@ function buildStarSprite(){
 
 /* ---------- flow ---------- */
 function reset(){
-  state.score = 0; state.level = 0; state.theme = 0; state.t = 0; state.runTime = 0;
+  state.score = 0; state.level = 0; state.theme = 0; state.themePrev = 0; state.themeMix = 1;
+  state.t = 0; state.runTime = 0;
   state.speed = 200; state.slowT = 0; state.magnetT = 0; state.shield = false;
   state.invuln = 0; state.combo = 0; state.comboT = 0; state.mult = 1;
-  state.levelMsg = 0; state.flash = 0; state.shake = 0; state.bolt = null; state.boltT = 0;
+  state.levelMsg = 0; state.levelAnim = 0; state.flash = 0; state.shake = 0;
+  state.bolt = null; state.boltT = 0; state.dyingT = 0;
+  state.windPow = 0; state.windDir = 1; state.windT = 7 + Math.random() * 5; state.windHold = 0;
+  state.gustT = 0; state.gustCd = 11 + Math.random() * 6; state.gustWarn = 0;
+  state.bonusCd = 16 + Math.random() * 8;
   state.maxCombo = 0;
-  bird.y = H * 0.45; bird.vy = 0; bird.rot = 0; bird.wing = 0;
-  stars = []; obs = []; pus = []; parts = []; feathers = []; rain = []; snow = []; texts = [];
+  bird.x = baseBirdX();
+  bird.y = H * 0.42; bird.vy = -300; bird.rot = 0; bird.wing = 0;
+  stars = []; obs = []; pus = []; bonuses = []; bgBirds = [];
+  parts = []; feathers = []; rain = []; snow = []; texts = [];
   spawnStar = 0.4; spawnObs = 4.5; spawnPu = 9; spawnFeather = 0;
   buildDecor();
 }
 
-function start(){
+function start(idx){
+  if (typeof idx === 'number' && DIFFS[idx]){ state.diff = idx; loadBest(); }
   reset();
   state.mode = 'playing';
   document.getElementById('menu').classList.add('hidden');
+  document.getElementById('diff').classList.add('hidden');
   document.getElementById('over').classList.add('hidden');
   document.getElementById('pause').classList.add('hidden');
   sfx('level');
@@ -266,24 +324,25 @@ function quitGame(){
 function showOver(){
   if (state.score > state.best){ state.best = state.score; }
   if (state.maxCombo > state.bestCombo){ state.bestCombo = state.maxCombo; }
-  try {
-    localStorage.setItem('pigeon-stars-best', String(state.best));
-    localStorage.setItem('pigeon-stars-combo', String(state.bestCombo));
-  } catch(e) {}
+  saveBest();
   document.getElementById('finalScore').textContent = state.score;
   document.getElementById('bestScore').textContent = state.best;
   document.getElementById('bestCombo').textContent = state.bestCombo;
+  document.getElementById('overDiff').textContent = diffObj().name;
   document.getElementById('overTitle').textContent = state.score >= state.best && state.score > 0 ? 'أحسن نتيجة ليك!' : 'خلصت اللعبة';
-  setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 480);
+  setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 380);
 }
 
 function gameOver(){
   if (state.mode !== 'playing') return;
-  state.mode = 'over';
+  state.mode = 'dying';
+  state.dyingT = 1.15;
   state.shake = 1;
+  state.slowT = 0; state.magnetT = 0; state.gustT = 0;
+  if (bird.vy < 120) bird.vy = 120;
   sfx('hit');
   splash(bird.x, Math.min(bird.y + 10, waterY));
-  showOver();
+  burst(bird.x, bird.y, '#ffd75e', 12);
 }
 
 function flap(){
@@ -293,8 +352,45 @@ function flap(){
   sfx('flap');
 }
 
-document.getElementById('playBtn').addEventListener('click', start);
-document.getElementById('againBtn').addEventListener('click', start);
+function syncBests(){
+  document.getElementById('menuDiff').textContent = diffObj().name;
+  document.getElementById('menuBest').textContent = state.best;
+  document.getElementById('menuCombo').textContent = state.bestCombo;
+  var ids = ['bestEasy', 'bestHard', 'bestExpert'];
+  for (var i = 0; i < DIFFS.length; i++){
+    var v = 0;
+    try { v = parseInt(localStorage.getItem('pigeon-v3-best-' + DIFFS[i].key) || '0', 10) || 0; } catch(e) {}
+    var el = document.getElementById(ids[i]);
+    if (el) el.textContent = v;
+  }
+}
+function openDiff(){
+  syncBests();
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('diff').classList.remove('hidden');
+  state.mode = 'diff';
+}
+function backToMenu(){
+  document.getElementById('diff').classList.add('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  syncBests();
+  state.mode = 'menu';
+}
+
+document.getElementById('playBtn').addEventListener('click', openDiff);
+document.getElementById('backBtn').addEventListener('click', backToMenu);
+document.getElementById('againBtn').addEventListener('click', function(){ start(); });
+document.getElementById('changeDiffBtn').addEventListener('click', function(){
+  document.getElementById('over').classList.add('hidden');
+  state.mode = 'menu';
+  openDiff();
+});
+var dbtns = document.querySelectorAll ? document.querySelectorAll('.dbtn') : [];
+for (var di = 0; di < dbtns.length; di++){
+  (function(btn){
+    btn.addEventListener('click', function(){ start(parseInt(btn.getAttribute('data-diff'), 10)); });
+  })(dbtns[di]);
+}
 document.getElementById('resumeBtn').addEventListener('click', resumeGame);
 document.getElementById('quitBtn').addEventListener('click', quitGame);
 document.getElementById('pauseBtn').addEventListener('click', function(){
@@ -315,9 +411,12 @@ window.addEventListener('keydown', function(e){
     e.preventDefault();
     if (e.repeat) return;
     if (state.mode === 'playing'){ holding = true; flap(); }
-    else if (state.mode === 'menu') start();
+    else if (state.mode === 'menu') openDiff();
     else if (state.mode === 'over' && !document.getElementById('over').classList.contains('hidden')) start();
     else if (state.mode === 'paused') resumeGame();
+  }
+  if (state.mode === 'diff' && (e.key === '1' || e.key === '2' || e.key === '3')){
+    start(parseInt(e.key, 10) - 1);
   }
   if (k === 'KeyP' || e.key === 'p' || e.key === 'P' || k === 'Escape'){
     if (state.mode === 'playing') pauseGame(); else if (state.mode === 'paused') resumeGame();
@@ -369,8 +468,28 @@ function spawnObstacle(){
   var th = themeObj();
   var type = th.obstacles[Math.random() < 0.5 ? 0 : 1];
   var rad = { gull:20, balloon:27, storm:29, rock:24, ice:26 }[type];
+  var moving = Math.random() < 0.42;
   obs.push({ x: W + 70, y: H * (0.18 + Math.random() * 0.5), r: rad, type: type,
-             rot: Math.random() * Math.PI * 2, bob: Math.random() * Math.PI * 2 });
+             rot: Math.random() * Math.PI * 2, bob: Math.random() * Math.PI * 2,
+             vy: moving ? (Math.random() < 0.5 ? -1 : 1) * (34 + Math.random() * 46) : 0,
+             in: 0 });
+}
+
+function spawnBonus(){
+  bonuses.push({ x: W + 90, y: H * (0.2 + Math.random() * 0.4), rot: 0,
+                 bob: Math.random() * 6, life: 15, val: 25 + Math.floor(Math.random() * 16), in: 0 });
+}
+
+function spawnBgFlock(){
+  var n = 3 + Math.floor(Math.random() * 3);
+  var y = H * (0.10 + Math.random() * 0.30);
+  var dir = Math.random() < 0.5 ? 1 : -1;
+  for (var i = 0; i < n; i++){
+    bgBirds.push({ x: (dir > 0 ? -60 : W + 60) - dir * i * 34,
+                   y: y + (i % 2 ? 13 : 0) + Math.random() * 8,
+                   sp: (65 + Math.random() * 45) * dir,
+                   ph: Math.random() * 6.28, s: 0.7 + Math.random() * 0.5 });
+  }
 }
 
 function spawnPowerup(){
@@ -411,14 +530,19 @@ function floatText(txt, x, y, strong){
 
 /* ---------- difficulty ---------- */
 function targetSpeed(){
+  var d = diffObj();
   var ramp = Math.min(1, state.runTime / 80);
-  var s = 195 + state.score * 2.1 + ramp * 75;
-  if (state.runTime < 10) s = Math.min(s, 235);
-  return Math.min(520, s);
+  var s = (195 + d.spd) + state.score * 2.1 * d.ramp + ramp * 75 * d.ramp;
+  if (state.runTime < 10) s = Math.min(s, 235 + d.spd);
+  return Math.min(560, s);
 }
 function obstacleInterval(){
-  var iv = 2.7 - Math.min(1.6, state.score * 0.026) - Math.min(0.35, state.runTime * 0.004);
-  return Math.max(0.85, iv) + Math.random() * 0.35;
+  var d = diffObj();
+  var iv = (2.7 - Math.min(1.6, state.score * 0.026) - Math.min(0.35, state.runTime * 0.004)) * d.obs;
+  return Math.max(0.8, iv) + Math.random() * 0.35;
+}
+function starInterval(){
+  return (1.55 - Math.min(0.45, state.score * 0.006)) * diffObj().star + Math.random() * 0.4;
 }
 function nextThreshold(lv){
   if (lv < 3) return [14, 30, 48][lv];
@@ -429,6 +553,7 @@ function nextThreshold(lv){
 /* ---------- update ---------- */
 function update(dt){
   state.t += dt;
+  if (state.themeMix < 1) state.themeMix = Math.min(1, state.themeMix + dt / 1.6);
 
   for (var i = 0; i < clouds.length; i++){
     var c = clouds[i];
@@ -436,15 +561,36 @@ function update(dt){
     if (c.x < -180 * c.s){ c.x = W + 160 * c.s; c.y = H * (0.05 + Math.random() * 0.44); }
   }
 
-  if (state.mode === 'menu'){
+  for (var bb = bgBirds.length - 1; bb >= 0; bb--){
+    var bg = bgBirds[bb];
+    bg.x += bg.sp * dt; bg.ph += dt * 7;
+    if (bg.x < -90 || bg.x > W + 90) bgBirds.splice(bb, 1);
+  }
+
+  if (state.mode === 'menu' || state.mode === 'diff'){
     bird.y = H * 0.45 + Math.sin(state.t * 1.7) * 12;
     bird.rot = Math.sin(state.t * 1.7) * 0.10;
     bird.phase += dt * 6;
     bird.wing = (Math.sin(bird.phase) + 1) / 2;
+    if (Math.random() < dt / 6) spawnBgFlock();
     updateParts(dt);
     return;
   }
   if (state.mode === 'paused') return;
+
+  if (state.mode === 'dying'){
+    var sdt = dt * 0.32;
+    bird.vy += 1500 * sdt;
+    bird.y += bird.vy * sdt;
+    if (bird.y > waterY - 12){ bird.y = waterY - 12; bird.vy = 0; }
+    bird.rot = Math.min(1.15, bird.rot + sdt * 2.6);
+    bird.wing = Math.max(0, bird.wing - sdt * 2);
+    updateParts(sdt);
+    if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 1.2);
+    state.dyingT -= dt;
+    if (state.dyingT <= 0){ state.mode = 'over'; showOver(); }
+    return;
+  }
 
   if (state.mode === 'over'){
     bird.vy += 1500 * dt;
@@ -456,13 +602,49 @@ function update(dt){
   }
 
   state.runTime += dt;
+
+  // side wind
+  if (state.windHold > 0){
+    state.windHold -= dt;
+    state.windPow = state.windDir * Math.min(1, state.windHold / 0.6);
+  } else {
+    state.windPow *= Math.max(0, 1 - dt * 2.6);
+    state.windT -= dt;
+    if (state.windT <= 0){
+      state.windDir = Math.random() < 0.5 ? -1 : 1;
+      state.windHold = 3 + Math.random() * 1.6;
+      state.windT = 7 + Math.random() * 6;
+      sfx('wind');
+      floatText(state.windDir > 0 ? 'رياح شمال ←' : 'رياح جنوب →', W / 2, H * 0.44, false);
+    }
+  }
+  bird.x = baseBirdX() + state.windPow * 26;
+
+  // storm gust
+  if (state.gustT > 0){
+    state.gustT -= dt;
+    if (state.gustT <= 0) state.gustCd = 13 + Math.random() * 9;
+  } else {
+    state.gustCd -= dt;
+    state.gustWarn = state.gustCd < 0.9 ? 1 : 0;
+    if (state.gustCd <= 0){
+      state.gustT = themeObj().weather ? 1.9 : 1.5;
+      state.gustWarn = 0;
+      state.shake = Math.max(state.shake, 0.45);
+      sfx('gust');
+      floatText('عاصفة!', W / 2, H * 0.38, true);
+    }
+  }
+
   var sp = targetSpeed();
   if (state.slowT > 0){ state.slowT = Math.max(0, state.slowT - dt); sp *= 0.62; }
+  sp *= 1 + state.windPow * 0.07;
   if (state.magnetT > 0) state.magnetT = Math.max(0, state.magnetT - dt);
   if (state.invuln > 0) state.invuln = Math.max(0, state.invuln - dt);
   state.speed = sp;
 
   bird.vy += 1720 * dt;
+  if (state.gustT > 0) bird.vy += 820 * dt;
   if (holding){
     bird.vy -= 2160 * dt;
     if (bird.vy < -430) bird.vy = -430;
@@ -484,7 +666,7 @@ function update(dt){
   spawnStar -= dt;
   if (spawnStar <= 0){
     spawnStarCluster();
-    spawnStar = 1.55 - Math.min(0.45, state.score * 0.006) + Math.random() * 0.4;
+    spawnStar = starInterval();
   }
   for (var s = stars.length - 1; s >= 0; s--){
     var st = stars[s];
@@ -516,6 +698,12 @@ function update(dt){
     ob.x -= sp * dt;
     ob.bob += dt * 2.2;
     ob.rot += dt * 0.7;
+    ob.in = Math.min(1, (ob.in || 0) + dt * 2.6);
+    if (ob.vy){
+      ob.y += ob.vy * dt;
+      if (ob.y < H * 0.12){ ob.y = H * 0.12; ob.vy = Math.abs(ob.vy); }
+      if (ob.y > waterY - 80){ ob.y = waterY - 80; ob.vy = -Math.abs(ob.vy); }
+    }
     if (ob.x < -90){ obs.splice(o, 1); continue; }
     var ox = ob.x - bird.x, oy = (ob.y + Math.sin(ob.bob) * 8) - bird.y;
     var rr = ob.r + 17;
@@ -535,7 +723,7 @@ function update(dt){
 
   // power-ups
   spawnPu -= dt;
-  if (spawnPu <= 0){ spawnPowerup(); spawnPu = 9 + Math.random() * 5; }
+  if (spawnPu <= 0){ spawnPowerup(); spawnPu = (9 + Math.random() * 5) * (state.diff === 0 ? 0.85 : 1); }
   for (var p = pus.length - 1; p >= 0; p--){
     var pu = pus[p];
     pu.x -= sp * dt; pu.rot += dt * 1.2; pu.bob += dt * 2;
@@ -545,6 +733,18 @@ function update(dt){
       pus.splice(p, 1);
       applyPowerup(pu.t);
     }
+  }
+
+  // rare bonus
+  state.bonusCd -= dt;
+  if (state.bonusCd <= 0){ spawnBonus(); state.bonusCd = 30 + Math.random() * 22; }
+  for (var bn = bonuses.length - 1; bn >= 0; bn--){
+    var bo = bonuses[bn];
+    bo.x -= sp * dt; bo.rot += dt * 1.4; bo.bob += dt * 2.6; bo.life -= dt;
+    bo.in = Math.min(1, (bo.in || 0) + dt * 2.4);
+    if (bo.x < -90 || bo.life <= 0){ bonuses.splice(bn, 1); continue; }
+    var bdx = bo.x - bird.x, bdy = (bo.y + Math.sin(bo.bob) * 10) - bird.y;
+    if (bdx * bdx + bdy * bdy < 46 * 46){ bonuses.splice(bn, 1); collectBonus(bo); }
   }
 
   // combo decay
@@ -613,19 +813,44 @@ function collectStar(x, y){
   state.combo++;
   state.comboT = 2.6;
   if (state.combo > state.maxCombo) state.maxCombo = state.combo;
-  state.mult = 1 + Math.min(4, Math.floor((state.combo - 1) / 4));
+  state.mult = 1 + Math.min(7, Math.floor((state.combo - 1) / 5));
   state.score += state.mult;
   burst(x, y, '#ffd75e', 10 + state.mult * 3);
   sfx('star', state.combo);
   if (state.mult > 1) floatText('+' + state.mult + ' ×' + state.mult, x, y - 14, true);
+  if (state.combo % 10 === 0){
+    state.score += 10;
+    floatText('سلسلة ×' + state.combo + '  +10', bird.x, bird.y - 62, true);
+    burst(bird.x, bird.y, '#ffe27a', 22);
+    state.flash = Math.max(state.flash, 0.35);
+  }
+  checkLevel();
+}
 
+function collectBonus(bo){
+  state.score += bo.val;
+  state.combo += 2;
+  state.comboT = 2.8;
+  if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+  state.mult = 1 + Math.min(7, Math.floor((state.combo - 1) / 5));
+  burst(bo.x, bo.y, '#ffe27a', 30);
+  floatText('بونص +' + bo.val, bo.x, bo.y - 18, true);
+  sfx('bonus');
+  checkLevel();
+}
+
+function checkLevel(){
   if (state.score >= nextThreshold(state.level)){
     state.level++;
+    state.themePrev = state.theme;
     state.theme = state.level % THEMES.length;
+    state.themeMix = 0;
     state.levelMsg = 2.6;
+    state.levelAnim = 0;
     state.levelName = themeObj().name;
-    state.flash = 0.9;
+    state.flash = Math.max(state.flash, 0.7);
     obs.length = 0;
+    bonuses.length = 0;
     spawnObs = 1.6;
     buildDecor();
     rain = []; snow = [];
@@ -668,24 +893,26 @@ function roundRect(x, y, w, h, r){
   ctx.closePath();
 }
 
-function drawSky(){
-  var th = themeObj();
-  var key = state.theme + ':' + Math.round(W) + 'x' + Math.round(H);
-  if (!skyGrad || gradKey !== key){
-    gradKey = key;
-    skyGrad = ctx.createLinearGradient(0, 0, 0, waterY);
-    skyGrad.addColorStop(0, th.sky[0]);
-    skyGrad.addColorStop(0.5, th.sky[1]);
-    skyGrad.addColorStop(1, th.sky[2]);
-    seaGrad = ctx.createLinearGradient(0, waterY, 0, H);
-    seaGrad.addColorStop(0, th.sea[0]);
-    seaGrad.addColorStop(0.5, th.sea[1]);
-    seaGrad.addColorStop(1, th.sea[2]);
+var gradCache = {};
+function gradsFor(idx){
+  var key = idx + ':' + Math.round(W) + 'x' + Math.round(H);
+  if (!gradCache[key]){
+    var th = THEMES[idx];
+    var sg = ctx.createLinearGradient(0, 0, 0, waterY);
+    sg.addColorStop(0, th.sky[0]); sg.addColorStop(0.5, th.sky[1]); sg.addColorStop(1, th.sky[2]);
+    var eg = ctx.createLinearGradient(0, waterY, 0, H);
+    eg.addColorStop(0, th.sea[0]); eg.addColorStop(0.5, th.sea[1]); eg.addColorStop(1, th.sea[2]);
+    gradCache[key] = { sky: sg, sea: eg };
   }
-  ctx.fillStyle = skyGrad;
+  return gradCache[key];
+}
+
+function paintSky(idx, alpha){
+  var th = THEMES[idx], g = gradsFor(idx);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = g.sky;
   ctx.fillRect(0, 0, W, waterY + 2);
 
-  // orb
   var ox = W * th.orbX, oy = H * th.orbY, orr = Math.min(W, H) * th.orbR;
   var glow = ctx.createRadialGradient(ox, oy, orr * 0.2, ox, oy, orr * 3.4);
   glow.addColorStop(0, 'rgba(' + th.orbGlow + ',.85)');
@@ -700,13 +927,13 @@ function drawSky(){
     ctx.beginPath(); ctx.arc(ox - orr * 0.42, oy - orr * 0.28, orr * 0.92, 0, 7); ctx.fill();
   }
 
-  // sky stars at night / dusk
-  if (state.theme === 2 || state.theme === 3){
-    for (var i = 0; i < 26; i++){
-      var px = ((i * 137.5) % W), py = (i * 53.7) % (waterY * 0.62);
-      var tw = 0.35 + 0.65 * Math.abs(Math.sin(state.t * 0.9 + i));
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.10 + tw * 0.35) + ')';
-      ctx.fillRect(px, py, 1.6, 1.6);
+  if (idx === 2 || idx === 3){
+    for (var i = 0; i < 34; i++){
+      var px = ((i * 137.5) % W), py = (i * 53.7) % (waterY * 0.66);
+      var tw = 0.35 + 0.65 * Math.abs(Math.sin(state.t * 0.9 + i * 1.7));
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.10 + tw * 0.42) + ')';
+      var sz = 1.2 + tw * 1.7;
+      ctx.fillRect(px, py, sz, sz);
     }
   }
 
@@ -715,7 +942,37 @@ function drawSky(){
     ctx.fillStyle = 'rgba(' + th.cloud + ',' + (cl.a * th.cloudA) + ')';
     drawCloud(cl.x, cl.y, cl.s);
   }
+  ctx.globalAlpha = 1;
+}
+
+function drawSky(){
+  if (state.themeMix < 1 && state.themePrev !== state.theme){
+    paintSky(state.themePrev, 1);
+    paintSky(state.theme, state.themeMix);
+  } else {
+    paintSky(state.theme, 1);
+  }
+  drawBgBirds();
   drawLighthouse();
+}
+
+function drawBgBirds(){
+  var col = (state.theme === 0 || state.theme === 3) ? 'rgba(28,58,96,.32)' : 'rgba(255,255,255,.44)';
+  for (var i = 0; i < bgBirds.length; i++){
+    var b = bgBirds[i];
+    var f = Math.sin(b.ph) * 6;
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.scale(b.s, b.s);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-12, -f * 0.5);
+    ctx.quadraticCurveTo(-5, -6 - f, 0, 0);
+    ctx.quadraticCurveTo(5, -6 - f, 12, -f * 0.5);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 function drawCloud(x, y, s){
@@ -793,13 +1050,15 @@ function drawBoat(){
   ctx.restore();
 }
 
-function drawSea(){
-  var th = themeObj();
-  ctx.fillStyle = seaGrad || '#1c6fa6';
+function paintSea(idx, alpha){
+  var th = THEMES[idx], g = gradsFor(idx);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = g.sea;
   ctx.fillRect(0, waterY, W, H - waterY);
   var layers = [
     { amp: 7, len: 150, off: 0, sp: 60, a: 0.20 },
-    { amp: 5, len: 110, off: 40, sp: 95, a: 0.14 }
+    { amp: 5, len: 110, off: 40, sp: 95, a: 0.14 },
+    { amp: 3.5, len: 84, off: 66, sp: 140, a: 0.10 }
   ];
   for (var l = 0; l < layers.length; l++){
     var L = layers[l];
@@ -815,11 +1074,11 @@ function drawSea(){
     ctx.fill();
   }
   for (var i = 0; i < sparks.length; i++){
-    var sp = sparks[i];
-    var yy = sp.y + Math.sin(state.t * 1.5 + sp.s * 6) * 3;
-    var a = 0.10 + 0.22 * Math.abs(Math.sin(state.t * 1.7 + sp.s * 9));
+    var sk = sparks[i];
+    var yy = sk.y + Math.sin(state.t * 1.5 + sk.s * 6) * 3;
+    var a = 0.10 + 0.22 * Math.abs(Math.sin(state.t * 1.7 + sk.s * 9));
     ctx.fillStyle = 'rgba(' + th.wave + ',' + a + ')';
-    ctx.fillRect(sp.x, yy, 12 + sp.s * 16, 1.6);
+    ctx.fillRect(sk.x, yy, 12 + sk.s * 16, 1.6);
   }
   ctx.strokeStyle = 'rgba(' + th.wave + ',.65)';
   ctx.lineWidth = 2.4;
@@ -829,20 +1088,56 @@ function drawSea(){
     if (x2 === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
   }
   ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawSea(){
+  if (state.themeMix < 1 && state.themePrev !== state.theme){
+    paintSea(state.themePrev, 1);
+    paintSea(state.theme, state.themeMix);
+  } else {
+    paintSea(state.theme, 1);
+  }
 }
 
 function drawStar(x, y, r, rot){
   if (!starSprite) buildStarSprite();
-  var s = r * (48 / 13);
+  var pulse = 1 + 0.08 * Math.sin(state.t * 4.2 + x * 0.05);
+  var s = r * (48 / 13) * pulse;
   ctx.save();
   ctx.translate(x, y); ctx.rotate(rot);
   ctx.drawImage(starSprite, -s, -s, s * 2, s * 2);
   ctx.restore();
 }
 
+function drawBonus(b){
+  var y = b.y + Math.sin(b.bob) * 10;
+  var pop = 0.6 + 0.4 * Math.min(1, b.in || 1);
+  ctx.save();
+  ctx.translate(b.x, y);
+  var g = ctx.createRadialGradient(0, 0, 4, 0, 0, 52);
+  g.addColorStop(0, 'rgba(255,226,122,.65)');
+  g.addColorStop(1, 'rgba(255,226,122,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, 52, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,236,160,.85)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(0, 0, 30 + Math.sin(state.t * 5) * 3, b.rot, b.rot + 4.6); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.45)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(0, 0, 36, -b.rot * 0.7, -b.rot * 0.7 + 3.4); ctx.stroke();
+  drawStar(0, 0, 17 * pop, b.rot * 0.6);
+  ctx.restore();
+}
+
+function edgeAlpha(x){
+  return Math.max(0, Math.min(1, (W + 30 - x) / 70));
+}
+
 function drawObstacle(ob){
   var x = ob.x, y = ob.y + Math.sin(ob.bob) * 8;
   ctx.save();
+  ctx.globalAlpha = edgeAlpha(x);
   ctx.translate(x, y);
   if (ob.type === 'gull'){
     ctx.fillStyle = state.theme === 2 ? '#c8d4e6' : '#eef2f8';
@@ -913,6 +1208,7 @@ function drawPowerup(pu){
   var cols = { shield: ['#8fd4ff', '#2b6f9e'], magnet: ['#ffb27a', '#a34d16'], slow: ['#c2b0ff', '#4a2f9e'] };
   var c = cols[pu.t];
   ctx.save();
+  ctx.globalAlpha = edgeAlpha(pu.x);
   ctx.translate(pu.x, y);
   var g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
   g.addColorStop(0, 'rgba(255,255,255,.55)');
@@ -1050,17 +1346,58 @@ function chip(x, y, w, h, r, alpha){
   ctx.fill();
 }
 
+function drawWind(){
+  var wp = state.windPow;
+  if (Math.abs(wp) > 0.12){
+    var dir = wp > 0 ? -1 : 1;
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.09 + Math.abs(wp) * 0.16).toFixed(3) + ')';
+    ctx.lineWidth = 2;
+    for (var i = 0; i < 14; i++){
+      var y = ((i * 71 + state.t * 70) % (waterY - 60)) + 30;
+      var x = ((i * 137 + state.t * 480 * Math.abs(wp)) % (W + 200)) - 100;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 58 * dir, y - 7);
+      ctx.stroke();
+    }
+  }
+  if (state.gustT > 0){
+    ctx.fillStyle = 'rgba(8,14,30,' + Math.min(0.26, state.gustT * 0.16).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.13)';
+    ctx.lineWidth = 2;
+    for (var j = 0; j < 16; j++){
+      var gx = ((j * 97 + state.t * 240) % (W + 140)) - 70;
+      var gy = ((j * 61 + state.t * 760) % (H + 90)) - 45;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 24, gy + 62); ctx.stroke();
+    }
+  }
+}
+
 function drawHUD(){
   var pad = 14;
   ctx.save();
   ctx.textBaseline = 'middle';
+
+  // progress to next level
+  var th2 = nextThreshold(state.level);
+  var prev = state.level === 0 ? 0 : nextThreshold(state.level - 1);
+  var prog = Math.max(0, Math.min(1, (state.score - prev) / Math.max(1, th2 - prev)));
+  ctx.fillStyle = 'rgba(6,14,32,.42)';
+  ctx.fillRect(0, 0, W, 5);
+  var pg = ctx.createLinearGradient(0, 0, W, 0);
+  pg.addColorStop(0, '#ffd75e'); pg.addColorStop(1, '#ff9f1c');
+  ctx.fillStyle = pg;
+  ctx.fillRect(0, 0, W * prog, 5);
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillRect(Math.max(0, W * prog - 2), 0, 2, 5);
 
   // score (top right)
   ctx.font = '800 20px Tahoma, "Segoe UI", sans-serif';
   var txt = String(state.score);
   var tw = ctx.measureText(txt).width;
   var chipW = tw + 62, chipH = 40;
-  var cx = W - pad - chipW, cy = pad;
+  var cx = W - pad - chipW, cy = pad + 4;
   chip(cx, cy, chipW, chipH, 20);
   drawStar(cx + chipW - 24, cy + chipH / 2, 11, state.t * 1.2);
   ctx.fillStyle = '#fff';
@@ -1070,66 +1407,105 @@ function drawHUD(){
   ctx.font = '600 12px Tahoma, "Segoe UI", sans-serif';
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(255,255,255,.78)';
-  ctx.fillText('أفضل: ' + state.best, W - pad, pad + chipH + 16);
+  ctx.fillText('أفضل: ' + state.best, W - pad, cy + chipH + 16);
 
-  // level chip (top left)
+  // theme + difficulty
   var th = themeObj();
-  ctx.font = '700 14px Tahoma, "Segoe UI", sans-serif';
-  var label = th.name;
-  var lw = ctx.measureText(label).width + 30;
-  chip(pad, pad, lw, 34, 17);
+  ctx.font = '700 13.5px Tahoma, "Segoe UI", sans-serif';
+  var label = th.name + ' · ' + diffObj().name;
+  var lw = ctx.measureText(label).width + 28;
+  chip(pad, cy, lw, 34, 17);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffe9a8';
-  ctx.fillText(label, pad + lw / 2, pad + 18);
+  ctx.fillText(label, pad + lw / 2, cy + 17);
 
-  // powerup chips under level
-  var py = pad + 42;
+  // power-up chips
+  var py = cy + 44;
+  ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
   if (state.shield){
-    ctx.textAlign = 'center';
-    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
     chip(pad, py, 66, 26, 13);
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#9fe0ff';
     ctx.fillText('درع', pad + 33, py + 14);
     py += 32;
   }
   if (state.magnetT > 0){
-    ctx.textAlign = 'center';
-    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
     chip(pad, py, 92, 26, 13);
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#ffc79a';
     ctx.fillText('مغناطيس ' + Math.ceil(state.magnetT) + 'ث', pad + 46, py + 14);
     py += 32;
   }
   if (state.slowT > 0){
-    ctx.textAlign = 'center';
-    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
     chip(pad, py, 86, 26, 13);
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#cdbcff';
     ctx.fillText('تباطؤ ' + Math.ceil(state.slowT) + 'ث', pad + 43, py + 14);
+    py += 32;
   }
+  if (Math.abs(state.windPow) > 0.15){
+    var wtxt = state.windPow > 0 ? 'رياح ←' : 'رياح →';
+    var ww = ctx.measureText(wtxt).width + 24;
+    chip(pad, py, ww, 26, 13);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#cfe6ff';
+    ctx.fillText(wtxt, pad + ww / 2, py + 14);
+    py += 32;
+  }
+  if (state.gustWarn > 0 && state.mode === 'playing'){
+    var gtxt = 'عاصفة جاية!';
+    ctx.font = '800 12px Tahoma, "Segoe UI", sans-serif';
+    var gw = ctx.measureText(gtxt).width + 24;
+    ctx.globalAlpha = Math.floor(state.t * 8) % 2 === 0 ? 0.95 : 0.45;
+    chip(pad, py, gw, 26, 13);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd0a8';
+    ctx.fillText(gtxt, pad + gw / 2, py + 14);
+    ctx.globalAlpha = 1;
+    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
+  }
+
+  // speed gauge (bottom right)
+  var spd = Math.round(state.speed);
+  ctx.font = '800 12.5px Tahoma, "Segoe UI", sans-serif';
+  var stxt = 'السرعة ' + spd;
+  var sw = ctx.measureText(stxt).width + 28;
+  var sy = H - 64;
+  chip(W - pad - sw, sy, sw, 32, 16);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  ctx.fillText(stxt, W - pad - sw / 2, sy + 12);
+  var swf = Math.max(0.03, Math.min(1, state.speed / 560));
+  ctx.fillStyle = 'rgba(255,255,255,.16)';
+  roundRect(W - pad - sw + 11, sy + 22, sw - 22, 4, 2); ctx.fill();
+  ctx.fillStyle = swf > 0.72 ? '#ff9b6b' : '#8fd4ff';
+  roundRect(W - pad - sw + 11, sy + 22, (sw - 22) * swf, 4, 2); ctx.fill();
 
   // combo
   if (state.combo >= 2 && state.comboT > 0){
     var k = 1 + Math.min(0.35, Math.max(0, state.comboT - 2.2) * 0.9);
     ctx.save();
-    ctx.translate(W / 2, pad + 26);
+    ctx.translate(W / 2, pad + 32);
     ctx.scale(k, k);
     ctx.textAlign = 'center';
-    ctx.font = '800 18px Tahoma, "Segoe UI", sans-serif';
+    ctx.font = '800 17px Tahoma, "Segoe UI", sans-serif';
     ctx.fillStyle = state.mult > 1 ? '#ffe27a' : 'rgba(255,255,255,.9)';
     ctx.fillText('كومبو ' + state.combo + (state.mult > 1 ? '  ×' + state.mult : ''), 0, 0);
     ctx.restore();
   }
 
-  // level message
+  // level banner (slides in and out)
   if (state.levelMsg > 0){
-    var a = Math.min(1, state.levelMsg / 0.7);
-    ctx.globalAlpha = a;
+    var tIn = Math.min(1, (2.6 - state.levelMsg) / 0.35);
+    var tOut = Math.min(1, state.levelMsg / 0.55);
+    var a2 = Math.min(tIn, tOut);
+    var off = (1 - tIn) * -30;
+    ctx.globalAlpha = a2;
     ctx.textAlign = 'center';
     ctx.font = '800 21px Tahoma, "Segoe UI", sans-serif';
-    chip(W / 2 - 132, H * 0.30 - 26, 264, 52, 16, 0.55);
+    chip(W / 2 - 138, H * 0.30 - 26 + off, 276, 52, 16, 0.55);
     ctx.fillStyle = '#eaf3ff';
-    ctx.fillText(state.levelName, W / 2, H * 0.30 + 1);
+    ctx.fillText(state.levelName, W / 2, H * 0.30 + 1 + off);
     ctx.globalAlpha = 1;
   }
   ctx.restore();
@@ -1145,8 +1521,13 @@ function draw(){
   drawSea();
   drawBoat();
 
-  for (var i = 0; i < stars.length; i++) drawStar(stars[i].x, stars[i].y, stars[i].r, stars[i].rot);
+  for (var i = 0; i < stars.length; i++){
+    ctx.globalAlpha = edgeAlpha(stars[i].x);
+    drawStar(stars[i].x, stars[i].y, stars[i].r, stars[i].rot);
+  }
+  ctx.globalAlpha = 1;
   for (var p = 0; p < pus.length; p++) drawPowerup(pus[p]);
+  for (var bn = 0; bn < bonuses.length; bn++) drawBonus(bonuses[bn]);
   for (var o = 0; o < obs.length; o++) drawObstacle(obs[o]);
 
   drawBird();
@@ -1171,6 +1552,7 @@ function draw(){
   ctx.globalAlpha = 1;
 
   drawWeather();
+  drawWind();
 
   if (state.theme === 2 && state.flash > 0){
     ctx.fillStyle = 'rgba(226,240,255,' + (state.flash * 0.30) + ')';
@@ -1190,6 +1572,15 @@ function draw(){
     ctx.restore();
   }
   ctx.globalAlpha = 1;
+
+  if (state.mode === 'dying'){
+    var dk = 1 - Math.max(0, state.dyingT) / 1.15;
+    var vg = ctx.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.18, W / 2, H * 0.45, Math.max(W, H) * 0.78);
+    vg.addColorStop(0, 'rgba(10,16,32,0)');
+    vg.addColorStop(1, 'rgba(6,10,24,' + (0.16 + dk * 0.52).toFixed(3) + ')');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
 
   drawHUD();
   ctx.restore();
@@ -1218,15 +1609,20 @@ window.__dbg = function(){
     waterY: waterY,
     stars: stars.map(function(s){ return { x: s.x, y: s.y }; }),
     obs: obs.map(function(o){ return { x: o.x, y: o.y, r: o.r }; }),
-    pus: pus.map(function(p){ return { x: p.x, y: p.y, t: p.t }; })
+    pus: pus.map(function(p){ return { x: p.x, y: p.y, t: p.t }; }),
+    bonus: bonuses.map(function(b){ return { x: b.x, y: b.y }; }),
+    diff: diffObj().key, diffName: diffObj().name,
+    wind: +state.windPow.toFixed(2), gust: +state.gustT.toFixed(2),
+    dying: +state.dyingT.toFixed(2), themeMix: +state.themeMix.toFixed(2),
+    bg: bgBirds.length
   };
 };
 
 resize();
 buildStarSprite();
 syncMute();
-document.getElementById('menuBest').textContent = state.best;
-document.getElementById('menuCombo').textContent = state.bestCombo;
+loadBest();
+syncBests();
 requestAnimationFrame(frame);
 })();
 </script>
