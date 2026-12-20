@@ -1,5 +1,6 @@
 /* ===== مطبوخ بحب — v2 (warm kitchen identity) ===== */
 :root{
+  color-scheme:light only;
   --paper:#FBF4E7; --paper2:#F4E8D3; --paper3:#EEDFC5;
   --ink:#2A1C15; --ink2:#6D5849; --ink3:#93796A;
   --terra:#B4492A; --terra2:#8E3618; --terra3:#D9704C;
@@ -722,3 +723,14 @@ main,.foot{position:relative;z-index:1}
   .hero__cta .btn{padding:12px 18px !important;font-size:14.5px !important}
   .scene{width:min(212px,56%) !important;margin-top:2px !important}
 }
+
+@media (prefers-color-scheme: dark){
+  html,body{background:#FBF4E7 !important;color:#2A1C15 !important}
+  .booksec{background:#FBF4E7 !important}
+  .feat{background:#F5E8D5 !important}
+  .why{background:#F4E6D1 !important}
+  .rev{background:#F5E8D5 !important}
+  .contact{background:linear-gradient(180deg,#F8E7DC,#F2DACB) !important}
+  .foot{background:#F1E3CF !important}
+}
+.toast{background:#7E2C17 !important;color:#FFF6EA !important}
