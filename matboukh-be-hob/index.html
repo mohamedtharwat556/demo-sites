@@ -64,7 +64,8 @@
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="hero__glow" aria-hidden="true"></div>
-    <div class="wrap hero__text2">
+    <div class="wrap hero__grid3">
+    <div class="hero__text3">
       <span class="tag tag--l anim" data-d="0"><i></i> مطبخ بيتي · جاهز للتسوية</span>
       <p class="hero__hi anim" data-d="1">أهلاً بيكم في</p>
       <h1 class="anim" data-d="2">مطبوخ <em>بحب</em></h1>
@@ -79,6 +80,56 @@
         <li><b>نضافة وجودة</b><span>تحضير بعناية في كل طلب</span></li>
       </ul>
     </div>
+<div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 420 420" role="presentation">
+        <defs>
+          <radialGradient id="sglow"><stop offset="0" stop-color="#F7DDB0" stop-opacity=".9"/><stop offset="1" stop-color="#F7DDB0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="span" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#503A2D"/><stop offset="1" stop-color="#2C1E18"/></linearGradient>
+          <linearGradient id="sflame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D9562C"/><stop offset=".55" stop-color="#E9A13B"/><stop offset="1" stop-color="#F7DDB0"/></linearGradient>
+          <linearGradient id="sblade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1ECE3"/><stop offset="1" stop-color="#BFB7AC"/></linearGradient>
+        </defs>
+        <circle cx="212" cy="205" r="196" fill="url(#sglow)"/>
+        <rect x="18" y="332" width="384" height="15" rx="7.5" fill="#E7D2B2"/>
+        <g class="flames">
+          <path class="fl fl1" d="M150 330c0-14 11-19 11-32 8 11 15 14 15 27 0 11-7 18-15 18s-11-5-11-13Z" fill="url(#sflame)"/>
+          <path class="fl fl2" d="M178 330c0-18 13-24 13-40 10 14 18 18 18 34 0 13-9 22-18 22s-13-6-13-16Z" fill="url(#sflame)"/>
+          <path class="fl fl3" d="M212 330c0-16 12-21 12-35 9 12 16 15 16 29 0 12-8 20-16 20s-12-6-12-14Z" fill="url(#sflame)"/>
+          <path class="fl fl4" d="M240 330c0-12 10-16 10-27 7 9 13 12 13 23 0 9-6 15-13 15s-10-4-10-11Z" fill="url(#sflame)"/>
+        </g>
+        <g class="pan">
+          <rect x="300" y="252" width="96" height="12" rx="6" fill="#3D2B22" transform="rotate(-10 300 252)"/>
+          <ellipse cx="205" cy="268" rx="122" ry="36" fill="url(#span)"/>
+          <ellipse cx="205" cy="261" rx="106" ry="27" fill="#241812"/>
+          <ellipse class="oil" cx="205" cy="259" rx="88" ry="19" fill="#7A4E28" opacity=".55"/>
+        </g>
+        <g class="spices">
+          <circle class="sp" style="animation-delay:0s" cx="168" cy="150" r="3.4" fill="#C0452B"/>
+          <circle class="sp" style="animation-delay:-.5s" cx="192" cy="140" r="2.6" fill="#8A5A2B"/>
+          <circle class="sp" style="animation-delay:-1s" cx="214" cy="152" r="3" fill="#E9D9B8"/>
+          <circle class="sp" style="animation-delay:-1.5s" cx="238" cy="144" r="2.4" fill="#5E7B45"/>
+          <circle class="sp" style="animation-delay:-2s" cx="182" cy="160" r="2.2" fill="#E9A13B"/>
+          <circle class="sp" style="animation-delay:-2.4s" cx="228" cy="158" r="3.2" fill="#C0452B"/>
+          <circle class="sp spx" style="animation-delay:-.8s" cx="204" cy="132" r="2.2" fill="#8A5A2B"/>
+          <circle class="sp spx" style="animation-delay:-1.9s" cx="250" cy="136" r="2" fill="#E9D9B8"/>
+          <circle class="sp spx" style="animation-delay:-3s" cx="160" cy="138" r="2" fill="#5E7B45"/>
+        </g>
+        <g class="steam">
+          <path class="st" style="animation-delay:0s" d="M176 244c-12-20 10-28-2-48" stroke="#FFFDF7" stroke-opacity=".75" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path class="st" style="animation-delay:-1.4s" d="M206 240c-13-22 11-30-2-52" stroke="#FFFDF7" stroke-opacity=".7" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path class="st" style="animation-delay:-2.6s" d="M236 244c-11-19 9-27-2-46" stroke="#FFFDF7" stroke-opacity=".65" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="board">
+          <rect x="18" y="292" width="118" height="42" rx="11" fill="#D9B98C"/>
+          <rect x="30" y="303" width="46" height="9" rx="4.5" fill="#C0452B"/>
+          <rect x="82" y="303" width="42" height="9" rx="4.5" fill="#C0452B" class="half"/>
+        </g>
+        <g class="knife">
+          <path d="M34 262l74-28 7 15-74 28z" fill="url(#sblade)"/>
+          <rect x="104" y="232" width="38" height="13" rx="6.5" fill="#7A3B25" transform="rotate(-20 104 232)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
   </section>
 
   <div class="strip" aria-hidden="true">
@@ -393,6 +444,9 @@
   var prog=document.getElementById('prog');
   function up(){var h=document.documentElement,b=document.body,y=window.scrollY||h.scrollTop||0,tot=(h.scrollHeight||b.scrollHeight)-window.innerHeight;prog.style.transform='scaleX('+(tot>0?Math.min(1,y/tot):0)+')';}
   window.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
+
+  try{var hc=navigator.hardwareConcurrency||8;var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(hc<=4||rm){document.documentElement.classList.add('lite');}}catch(e){}
 
   var prices=[].slice.call(document.querySelectorAll('.item__p[data-v]'));
   function run(el){
