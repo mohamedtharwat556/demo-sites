@@ -58,7 +58,7 @@
 <div id="diff" class="ov hidden">
   <div class="card">
     <h1>اختار الصعوبة</h1>
-    <p>كل صعوبة ليها سرعتها وعوائقها، والنتيجة بتتسجل لوحدها.</p>
+    <p>كل صعوبة ليها سرعتها وعوائقها، والنتيجة بتتسجل لوحدها.<br>اللعبة مالهاش نهاية: كل ما تجمع نجوم أكتر، المستوى والسرعة بيزيدوا للأبد.</p>
     <div class="dlist">
       <button class="dbtn" data-diff="0"><span class="t">سهل</span><span class="d">سرعة هادية، نجوم أكتر، وعوائق أقل</span><span class="b">أفضل: <b id="bestEasy">0</b></span></button>
       <button class="dbtn" data-diff="1"><span class="t">صعب</span><span class="d">الوضع المتوازن</span><span class="b">أفضل: <b id="bestHard">0</b></span></button>
@@ -155,6 +155,27 @@ var THEMES = [
     bird:['#e6f0fb','#b9cde0','#93aec6'],
     obstacles:['ice','storm'], weather:'snow', wave:'235,248,255' }
 ];
+
+var PG = (function(){
+  function get(){ try { return JSON.parse(localStorage.getItem('pg.v2') || '{}'); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem('pg.v2', JSON.stringify(o)); } catch(e){} }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function isYest(p, t){ if (!p) return false; var a = p.split('-'), b = t.split('-');
+    var d1 = new Date(+a[0], +a[1] - 1, +a[2]), d2 = new Date(+b[0], +b[1] - 1, +b[2]);
+    return Math.round((d2 - d1) / 86400000) === 1; }
+  function fresh(s){ var t = today();
+    if (s.day !== t){ if (s.day) s.streak = isYest(s.day, t) ? (s.streak || 1) + 1 : 1; else s.streak = 1;
+      s.day = t; s.today = { plays: 0, score: 0, bests: 0, games: {} }; }
+    if (!s.today) s.today = { plays: 0, score: 0, bests: 0, games: {} };
+    return s; }
+  return {
+    play: function(id){ var s = fresh(get()); s.plays = (s.plays || 0) + 1; s.games = s.games || {};
+      s.games[id] = (s.games[id] || 0) + 1; s.today.plays++; s.today.games[id] = 1; save(s); },
+    score: function(id, v){ var s = fresh(get()); s.best = s.best || {}; var prev = s.best[id] || 0;
+      var val = Math.max(0, v || 0); s.total = (s.total || 0) + val; s.today.score += val;
+      if (val > prev){ s.best[id] = val; s.today.bests++; save(s); return true; } save(s); return false; }
+  };
+})();
 
 var state = {
   mode:'menu', score:0, best:0, maxCombo:0, bestCombo:0, diff:1,
@@ -351,6 +372,7 @@ function quitGame(){
 }
 
 function showOver(){
+  PG.score('pigeon', state.score);
   if (state.score > state.best){ state.best = state.score; }
   if (state.maxCombo > state.bestCombo){ state.bestCombo = state.maxCombo; }
   saveBest();
@@ -404,6 +426,7 @@ function resumeSameLevel(){
   state.dyingT = 0; state.windPow = 0;
   spawnObs = 2.6; spawnStar = 0.8;
   state.mode = 'playing';
+  PG.play('pigeon');
   last = 0;
 }
 
@@ -517,7 +540,7 @@ function spawnStarCluster(){
     stars.push({
       x: W + 80 + i * step,
       y: Math.max(H * 0.12, Math.min(waterY - 60, baseY + Math.sin(i * 0.9) * amp)),
-      r: 13, rot: Math.random() * Math.PI
+      r: 13, rot: Math.random() * Math.PI, d: 0
     });
   }
 }
@@ -746,6 +769,7 @@ function update(dt){
     }
     st.x -= sp * dt;
     st.rot += dt * 1.6;
+    st.d = Math.min(1, (st.d || 0) + dt * 2.4);
     if (st.x < -60){ stars.splice(s, 1); continue; }
     var dx = st.x - bird.x, dy = st.y - bird.y;
     if (dx * dx + dy * dy < (st.r + 20) * (st.r + 20)){
@@ -1713,8 +1737,9 @@ function draw(){
   drawBoat();
 
   for (var i = 0; i < stars.length; i++){
-    ctx.globalAlpha = edgeAlpha(stars[i].x);
-    drawStar(stars[i].x, stars[i].y, stars[i].r, stars[i].rot);
+    var sd = stars[i].d === undefined ? 1 : stars[i].d;
+    ctx.globalAlpha = edgeAlpha(stars[i].x) * (0.45 + 0.55 * sd);
+    drawStar(stars[i].x, stars[i].y, stars[i].r * (0.5 + 0.5 * sd), stars[i].rot);
   }
   ctx.globalAlpha = 1;
   for (var p = 0; p < pus.length; p++) drawPowerup(pus[p]);
