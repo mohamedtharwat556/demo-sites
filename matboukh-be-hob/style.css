@@ -460,7 +460,7 @@ main,.foot{position:relative;z-index:1}
 
 @media (max-width:900px){ .feat__grid{grid-template-columns:1fr 1fr} }
 @media (max-width:720px){
-  .hero__in{padding-block:clamp(96px,16vh,140px) 70px}
+  .hero__in{padding-block:clamp(96px,16vh,140px) 130px}
   .hero h1{font-size:clamp(54px,15vw,86px) !important;letter-spacing:-2px}
   .hero__facts--l{display:none}
   .hero__scroll{display:none}
