@@ -71,13 +71,26 @@
   <div class="card">
     <h1>رحلة النجوم</h1>
     <p>طير بالحمامة فوق البحر، اجمع النجوم الذهبية، وخد بالك من العوائق والميّة.</p>
-    <p class="hint">مسافة أو سهم لفوق للطيران · على الموبايل دوس بإيدك باستمرار<br>أربع أجواء: نهار، غروب، ليل مطير، وعاصفة تلج · رياح وعواصف وبونص</p>
+    <p class="hint">مسافة أو سهم لفوق للطيران · على الموبايل دوس بإيدك باستمرار<br>أربع أجواء · رياح وعواصف · بونص · ومطارد وراك<br>عندك 3 محاولات في كل لعبة</p>
     <div class="rows">
       <span class="pill" id="menuDiff">صعب</span>
       <span class="pill">أفضل نتيجة: <b id="menuBest">0</b></span>
       <span class="pill blue">أعلى كومبو: <b id="menuCombo">0</b></span>
     </div>
     <button id="playBtn">ابدأ اللعب</button>
+  </div>
+</div>
+
+<div id="retry" class="ov hidden">
+  <div class="card">
+    <h1>محاولة <span id="retryNum">2</span> من <span id="retryMax">3</span></h1>
+    <p id="retryWhy">خبطت في عائق.</p>
+    <div class="rows">
+      <span class="pill" id="retryLevel">المستوى: 1</span>
+      <span class="pill blue" id="retryScore">النجوم: 0</span>
+    </div>
+    <button id="retryBtn">كمّل من نفس المستوى</button>
+    <button id="restartBtn" class="ghost">من الأول</button>
   </div>
 </div>
 
@@ -147,7 +160,8 @@ var state = {
   invuln:0, combo:0, comboT:0, mult:1, levelMsg:0, levelName:'', levelAnim:0,
   flash:0, shake:0, boltT:0, bolt:null, muted:false, runTime:0,
   windPow:0, windDir:1, windT:7, windHold:0,
-  gustT:0, gustCd:13, gustWarn:0, bonusCd:18, dyingT:0
+  gustT:0, gustCd:13, gustWarn:0, bonusCd:18, dyingT:0,
+  chase:1, boostT:0, healCd:26, attempt:1, attemptsMax:3, deathWhy:''
 };
 
 var bird = { x:0, y:0, vy:0, rot:0, wing:0, phase:0 };
@@ -282,6 +296,8 @@ function reset(){
   state.windPow = 0; state.windDir = 1; state.windT = 7 + Math.random() * 5; state.windHold = 0;
   state.gustT = 0; state.gustCd = 11 + Math.random() * 6; state.gustWarn = 0;
   state.bonusCd = 16 + Math.random() * 8;
+  state.chase = 1; state.boostT = 0; state.healCd = 26 + Math.random() * 14;
+  state.attempt = 1; state.attemptsMax = 3; state.deathWhy = '';
   state.maxCombo = 0;
   bird.x = baseBirdX();
   bird.y = H * 0.42; bird.vy = -300; bird.rot = 0; bird.wing = 0;
@@ -299,6 +315,7 @@ function start(idx){
   document.getElementById('diff').classList.add('hidden');
   document.getElementById('over').classList.add('hidden');
   document.getElementById('pause').classList.add('hidden');
+  document.getElementById('retry').classList.add('hidden');
   sfx('level');
 }
 
@@ -333,8 +350,9 @@ function showOver(){
   setTimeout(function(){ document.getElementById('over').classList.remove('hidden'); }, 380);
 }
 
-function gameOver(){
+function gameOver(why){
   if (state.mode !== 'playing') return;
+  state.deathWhy = why || 'hit';
   state.mode = 'dying';
   state.dyingT = 1.15;
   state.shake = 1;
@@ -350,6 +368,29 @@ function flap(){
   bird.vy = -545;
   bird.wing = 1;
   sfx('flap');
+}
+
+function showRetry(){
+  state.mode = 'retry';
+  document.getElementById('retryNum').textContent = state.attempt;
+  document.getElementById('retryMax').textContent = state.attemptsMax;
+  document.getElementById('retryWhy').textContent = state.deathWhy === 'chaser' ? 'المطارد وصلك.' : 'خبطت في عائق.';
+  document.getElementById('retryLevel').textContent = 'المستوى: ' + (state.level + 1);
+  document.getElementById('retryScore').textContent = 'النجوم: ' + state.score;
+  document.getElementById('retry').classList.remove('hidden');
+}
+
+function resumeSameLevel(){
+  document.getElementById('retry').classList.add('hidden');
+  stars = []; obs = []; pus = []; bonuses = [];
+  bird.y = H * 0.45; bird.vy = -260; bird.rot = 0; bird.wing = 0;
+  state.combo = 0; state.mult = 1; state.comboT = 0;
+  state.invuln = 2.0; state.chase = 0.85; state.shake = 0;
+  state.gustT = 0; state.slowT = 0; state.magnetT = 0; state.boostT = 0;
+  state.dyingT = 0; state.windPow = 0;
+  spawnObs = 2.6; spawnStar = 0.8;
+  state.mode = 'playing';
+  last = 0;
 }
 
 function syncBests(){
@@ -391,6 +432,8 @@ for (var di = 0; di < dbtns.length; di++){
     btn.addEventListener('click', function(){ start(parseInt(btn.getAttribute('data-diff'), 10)); });
   })(dbtns[di]);
 }
+document.getElementById('retryBtn').addEventListener('click', resumeSameLevel);
+document.getElementById('restartBtn').addEventListener('click', function(){ start(); });
 document.getElementById('resumeBtn').addEventListener('click', resumeGame);
 document.getElementById('quitBtn').addEventListener('click', quitGame);
 document.getElementById('pauseBtn').addEventListener('click', function(){
@@ -412,6 +455,7 @@ window.addEventListener('keydown', function(e){
     if (e.repeat) return;
     if (state.mode === 'playing'){ holding = true; flap(); }
     else if (state.mode === 'menu') openDiff();
+    else if (state.mode === 'retry') resumeSameLevel();
     else if (state.mode === 'over' && !document.getElementById('over').classList.contains('hidden')) start();
     else if (state.mode === 'paused') resumeGame();
   }
@@ -445,8 +489,8 @@ document.addEventListener('visibilitychange', function(){
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
 /* ---------- spawning ---------- */
-var PU_TYPES = ['shield', 'magnet', 'slow'];
-var PU_NAMES = { shield:'درع', magnet:'مغناطيس', slow:'تباطؤ' };
+var PU_TYPES = ['shield', 'magnet', 'slow', 'boost'];
+var PU_NAMES = { shield:'درع', magnet:'مغناطيس', slow:'تباطؤ', boost:'دفعة سرعة', heal:'فرصة زيادة' };
 
 function themeObj(){ return THEMES[state.theme % THEMES.length]; }
 
@@ -492,9 +536,9 @@ function spawnBgFlock(){
   }
 }
 
-function spawnPowerup(){
+function spawnPowerup(kind){
   pus.push({ x: W + 60, y: H * (0.2 + Math.random() * 0.42),
-             t: PU_TYPES[Math.floor(Math.random() * 3)],
+             t: kind || PU_TYPES[Math.floor(Math.random() * PU_TYPES.length)],
              rot: 0, bob: Math.random() * 6 });
 }
 
@@ -576,7 +620,7 @@ function update(dt){
     updateParts(dt);
     return;
   }
-  if (state.mode === 'paused') return;
+  if (state.mode === 'paused' || state.mode === 'retry') return;
 
   if (state.mode === 'dying'){
     var sdt = dt * 0.32;
@@ -588,7 +632,10 @@ function update(dt){
     updateParts(sdt);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 1.2);
     state.dyingT -= dt;
-    if (state.dyingT <= 0){ state.mode = 'over'; showOver(); }
+    if (state.dyingT <= 0){
+      if (state.attempt < state.attemptsMax){ state.attempt++; showRetry(); }
+      else { state.mode = 'over'; showOver(); }
+    }
     return;
   }
 
@@ -636,8 +683,14 @@ function update(dt){
     }
   }
 
+  // chaser: creeps closer unless you keep collecting
+  state.chase -= dt * (0.013 + state.level * 0.0014) * (state.slowT > 0 ? 0.55 : 1);
+  if (state.chase > 1) state.chase = 1;
+  if (state.chase <= 0){ state.chase = 0; gameOver('chaser'); return; }
+
   var sp = targetSpeed();
   if (state.slowT > 0){ state.slowT = Math.max(0, state.slowT - dt); sp *= 0.62; }
+  if (state.boostT > 0){ state.boostT = Math.max(0, state.boostT - dt); sp *= 1.35; }
   sp *= 1 + state.windPow * 0.07;
   if (state.magnetT > 0) state.magnetT = Math.max(0, state.magnetT - dt);
   if (state.invuln > 0) state.invuln = Math.max(0, state.invuln - dt);
@@ -656,7 +709,7 @@ function update(dt){
   bird.wing = holding ? (Math.sin(bird.phase) + 1) / 2 : Math.max(0, bird.wing - dt * 2.4);
 
   if (bird.y < 18){ bird.y = 18; bird.vy = Math.max(bird.vy, 0); }
-  if (bird.y > waterY - 14){ gameOver(); return; }
+  if (bird.y > waterY - 14){ gameOver('water'); return; }
 
   // feathers
   spawnFeather -= dt;
@@ -711,15 +764,20 @@ function update(dt){
       if (state.invuln > 0) continue;
       if (state.shield){
         state.shield = false; state.invuln = 1.4; state.shake = 0.7;
+        state.chase = Math.max(0, state.chase - 0.18);
         sfx('shieldHit');
         burst(ob.x, ob.y, '#8fd4ff', 18);
         obs.splice(o, 1);
         floatText('الدرع حميك', bird.x, bird.y - 40, true);
         continue;
       }
-      gameOver(); return;
+      gameOver('hit'); return;
     }
   }
+
+  // rare extra-chance pickup
+  state.healCd -= dt;
+  if (state.healCd <= 0){ spawnPowerup('heal'); state.healCd = 40 + Math.random() * 25; }
 
   // power-ups
   spawnPu -= dt;
@@ -815,6 +873,7 @@ function collectStar(x, y){
   if (state.combo > state.maxCombo) state.maxCombo = state.combo;
   state.mult = 1 + Math.min(7, Math.floor((state.combo - 1) / 5));
   state.score += state.mult;
+  state.chase = Math.min(1, state.chase + 0.035);
   burst(x, y, '#ffd75e', 10 + state.mult * 3);
   sfx('star', state.combo);
   if (state.mult > 1) floatText('+' + state.mult + ' ×' + state.mult, x, y - 14, true);
@@ -833,6 +892,7 @@ function collectBonus(bo){
   state.comboT = 2.8;
   if (state.combo > state.maxCombo) state.maxCombo = state.combo;
   state.mult = 1 + Math.min(7, Math.floor((state.combo - 1) / 5));
+  state.chase = Math.min(1, state.chase + 0.12);
   burst(bo.x, bo.y, '#ffe27a', 30);
   floatText('بونص +' + bo.val, bo.x, bo.y - 18, true);
   sfx('bonus');
@@ -866,9 +926,17 @@ function applyPowerup(kind){
   } else if (kind === 'magnet'){
     state.magnetT = 6.5;
     floatText('مغناطيس', bird.x, bird.y - 46, true);
-  } else {
+  } else if (kind === 'slow'){
     state.slowT = 5.5;
     floatText('تباطؤ', bird.x, bird.y - 46, true);
+  } else if (kind === 'boost'){
+    state.boostT = 3.6;
+    state.chase = Math.min(1, state.chase + 0.34);
+    floatText('دفعة سرعة', bird.x, bird.y - 46, true);
+  } else if (kind === 'heal'){
+    if (state.attemptsMax < 4){ state.attemptsMax++; floatText('فرصة زيادة', bird.x, bird.y - 46, true); }
+    else { state.score += 15; floatText('+15', bird.x, bird.y - 46, true); }
+    state.chase = 1;
   }
   burst(bird.x, bird.y, '#9fe0ff', 16);
 }
@@ -1205,7 +1273,8 @@ function drawObstacle(ob){
 
 function drawPowerup(pu){
   var y = pu.y + Math.sin(pu.bob) * 8;
-  var cols = { shield: ['#8fd4ff', '#2b6f9e'], magnet: ['#ffb27a', '#a34d16'], slow: ['#c2b0ff', '#4a2f9e'] };
+  var cols = { shield: ['#8fd4ff', '#2b6f9e'], magnet: ['#ffb27a', '#a34d16'], slow: ['#c2b0ff', '#4a2f9e'],
+               boost: ['#9dffb0', '#1f7a3d'], heal: ['#ffb3c7', '#a3234a'] };
   var c = cols[pu.t];
   ctx.save();
   ctx.globalAlpha = edgeAlpha(pu.x);
@@ -1232,6 +1301,17 @@ function drawPowerup(pu){
     ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-9, 10); ctx.moveTo(9, 0); ctx.lineTo(9, 10); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.fillRect(-12, 8, 6, 4); ctx.fillRect(6, 8, 6, 4);
+  } else if (pu.t === 'boost'){
+    ctx.beginPath();
+    ctx.moveTo(-12, -8); ctx.lineTo(0, 0); ctx.lineTo(-12, 8); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-1, -8); ctx.lineTo(11, 0); ctx.lineTo(-1, 8); ctx.closePath(); ctx.fill();
+  } else if (pu.t === 'heal'){
+    ctx.beginPath();
+    ctx.moveTo(0, 11);
+    ctx.bezierCurveTo(-15, -2, -9, -13, 0, -5);
+    ctx.bezierCurveTo(9, -13, 15, -2, 0, 11);
+    ctx.closePath(); ctx.fill();
   } else {
     ctx.beginPath();
     ctx.moveTo(-9, -11); ctx.lineTo(9, -11); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
@@ -1306,6 +1386,50 @@ function drawBird(){
   ctx.stroke();
 
   ctx.restore();
+}
+
+function drawHawk(x, y){
+  var f = Math.sin(state.t * 9) * 10;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(70,45,30,.9)';
+  ctx.beginPath();
+  ctx.moveTo(-2, -2);
+  ctx.quadraticCurveTo(-16, -16 - f, 18, -7 - f * 0.5);
+  ctx.quadraticCurveTo(6, 2, 2, 6);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-2, 2);
+  ctx.quadraticCurveTo(-16, 14 + f, 16, 9 + f * 0.4);
+  ctx.quadraticCurveTo(4, 2, 0, 0);
+  ctx.closePath(); ctx.fill();
+  var g = ctx.createLinearGradient(0, -12, 0, 12);
+  g.addColorStop(0, '#7a5439'); g.addColorStop(1, '#3a271b');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 0, 19, 12, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#8a6142';
+  ctx.beginPath(); ctx.arc(15, -4, 9, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f0b23c';
+  ctx.beginPath(); ctx.moveTo(23, -5); ctx.lineTo(32, -2); ctx.lineTo(23, 1); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffe27a';
+  ctx.beginPath(); ctx.arc(18, -6, 2.7, 0, 7); ctx.fill();
+  ctx.fillStyle = '#241a12';
+  ctx.beginPath(); ctx.arc(18.7, -6, 1.4, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+function drawChaser(){
+  if (state.mode !== 'playing' && state.mode !== 'dying' && state.mode !== 'retry') return;
+  var hx = Math.max(12, bird.x - 36 - state.chase * 155);
+  var hy = bird.y + Math.sin(state.t * 2.6) * 10;
+  if (state.chase < 0.45){
+    var gg = ctx.createRadialGradient(hx, hy, 4, hx, hy, 70);
+    gg.addColorStop(0, 'rgba(255,90,70,' + (0.30 * (1 - state.chase / 0.45)).toFixed(3) + ')');
+    gg.addColorStop(1, 'rgba(255,90,70,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(hx, hy, 70, 0, 7); ctx.fill();
+  }
+  drawHawk(hx, hy);
 }
 
 function drawWeather(){
@@ -1481,6 +1605,29 @@ function drawHUD(){
   ctx.fillStyle = swf > 0.72 ? '#ff9b6b' : '#8fd4ff';
   roundRect(W - pad - sw + 11, sy + 22, (sw - 22) * swf, 4, 2); ctx.fill();
 
+  // attempts (bottom left)
+  var left = Math.max(0, state.attemptsMax - state.attempt + 1);
+  var atxt = '♥ ' + left + '/' + state.attemptsMax;
+  ctx.font = '800 12.5px Tahoma, "Segoe UI", sans-serif';
+  var aw = ctx.measureText(atxt).width + 26;
+  chip(pad, H - 64, aw, 32, 16);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = left > 1 ? '#ffd0d8' : '#ff9d9d';
+  ctx.fillText(atxt, pad + aw / 2, H - 48);
+
+  // chaser warning
+  if (state.chase < 0.42 && state.mode === 'playing'){
+    var ctxt = 'المطارد قريب!';
+    ctx.font = '800 13px Tahoma, "Segoe UI", sans-serif';
+    var cw = ctx.measureText(ctxt).width + 26;
+    ctx.globalAlpha = Math.floor(state.t * 7) % 2 === 0 ? 0.95 : 0.5;
+    chip(W / 2 - cw / 2, cy + 46, cw, 28, 14, 0.45);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffb3a0';
+    ctx.fillText(ctxt, W / 2, cy + 60);
+    ctx.globalAlpha = 1;
+  }
+
   // combo
   if (state.combo >= 2 && state.comboT > 0){
     var k = 1 + Math.min(0.35, Math.max(0, state.comboT - 2.2) * 0.9);
@@ -1530,6 +1677,7 @@ function draw(){
   for (var bn = 0; bn < bonuses.length; bn++) drawBonus(bonuses[bn]);
   for (var o = 0; o < obs.length; o++) drawObstacle(obs[o]);
 
+  drawChaser();
   drawBird();
 
   for (var f = 0; f < feathers.length; f++){
@@ -1614,7 +1762,8 @@ window.__dbg = function(){
     diff: diffObj().key, diffName: diffObj().name,
     wind: +state.windPow.toFixed(2), gust: +state.gustT.toFixed(2),
     dying: +state.dyingT.toFixed(2), themeMix: +state.themeMix.toFixed(2),
-    bg: bgBirds.length
+    bg: bgBirds.length, chase: +state.chase.toFixed(3), boost: +state.boostT.toFixed(1),
+    attempt: state.attempt, attemptsMax: state.attemptsMax, why: state.deathWhy
   };
 };
 
